@@ -41,6 +41,32 @@ def test_exact_credentials_are_not_expanded_to_a_different_qualification(index):
     assert ids == ["sqld"]
 
 
+def test_main_scope_and_no_embedding_option_with_qwen(index):
+    search, rows, _ = index
+    rows.append(posting("sqld", "SQLD 자격증 우대", "SQLD 자격증 소지자를 우대합니다."))
+    class NeverEncode:
+        default_retrieval = "semantic"
+        def scores(self, *args, **kwargs):
+            pytest.fail("allow_embeddings=False must not encode")
+    search.embeddings = NeverEncode()
+    result = search.search("SQLD", "employment", allow_embeddings=False, posting_ids={"sqld"})
+    assert result["mode"] == "keyword"
+    assert [h["postingId"] for h in result["hits"]] == ["sqld"]
+    assert search.search("SQLD", "employment", allow_embeddings=False,
+                         posting_ids={"sales"})["hits"] == []
+
+
+def test_explicit_source_reading_is_not_a_recommendation_claim(index, monkeypatch):
+    search, _, _ = index
+    def no_search(*args, **kwargs):
+        pytest.fail("Explicit source reading should not run a new recommendation search")
+    monkeypatch.setattr(search, "search", no_search)
+    result = explain(search, None, "원문 확인", ["evaluation"], source_only=True, include_evidence_ids=True)
+    item = result["items"][0]
+    assert item["related"] == []
+    assert item["checks"] and all(s["evidenceId"] for s in item["checks"])
+
+
 def test_local_cache_index_resumes_and_preserves_gemini_vectors(index, tmp_path):
     from app.career.qwen_embeddings import QwenEmbeddings
     search, _, sessions = index
@@ -393,4 +419,185 @@ def test_date_only_closing_date_matches_web_end_of_korean_day():
     row["versions"][-1]["deadline"] = "2026-11-24"
     item = to_opportunity(row)
     assert item.deadline.isoformat() == "2026-11-24T23:59:59.999999+09:00"
+    from app.assistant.context import assess, describe_opportunity
+    answer = describe_opportunity(assess(item, [], datetime(2026, 11, 24, 15, tzinfo=timezone.utc)))
+    assert "시각 미공개" in answer and "23:59" not in answer and "마감 지남" in answer
+
+
+@pytest.fixture
+def startup_chat(index):
+    from app.assistant.service import AssistantService
+    from app.assistant.service_data import MemoryAssistantStore, ServiceCareerData
+    from app.assistant.test_chat import FakeModel
+
+    search, rows, sessions = index
+    rows.clear()
+    body = "마케팅 실습 교육은 온라인으로 진행합니다. " + "참여 과정의 상세한 설명입니다. " * 80
+    for pid, title, stages, target in (
+        ("fair", "의료기업 전시회", "10년미만", "서울 소재 바이오·의료 분야 창업기업"),
+        ("class", "마케팅 실습 교육", "예비창업자, 3년미만", "추가 서류 심사 대상"),
+        ("export", "해외 진출 교육", "예비창업자", "신청 가능한 팀 구성 확인"),
+    ):
+        row = posting(pid, title, body if pid == "class" else title, "startup")
+        # Published records created before stage conditions existed.
+        row.update(startup={"eligibility": f"창업업력: {stages}\n신청대상: {target}",
+                            "reviewNotes": ["첨부의 추가 요건 확인"],
+                            "requirements": [{"stage": "application", "necessity": "conditional",
+                                              "document_type": "사업자등록증"}]},
+                   documents=["참가신청서"])
+        rows.append(row)
+    data = ServiceCareerData(sessions, None, lambda uid: {"careerInterest": "startup", "grade": 4,
+                             "departmentId": "business", "startup": {"stage": "pre"}})
+    data.search = search
+    model = FakeModel()
+    now = datetime(2026, 11, 26, tzinfo=timezone.utc)
+    return AssistantService(data, MemoryAssistantStore(), model, lambda: now), model, body
+
+
+def test_suggested_empty_scope_and_current_question_override_the_screen(startup_chat):
+    from app.assistant.contracts import ChatRequest
+    service, model, body = startup_chat
+    for hints in ([], ["fair", "export"]):
+        result = service.chat("student", ChatRequest(message="마케팅 창업 공고 추천해줘",
+            context={"opportunityId": "fair"}, retrieval={"scope": "suggested", "query": "해외 진출", "postingIds": hints}))
+        assert [o.id for o in result.opportunities] == ["class"]
+        assert all(s in result.answer for s in ("마케팅 실습 교육", "프로필", "참가신청서", "첨부의 추가 요건 확인",
+                                                  "해당 시 제출 · 사업자등록증",
+                                                  "지원 자격 확인 필요", "https://example.edu/class"))
+        assert body not in result.answer and "상세한 설명입니다" not in result.answer
+    assert not model.calls
+    detail = service.chat("student", ChatRequest(message="원문 근거를 인용해줘"))
+    assert "마케팅 실습 교육은 온라인으로 진행합니다." in detail.answer
+    assert "공고 버전 1" in detail.answer and "공고 설명" not in detail.answer
+    assert not model.calls
+    current = service.chat("student", ChatRequest(message="이 공고의 지원 조건은?", context={"opportunityId": "fair"}))
+    assert current.opportunities[0].id == "fair" and "미충족" in current.answer
+
+
+def test_restricted_scope_never_backfills_or_hides_unknown_conditions(startup_chat):
+    from app.assistant.contracts import ChatRequest
+    service, model, _ = startup_chat
+    for ids, expected in (([], []), (["fair"], []), (["fair", "export"], ["export"])):
+        result = service.chat("student", ChatRequest(message="창업 공고 추천해줘",
+            retrieval={"query": "", "postingIds": ids}))
+        assert [o.id for o in result.opportunities] == expected
+        if expected:
+            assert any(c.verdict == "check" and "팀 구성" in c.label for c in result.opportunities[0].conditions)
+        else:
+            assert "no_matching_opportunity" in result.context_issues
+    assert not model.calls
+
+
+def test_explicit_screen_list_language_limits_even_suggested_ids(startup_chat):
+    from app.assistant.contracts import ChatRequest
+    service, _, _ = startup_chat
+    reply = service.chat("student", ChatRequest(message="이 목록에서만 창업 공고 추천해줘",
+        retrieval={"scope": "suggested", "query": "", "postingIds": ["export", "fair"]}))
+    assert [o.id for o in reply.opportunities] == ["export"]
+    from_all = service.chat("student", ChatRequest(message="이 목록에서만 말고 전체에서 마케팅 공고 추천해줘",
+        retrieval={"scope": "suggested", "query": "", "postingIds": ["export"]}))
+    assert [o.id for o in from_all.opportunities] == ["class"]
+
+
+def test_target_text_does_not_certify_industry_or_treat_preference_as_exclusive():
+    from app.assistant.context import assess
+    from app.assistant.service_data import profile_facts, to_opportunity
+    row = posting("fair", "참가자 모집", "전시 안내", "startup")
+    facts = profile_facts({"careerInterest": "startup", "startup": {"stage": "pre"}}).facts
+    for target, expected in (("기존 바이오·의료 창업기업만 신청 가능", "fail"),
+                             ("기존 창업기업 우대 또는 예비창업자", "check")):
+        row["startup"] = {"eligibility": "신청대상: " + target}
+        result = assess(to_opportunity(row), facts, datetime(2026, 11, 26, tzinfo=timezone.utc))
+        assert expected in {c.verdict for c in result.conditions}
+        assert any(c.verdict == "check" and target in c.label for c in result.conditions)
+
+
+def test_prospective_notice_search_filters_company_only_offers_without_registered_stage(startup_chat, monkeypatch):
+    from app.assistant.contracts import ChatRequest, Profile
+    service, _, _ = startup_chat
+    monkeypatch.setattr(service.data, "get_profile", lambda uid: Profile())
+    reply = service.chat("student", ChatRequest(message="예비창업자도 지원할 수 있는 공고 추천해줘"))
+    assert {o.id for o in reply.opportunities} == {"class", "export"}
+    assert all(any(c.verdict == "check" for c in o.conditions) for o in reply.opportunities)
+
+
+def test_failed_memory_extraction_can_still_answer_verified_notice(startup_chat):
+    from app.assistant.contracts import ChatRequest
+    from app.assistant.errors import ModelTimeout
+    from app.assistant.prompts import MEMORY
+    service, model, _ = startup_chat
+    model.failures[MEMORY] = ModelTimeout("fixture")
+    result = service.chat("student", ChatRequest(message="나는 행사 운영을 담당했어. 마케팅 창업 공고 추천해줘"))
+    assert [o.id for o in result.opportunities] == ["class"]
+    assert not result.memory_updated and "새 기억을 저장할 수 없었어요" in result.answer
+    assert len(model.calls) == 1
+
+
+@pytest.mark.parametrize("stage,source,values,expected", [
+    ("예비창업자", "system", ["10년미만"], "fail"),
+    ("예비창업자", "conversation", ["예비창업자"], "check"),
+    ("창업 1년 미만", "system", ["3년미만"], "pass"),
+    ("창업 3년 미만", "system", ["2년미만"], "check"),
+    ("창업 7년 미만", "system", ["3년미만"], "fail"),
+])
+def test_startup_stage_uses_registered_information_and_preserves_uncertainty(stage, source, values, expected):
+    from app.assistant.context import assess_condition
+    from app.assistant.contracts import Condition, Fact
+    result = assess_condition(Condition(kind="startup_stage", label="원문 업력 기준", values=values),
+        [Fact(id="stage", kind="startup_stage", value=stage, source=source)])
+    assert result.verdict == expected and result.reason
+
+
+def test_same_verified_quote_in_two_rag_roles_is_printed_once(index):
+    from app.career.opportunity_rag import format_explanation
+    search, _, _ = index
+    def both_roles(instruction, data, schema):
+        key = data["evidence"][0]["evidenceId"]
+        return {"items": [{"postingId": "evaluation", "relevantEvidenceIds": [key], "checkEvidenceIds": [key]}]}
+    result = explain(search, SimpleNamespace(generate=both_roles), "SQL", ["evaluation"])
+    assert format_explanation(result).count("SQL 활용 우대") == 1
+
+
+def test_saved_startup_idea_ranks_generic_chat_and_specific_query_overrides_it(startup_chat, index):
+    from app.assistant.contracts import ChatRequest
+    from app.assistant.startup_plan import StartupPlan
+
+    service, model, _ = startup_chat
+    _, rows, _ = index
+    for key, topic in [("software", "재고 예측 소프트웨어"), ("research", "바이오 의료")]:
+        row = posting(key, f"{topic} 예비창업 교육", f"{topic} 팀을 위한 교육", "startup")
+        row["startup"] = {"eligibility": "창업업력: 예비창업자"}
+        rows.append(row)
+    for user, title, pid in [("one", "재고 예측 소프트웨어", "software"), ("two", "바이오 의료", "research")]:
+        owned = service.store.get_state(user)
+        owned.startup_plan = StartupPlan(idea=title)
+        service.store.save_state(user, owned)
+        response = service.chat(user, ChatRequest(message="나한테 맞는 공고 있어?",
+            retrieval={"scope": "suggested", "query": "", "postingIds": []}))
+        assert response.opportunities[0].id == pid
+        assert "fair" not in {item.id for item in response.opportunities}
+    response = service.chat("one", ChatRequest(message="해외 진출 창업지원 공고 찾아줘", context={"opportunityId": "software"}))
+    assert [item.id for item in response.opportunities] == ["export"]
+    assert not model.calls
+
+
+@pytest.mark.parametrize("period,expected", [
+    ("접수기간: 2026-11-23 ~ 2026-11-27 14:00", "2026-11-27 14:00 KST"),
+    ("접수기간: 2026-11-23 ~ 2026-11-27 15:00", "2026-11-27 15:00 KST"),
+    ("접수기간: 2026-11-23 ~ 2026-11-27", "2026-11-27 (시각 미공개)"),
+    ("접수기간: 2026-11-23 ~ 2026-11-27 14:00\n신청 마감: 2026-11-27 15:00", "2026-11-27 (시각 미공개)"),
+])
+def test_legacy_published_startup_deadline_recovers_only_confirmed_clock(period, expected):
+    from app.assistant.context import assess, describe_opportunity
+    from app.assistant.service_data import to_opportunity
+
+    row = posting("legacy", "창업 교육", period, "startup")
+    row.update(deadlineStatus="date_only", startup={"status": "within_announced_period"})
+    row["versions"][-1]["deadline"] = "2026-11-27"
+    row["sections"] = [{"id": "startup-body", "title": "공고 본문", "text": period}]
+    notice = to_opportunity(row)
+    answer = describe_opportunity(assess(notice, [], datetime.fromisoformat("2026-11-27T14:30:00+09:00")))
+    assert expected in answer and "23:59" not in answer
+    if "14:00 KST" in expected:
+        assert "마감 지남" in answer
 

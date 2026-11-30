@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, KeyRound, Swords } from "lucide-react";
@@ -27,6 +27,8 @@ function Landing() {
   const s = useStore();
   const router = useRouter();
   const demo = PERSONAS[0];
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoError, setDemoError] = useState("");
   const now = s.nowDate;
   const rows = useMemo(() => {
     const { tree } = buildCareerPath(demo.profile, s.opportunities, now, []);
@@ -52,13 +54,18 @@ function Landing() {
             <Link href={s.session ? "/onboarding" : "/signup"} className="btn-gold">
               내 스킬트리 만들기
             </Link>
-            <button className="btn-ghost" onClick={() => {
-              s.loginDemo(demo.id, demo.profile);
+            <button className="btn-ghost" disabled={demoBusy || !s.ready} onClick={async () => {
+              setDemoBusy(true);
+              setDemoError("");
+              const error = await s.loginDemo(demo.id, demo.profile);
+              setDemoBusy(false);
+              if (error) return setDemoError(error);
               router.push("/tree");
             }}>
               {demo.label}의 트리로 둘러보기
             </button>
           </div>
+          {demoError && <p role="alert" className="mt-2 text-sm text-danger">{demoError}</p>}
         </div>
 
         <div className="window overflow-hidden">
@@ -193,8 +200,8 @@ function Today() {
               <p className="mt-2 text-sm text-ink/60">기회 카드에서 &lsquo;지원 퀘스트 시작&rsquo;을 누르면 준비 목록이 여기에 생겨요.</p>
             )}
           </section>
-          {/* 오늘 할 일 아래 빈 자리에 챗봇 */}
-          <AssistantHero />
+          {/* 오늘 할 일 아래 빈 자리에 챗봇. 넓은 화면(2xl)에서는 오른쪽 기둥의 비서가 대신한다 */}
+          <div className="2xl:hidden"><AssistantHero /></div>
         </div>
 
         <section>

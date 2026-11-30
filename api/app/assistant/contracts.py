@@ -12,7 +12,7 @@ Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, 
 FieldValue = Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]
 FactKind = Literal[
     "personal", "department", "grade", "status", "education", "training", "certification",
-    "job", "internship", "project", "activity", "award", "skill", "interest", "goal", "study_time",
+    "job", "internship", "project", "activity", "award", "skill", "interest", "goal", "study_time", "startup_stage",
 ]
 MemoryKind = Literal[
     "interest", "goal", "education", "training", "certification", "job", "internship",
@@ -50,7 +50,7 @@ class Profile(Contract):
 
 
 class Condition(Contract):
-    kind: Literal["department", "grade", "status", "skill", "certification", "other"]
+    kind: Literal["department", "grade", "status", "skill", "certification", "startup_stage", "other"]
     label: ShortText
     values: list[ShortText] = Field(default_factory=list, max_length=20)
     minimum: int | None = Field(default=None, ge=1, le=10)
@@ -63,8 +63,13 @@ class Opportunity(Contract):
     organization: ShortText
     description: Message
     deadline: AwareDatetime
+    opens_at: AwareDatetime | None = None
+    date_only: bool = False
+    closed: bool = False
+    warnings: list[str] = Field(default_factory=list)
     conditions: list[Condition] = Field(default_factory=list, max_length=30)
     documents: list[ShortText] = Field(default_factory=list, max_length=30)
+    preferences: list[ShortText] = Field(default_factory=list, max_length=20)
     mock: bool = False
     source_url: Annotated[str, StringConstraints(pattern=r"^https?://[^\s]+$", max_length=2000)] | None = None
     version: int | None = Field(default=None, ge=1)
@@ -99,9 +104,13 @@ class Screen(Contract):
     skill_id: Identifier | None = None
     opportunity_id: Identifier | None = None
     document_id: Identifier | None = None
+    program_id: Identifier | None = Field(default=None, exclude_if=lambda value: value is None)
+    visible_node_name: ShortText | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class RetrievalSelection(Contract):
+    # Preserve request fingerprints for retried chats and startup plans from older clients.
+    scope: Literal["restricted", "suggested"] = Field(default="restricted", exclude_if=lambda value: value == "restricted")
     query: str = Field(max_length=600)
     posting_ids: list[Identifier] = Field(default_factory=list, max_length=2000)
 
@@ -148,8 +157,14 @@ class AssessedOpportunity(Contract):
     description: str
     deadline: datetime
     open: bool
+    upcoming: bool = False
+    closed_early: bool = False
+    date_only: bool = False
+    warnings: list[str] = Field(default_factory=list)
+    recommendation_reason: str | None = None
     conditions: list[ConditionResult]
     documents: list[str]
+    preferences: list[str] = Field(default_factory=list)
     mock: bool
     source_url: str | None
     version: int | None
@@ -193,6 +208,7 @@ class NarrativeContext(NarrativeOptions):
 
 
 class Turn(Contract):
+    consultation_scope: Literal["employment", "startup", "skill"] | None = None
     timestamp: datetime
     message: str
     result: ChatResult

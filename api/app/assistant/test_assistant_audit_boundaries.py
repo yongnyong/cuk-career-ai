@@ -179,7 +179,9 @@ def test_audit_transport_failure_after_retry_never_partially_commits(tmp_path, m
     def extraction():
         return candidate({"updates": [update("certification", "add", "SQLD", claim)]})
 
-    calls, waits = install_transport(monkeypatch, extraction(), http_error(), failed[injected], extraction(),
+    # 멈춘 응답은 서버가 한 번 다시 보내므로, 시간 초과 사례는 다시 보낸 것도 멈추게 한다
+    again = [TimeoutError("synthetic timeout")] if injected == "timeout" else []
+    calls, waits = install_transport(monkeypatch, extraction(), http_error(), failed[injected], *again, extraction(),
                                      candidate({"answer": "공식 취득 여부는 별도로 확인할 수 있어요."}))
     service = make_assistant(tmp_path, model.GeminiModel("test-key", "gemini-audit", max_503_retries=1))
     request = {"message": claim, "requestId": "same-turn", "conversationId": "retry"}
@@ -188,14 +190,14 @@ def test_audit_transport_failure_after_retry_never_partially_commits(tmp_path, m
         result = http.post(f"{API}/chat", json=request)
         assert result.status_code == {"timeout": 504, "exhausted": 503}.get(injected, 502)
         assert result.json()["detail"]["code"] == code
-        assert service.store.get_state("alice").revision == 0 and len(calls) == 3 and waits == [1]
+        assert service.store.get_state("alice").revision == 0 and len(calls) == 3 + len(again) and waits[:1] == [1]
         committed = http.post(f"{API}/chat", json=request)
         replay = http.post(f"{API}/chat", json=request)
         conflict = http.post(f"{API}/chat", json={**request, "message": "다른 질문이에요?"})
         assert committed.status_code == replay.status_code == 200 and committed.json() == replay.json()
         assert conflict.status_code == 409
     state = service.store.get_state("alice")
-    assert len(calls) == 5 and [fact.value for fact in state.memory] == ["SQLD"]
+    assert len(calls) == 5 + len(again) and [fact.value for fact in state.memory] == ["SQLD"]
     assert len(state.conversations["retry"].turns) == 1
 
 

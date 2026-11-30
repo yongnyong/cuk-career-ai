@@ -40,6 +40,9 @@ class Brief:
     maximum: int
     concise: bool
     valid: bool
+    posting_title: str | None = None
+    posting_requirements: tuple[str, ...] = ()
+    posting_mock: bool = False
 
     def context(self) -> NarrativeContext | None:
         if self.valid:

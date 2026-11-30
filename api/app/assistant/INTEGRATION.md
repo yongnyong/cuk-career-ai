@@ -289,6 +289,10 @@ python -m app.assistant.live_check --list-models
 | `--live` | 생성 8회 | 8회 |
 | `--live --memory-only` | 생성 2회 | 2회 |
 | `--live --probe` | 생성 1회 | 4회 |
+| `--live --minimal-json --retries 0` | 생성 1회 | 1회 |
+| `--live --memory-schema --retries 0` | 생성 1회 | 1회 |
+| `--live --startup-schema --retries 0` | 생성 1회 | 1회 |
+| `--live --startup-onboarding --retries 0` | 생성 1회 | 1회 |
 | `--live --recall-only` | 생성 1회 | 4회 |
 | `--live --context-only` | 생성 3회 | 3회 |
 | `--check-model` 또는 `--list-models` | 메타데이터 GET 1회 | 1회 |
@@ -296,6 +300,8 @@ python -m app.assistant.live_check --list-models
 상한에는 실패 요청, 503 재시도, 대체 모델 메타데이터 조회가 포함된다. 전체 검증의 정상 흐름은 8회가 필요하므로, 재시도가 발생하면 뒤쪽 시나리오가 상한에서 중단될 수 있다. 모든 정상 시나리오에 호출을 배정하려면 `--live --retries 0`을 사용한다. 기본값은 2회이고 `--retries 0` 또는 `--retries 1`로 줄일 수 있다. 503 뒤의 대기는 1초, 2초 순서이며, 응답 및 기억·대화 저장은 요청 재시도가 끝난 뒤 기존 흐름에서 처리한다. [Google의 재시도 지침](https://aistudio.google.com/docs/troubleshooting#retry-strategy)
 
 `--probe`는 짧은 일반 텍스트만 전송한다. `--recall-only`는 임시 저장소에 가상 자격증 진술을 먼저 기록하고, 그 자격증을 프로젝트 실습에 활용하는 방법을 Gemini에 묻는다. 두 모드를 같은 모델에서 비교하면 일반 생성과 개인화 경로의 응답 여부를 구분할 수 있다. `--live --memory-only`는 진술 추출과 답변을 확인한다.
+
+`--minimal-json`은 필수 문자열 하나를 반환하는 구조화 출력을 확인한다. `--memory-schema`와 `--startup-schema`는 각각 웹에서 사용하는 추출 스키마를 가상 입력으로 검증한다. `--startup-onboarding`은 같은 창업 추출 요청 뒤에 서버가 후속 질문을 만들고 임시 계획과 대화를 저장하는지 확인한다. 이 네 모드에는 대체 모델 조회가 없으며, `--memory-schema`는 웹과 동일하게 12초 예산을 적용하고 재시도하지 않는다. `--trace-timing`을 붙이면 단계별 진단 로그가 표시된다.
 
 `--context-only`는 같은 가상 대화 ID로 `home`에서 `profile`로 이동하는 두 턴과 `tree` 상담 한 턴을 검증한다. `--trace-context`는 가상 대화 ID·페이지·선택 노드와 그 선수학습, 이전 턴과 모델 원응답·표시 응답에 기대 정보가 있는지를 출력한다. 응답 원문, 전체 프롬프트, 인증 헤더와 키는 출력하지 않으며 추가 호출도 없다. 대화 ID는 서버의 이력 조회에 사용한다. Gemini에는 현재 페이지, 이전 턴과 페이지, 카탈로그에서 확인한 현재 직무·스킬 정보가 전달된다.
 
@@ -310,20 +316,25 @@ python -m app.assistant.live_check --list-models
 | `model_not_found / generateContent / Gemini HTTP 404` | 지정 모델 또는 생성 경로를 찾지 못함 |
 | `model_authentication / … / Gemini HTTP 400 / API_KEY_INVALID` 또는 HTTP 401 | API 키 또는 인증 오류 |
 | `model_access_denied / … / Gemini HTTP 403` | 키·프로젝트·모델 접근 제한 |
+| `model_request_rejected / … / Gemini HTTP 400` | 요청 형식 또는 인수 거부 |
+| `model_schema_rejected / … / Gemini HTTP 400` | Gemini가 응답 스키마 관련 요청을 거부 |
 | `model_rate_limited / … / Gemini HTTP 429` | 호출 한도 |
 | `model_service_unavailable / … / Gemini HTTP 503` | Gemini 서비스 일시 장애 |
 | `model_timeout` | 소켓 시간 초과 또는 Gemini HTTP 408/504 |
+| `model_network_error` | 연결 실패 또는 응답 전송 중 연결 끊김 |
 | `model_invalid_json` | HTTP 응답 JSON 또는 생성된 답변 JSON 파싱 실패 |
-| `model_invalid_response / consultation / answer_schema` | 상담 응답의 `answer` 필드 누락 또는 형식 오류 |
+| `model_invalid_schema / consultation / answer_schema` | 상담 응답의 `answer` 필드 누락 또는 형식 오류 |
+
+스키마 거부 로그에는 Gemini가 제공한 경로를 바탕으로 `schema_path`, 분류한 `schema_issue`, 알려진 `unsupported_attribute`가 표시될 수 있다. `schema_diagnostics=unavailable`이면 안전하게 표시할 수 있는 필드 경로가 응답에 없었다. 웹에서는 같은 `request_id`의 `phase=upstream_schema` 줄을 확인한다.
 
 ### 상담 성능 로그
 
-로컬 수동 대화에서 로그를 보려면 키를 주입한 상태로 `python -m app.assistant.service --trace-timing`을 실행한다. 서비스에서는 `app.assistant.model` 로거를 `INFO`로 설정한다. 단계, 소요 시간, 호출·시도 횟수, 전송 JSON의 바이트 수, 적용 타임아웃과 오류 유형을 기록한다. 제공자가 사용량을 보내면 프롬프트·출력·사고 토큰 수도 기록한다.
+로컬 수동 대화에서 로그를 보려면 키를 주입한 상태로 `python -m app.assistant.service --trace-timing`을 실행한다. 웹에서 `X-Request-ID` 응답 헤더와 백엔드 로그의 `request_id`를 대조할 수 있다. 로그에는 모델명, 단계, 소요 시간, 호출·시도 횟수, 요청 바이트 수, 적용 타임아웃, 수신한 Gemini HTTP 상태와 분류된 오류가 기록된다. 제공자가 사용량을 보내면 입력·출력·추론 토큰 수를 함께 기록한다.
 
 - `upstream_open`은 연결부터 응답 헤더 수신까지 걸린 시간이고 `upstream_read`는 응답 본문 읽기 시간이다. 헤더 수신 전 시간에는 네트워크와 Gemini 처리 대기가 함께 포함된다.
 - `local_ms`에는 문맥 구성, 직렬화, 응답 검증, 저장이 포함된다. `backoff_ms`는 재시도 대기이며 `calls`는 모델 호출, `attempts`는 재시도를 포함한 전송 횟수다.
 - `phase=draft_render`는 서버가 실제로 초안 문장을 구성하는 단계다. 저장된 정보만으로 작성할 수 있으면 `calls=0`이고, 모델에서 경험 근거를 고르면 `stage=narrative`가 추가로 표시된다.
-- 기본 소켓 타임아웃은 8초다. 채팅 처리 시작부터 12초의 공통 예산을 적용해 이후 호출과 503 재시도에 남은 시간만 배정한다. 예산으로 다음 호출을 제한하며 소켓 읽기는 전송 계층의 타임아웃을 따른다.
+- 웹은 개별 호출 최대 30초와 요청 전체의 Gemini 예산 90초를 사용한다. 별도 기억 추출에는 최대 12초를 배정한다. 기억 추출을 제외한 웹 생성 호출은 HTTP 503에 한해 1초 뒤 한 번 재시도할 수 있다. 소켓에서는 읽기 대기 시간이 적용되고, 전체 예산은 호출 전후와 재시도 전에 검사한다. 독립 생성 진단은 웹과 같은 30초·90초 설정을 사용한다. 메타데이터 요청은 20초이며, 로컬 수동 대화의 기본 어댑터 설정은 8초·12초다.
 - 사용자 진술이 포함된 직무 비교는 상담과 기억 후보 추출을 한 번에 요청한다. 최신 대화 3턴과 요약 600자, 관련 근거를 전달하고 실제로 언급한 직무의 카탈로그를 우선 사용한다.
 
 ## 오프라인 테스트

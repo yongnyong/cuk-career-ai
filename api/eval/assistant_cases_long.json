@@ -1,0 +1,22 @@
+[
+  {
+    "id": "long-employment-accessible", "group": "consultation",
+    "web_profile": {"departmentId": "sociology", "grade": 3},
+    "start_memory": [
+      {"kind": "skill", "value": "엑셀 피벗 테이블", "progress": "beginner"},
+      {"kind": "study_time", "value": "주 2시간"}
+    ],
+    "turns": [{"message": "졸업 전 조사 보조와 지역 행사 운영 중 어디에 집중할지 고민이에요. 설문 응답을 정리하는 건 재밌었고 현장에서 여러 사람이 동시에 묻는 상황은 힘들었어요. 이번 주에 뭘 기준으로 비교하면 좋을까요?"}]
+  },
+  {
+    "id": "long-founder-fulfillment", "group": "startup",
+    "start_plan": {
+      "idea": "학생 공동구매 픽업 기록 도구",
+      "customer": "학생 모임 공동구매 운영진",
+      "artifacts": "픽업 여부를 기록하는 작동 시제품",
+      "goal": "반복 사용 확인",
+      "strengths": "스프레드시트와 간단한 웹 폼"
+    },
+    "turns": [{"message": "공동구매 픽업을 기록하는 시제품은 이미 있어요. 운영진 한 명과 금요일에 30분만 만날 수 있고, 연락처를 수집하면 안 돼요. 이번에 어떤 행동을 보면 다음에도 쓸지 판단할 수 있을까요?", "intake": true}]
+  }
+]

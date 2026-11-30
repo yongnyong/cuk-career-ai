@@ -1,0 +1,10 @@
+{
+  "survey": {
+    "A": "development-r1-survey",
+    "B": "development-grounded-survey"
+  },
+  "pivotAfter": {
+    "A": "development-r1-pivotAfter",
+    "B": "development-grounded-pivotAfter"
+  }
+}

@@ -10,7 +10,7 @@ from . import live_check, model
 from .contracts import ChatRequest
 from .errors import (
     ModelAccessDenied, ModelAuthenticationError, ModelInvalidJSON, ModelInvalidResponse,
-    ModelNetworkError, ModelNotFound, ModelRateLimited, ModelRequestRejected,
+    ModelNetworkError, ModelNotFound, ModelRateLimited, ModelRequestRejected, ModelSchemaRejected,
     ModelServiceUnavailable, ModelTimeout,
 )
 from .memory import MemoryDiagnostic
@@ -123,6 +123,19 @@ def test_preserves_http_status_and_allowlisted_google_reason(
                 "untrusted-opaque-value"))
 
 
+def test_schema_rejection_without_a_provider_field_is_reported_as_unavailable(monkeypatch):
+    def fetch(*args, **kwargs):
+        raise HTTPError("https://example.invalid", 400, "", {}, response({"error": {
+            "status": "INVALID_ARGUMENT", "message": "Invalid response schema. Private context",
+        }}))
+
+    monkeypatch.setattr(model, "urlopen", fetch)
+    with pytest.raises(ModelSchemaRejected) as failure:
+        model.GeminiModel("fixture-key", "gemini-fixture").generate("", {}, {})
+    summary = live_check._error_summary(failure.value)
+    assert "schema_diagnostics=unavailable" in summary and "Private context" not in summary
+
+
 @pytest.mark.parametrize(("failure", "error_type"), [
     (TimeoutError("hidden timeout"), ModelTimeout),
     (URLError(TimeoutError("hidden timeout")), ModelTimeout),
@@ -144,6 +157,8 @@ def test_distinguishes_transport_failure_without_an_http_status(monkeypatch, fai
     (b'{"candidates":[{"content":{"parts":[{"text":"{bad json"}]}}]}', ModelInvalidJSON, "candidate_json"),
     (b'{"candidates":[{"finishReason":"MAX_TOKENS","content":{"parts":[{"text":"{"}]}}]}',
      ModelInvalidJSON, "MAX_TOKENS"),
+    (b'{"candidates":[{"finishReason":"MAX_TOKENS","content":{"parts":[{"text":"{}"}]}}]}',
+     ModelInvalidResponse, "MAX_TOKENS"),
     (b'{"promptFeedback":{"blockReason":"SAFETY"}}', ModelInvalidResponse, "SAFETY"),
 ])
 def test_distinguishes_json_fault_and_blocked_candidate(monkeypatch, body, error_type, reason):

@@ -9,7 +9,6 @@ import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useMounted";
 import type { Profile, SkillState } from "@/lib/types";
 import { careerInterestOf } from "@/lib/interest";
-import { startupSkills } from "@/lib/startup";
 
 import { AssistantChat } from "@/components/Assistant";
 
@@ -31,20 +30,35 @@ const blank: Profile = {
   createdAt: "",
 };
 
-function Form({ start }: { start: Profile }) {
-  const { session, setProfile, startupCatalog } = useStore();
+function Form({ start, draftKey }: { start: Profile; draftKey?: string }) {
+  const { session, finishOnboarding } = useStore();
   const router = useRouter();
-  const [step, setStep] = useState(0);
+  const [draft] = useState(() => {
+    if (draftKey) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? "null") as { profile: Profile; step: number } | null;
+        if (saved && getDepartment(saved.profile.departmentId) && Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= 3) return saved;
+      } catch { /* Storage is optional. */ }
+    }
+    return { profile: start, step: 0 };
+  });
+  const [step, setStep] = useState(draft.step);
   const [college, setCollege] = useState("");
-  const [f, setF] = useState<Profile>(start);
+  const [f, setF] = useState(draft.profile);
+  const [saving, setSaving] = useState(false);
+  const [chatBusy, setChatBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    if (!draftKey) return;
+    try { sessionStorage.setItem(draftKey, JSON.stringify({ profile: f, step })); }
+    catch { /* The form can still be completed without storage. */ }
+  }, [draftKey, f, step]);
 
   const dept = getDepartment(f.departmentId);
   const maxGrade = dept && ["medicine", "pharmacy"].includes(dept.field) ? 6 : 4;
   const stage = gradeStage(f.grade);
   const startup = careerInterestOf(f) === "startup";
-  const groups = useMemo(() => startup
-    ? [{ kind: '창업 준비', focus: false, skills: startupSkills(startupCatalog) }]
-    : (f.departmentId ? diagnosisItems(f.departmentId, f.grade) : []), [startup, startupCatalog, f.departmentId, f.grade]);
+  const groups = useMemo(() => f.departmentId ? diagnosisItems(f.departmentId, f.grade) : [], [f.departmentId, f.grade]);
   const matches = useMemo(() => matchJobs(f.skills, f.departmentId).filter((m) => m.job.id !== 'founder' && m.job.base !== 'founder'), [f.skills, f.departmentId]);
   const heldCount = Object.values(f.skills).filter((x) => x !== "none").length;
   const job = jobById(f.jobId);
@@ -57,20 +71,37 @@ function Form({ start }: { start: Profile }) {
     setF({ ...f, skills: next });
   };
 
-  const finish = () => {
-    setProfile({ ...f, careerInterest: startup ? 'startup' : 'employment', jobId: startup ? 'founder' : f.jobId,
+  const finish = async () => {
+    if (saving || !dept || (!startup && !job)) return;
+    setSaving(true);
+    setError("");
+    const failure = await finishOnboarding({ ...f, careerInterest: startup ? 'startup' : 'employment', jobId: startup ? 'founder' : f.jobId,
       startup: startup ? { ...f.startup, stage: f.startup?.stage || undefined } : f.startup,
       pseudoId: session ?? f.pseudoId, createdAt: f.createdAt || new Date().toISOString() });
+    if (failure) {
+      setError(failure);
+      setSaving(false);
+      return;
+    }
+    if (draftKey) {
+      try { sessionStorage.removeItem(draftKey); } catch { /* Storage is optional. */ }
+    }
     router.push("/tree");
   };
 
   if (startup && step > 0) return <div className="card mx-auto max-w-3xl p-6">
-    <h1 className="text-xl font-bold">어떤 서비스를 만들고 있나요?</h1>
-    <AssistantChat large />
-    <div className="mt-4 flex gap-2">
-      <button className="btn-primary" onClick={finish}>내 스킬트리 보기</button>
-      <button className="btn-ghost" onClick={finish}>나중에 답하기</button>
-      <button className="btn-ghost" onClick={() => setStep(0)}>기본 정보 수정</button>
+    <h1 className="text-xl font-bold">창업 준비 설정</h1>
+    <label className="mt-3 block text-sm">
+      주당 준비 시간 <b>{f.weeklyHours}시간</b>
+      <input type="range" min={1} max={20} value={f.weeklyHours} disabled={saving}
+        onChange={e => setF({ ...f, weeklyHours: +e.target.value })} className="mt-2 w-full accent-[#1d2b48]" />
+    </label>
+    <AssistantChat large startupIntake onBusyChange={setChatBusy} />
+    {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
+    <div className="mt-4 flex flex-wrap gap-2">
+      <button className="btn-primary" disabled={saving || chatBusy} onClick={finish}>{saving ? "저장하는 중…" : "내 스킬트리 보기"}</button>
+      <button className="btn-ghost" disabled={saving} onClick={finish}>나중에 답하기</button>
+      <button className="btn-ghost" disabled={saving} onClick={() => setStep(0)}>기본 정보 수정</button>
     </div>
   </div>;
   return (
@@ -166,6 +197,17 @@ function Form({ start }: { start: Profile }) {
                   <option>졸업예정</option>
                 </select>
               </label>
+              {startup && <label className="text-sm">
+                창업 단계 (선택)
+                <select className="input mt-1" value={f.startup?.stage ?? ""} onChange={(e) => setF({ ...f, startup: { ...f.startup, stage: e.target.value || undefined } })}>
+                  <option value="">아직 선택하지 않음</option>
+                  <option value="pre">예비창업자 (사업자 없음)</option>
+                  <option value="1">창업 1년 미만</option>
+                  <option value="3">창업 1년 이상 3년 미만</option>
+                  <option value="7">창업 3년 이상 7년 미만</option>
+                  <option value="10">창업 7년 이상 10년 미만</option>
+                </select>
+              </label>}
             </div>
             <p className="text-xs text-slate-400">
               학과·학년·학적은 본인이 입력한 값이며 학교 시스템으로 확인한 정보가 아니에요. 학과 목록 출처:{" "}
@@ -184,12 +226,12 @@ function Form({ start }: { start: Profile }) {
             </h1>
             <div className="rounded-lg bg-navy/5 px-4 py-3 text-sm">
               <b>
-                {dept.name} {f.grade}학년 · {startup ? '창업 준비' : stage.stage} 단계
+                {dept.name} {f.grade}학년 · {stage.stage} 단계
               </b>
-              <p className="text-slate-600">{startup ? '아이디어와 팀을 바탕으로 이미 준비한 결과물을 골라 주세요.' : stage.tip}</p>
+              <p className="text-slate-600">{stage.tip}</p>
             </div>
             <p className="text-sm text-slate-500">
-              {startup ? '창업 공고의 제출물·양식·심사항목에서 준비 과제를 골랐어요.' : `${dept.name} 학생이 많이 준비하는 항목을 골랐어요.`} 체크한 항목은 자기 보고로 저장해요.
+              {dept.name} 학생이 많이 준비하는 항목을 골랐어요. 체크한 항목은 자기 보고로 저장해요.
             </p>
             {groups.map((g) => (
               <section key={g.kind}>
@@ -225,17 +267,6 @@ function Form({ start }: { start: Profile }) {
           </div>
         )}
 
-        {step === 2 && startup && (
-          <div className="space-y-4">
-            <h1 className="text-xl font-bold">팀의 창업 준비를 이어가요</h1>
-            <p className="text-sm text-slate-500">사업계획서·발표자료·시제품과 관련 준비 과제를 연결하고, 공고별 필수·선택 제출물을 확인해요.</p>
-            <label className="block text-sm">창업 단계
-              <select className="input mt-1" value={f.startup?.stage ?? 'pre'} onChange={(e) => setF({ ...f, startup: { ...f.startup, stage: e.target.value } })}>
-                <option value="pre">예비창업자</option><option value="1">창업 1년 미만</option><option value="3">창업 3년 미만</option>
-              </select>
-            </label>
-          </div>
-        )}
         {step === 2 && !startup && (
           <div className="space-y-4">
             <h1 className="text-xl font-bold">어떤 일을 해 보고 싶나요?</h1>
@@ -312,17 +343,18 @@ function Form({ start }: { start: Profile }) {
           </div>
         )}
 
+        {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
         <div className="mt-6 flex justify-between">
-          <button className="btn-ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
+          <button className="btn-ghost" disabled={step === 0 || saving} onClick={() => setStep(step - 1)}>
             이전
           </button>
           {step < 3 ? (
             <button className="btn-primary" disabled={!canNext} onClick={() => setStep(step + 1)}>
-              {step === 0 ? "보유 역량 진단하기" : "다음"}
+              {step === 0 ? (startup ? "창업 준비 이어가기" : "보유 역량 진단하기") : "다음"}
             </button>
           ) : (
-            <button className="btn bg-accent text-white" onClick={finish}>
-              <Sparkles size={16} /> 스킬트리 만들기
+            <button className="btn bg-accent text-white" disabled={saving} onClick={finish}>
+              <Sparkles size={16} /> {saving ? "저장하는 중…" : "스킬트리 만들기"}
             </button>
           )}
         </div>
@@ -343,5 +375,6 @@ export default function Onboarding() {
   }, [ready, session, skip, router]);
   if (!mounted || !ready || !session || skip) return null;
   // 기존 프로필이 있으면 그 값에서 시작(다시 설정)
-  return <Form key={session} start={{ ...(profile ?? blank), careerInterest: profile ? careerInterestOf(profile) : careerInterest ?? 'employment' }} />;
+  return <Form key={session} draftKey={profile ? undefined : `cuk:onboarding:${session}`}
+    start={{ ...(profile ?? blank), careerInterest: profile ? careerInterestOf(profile) : careerInterest ?? 'employment' }} />;
 }

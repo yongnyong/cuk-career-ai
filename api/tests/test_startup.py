@@ -95,6 +95,15 @@ def test_multiline_government_period_and_same_day_precision():
     assert application_status(start, end, raw, end) == "needs_review"
 
 
+def test_conflicting_times_and_conditional_closure_do_not_create_a_deadline_or_closure():
+    text = "접수기간: 2026-11-20 ~ 2026-11-27 14:00\n신청기간: 11.20 ~ 11.27 오후 3시"
+    assert application_period(text, 2026)[2] is None
+    assert application_status("2026-11-20", "2026-11-27", "모집 종료 시까지", "2026-11-25T15:01:00Z") == "within_announced_period"
+    assert application_status("2026-11-20", "2026-11-27T14:00:00+09:00", "", "2026-11-27T05:00:00Z") == "closed"
+    assert application_period("접수 마감: 2026.11.27 오후 3시", 2026)[2] == "2026-11-27T15:00:00+09:00"
+    assert application_period("신청기간: 11.20 ~ 11.27 14:00\n접수 마감: 11.27 15:00", 2026)[2] is None
+
+
 def test_download_token_is_not_persisted_with_stable_attachment_identity():
     page = '''<li><div class="file_name">사업계획서 양식.hwp</div>
         <a href="/cmm/fms/fileDown.do?atchFileId=FILE_123&amp;fileSn=1&amp;downloadToken=temporary">다운로드</a></li>'''

@@ -61,13 +61,14 @@ def test_credential_is_not_forwarded_saved_or_echoed_by_chat(tmp_path):
 
 def test_failed_transport_redacts_input_and_keeps_exception_details_private(tmp_path, monkeypatch, caplog):
     key = "synthetic-input_4832"
-    calls, _ = install_transport(monkeypatch, URLError(f"synthetic provider detail including {key}"))
+    failure = URLError(f"synthetic provider detail including {key}")
+    calls, _ = install_transport(monkeypatch, failure, failure)
     service = make_assistant(tmp_path, model.GeminiModel("synthetic-config-key", "gemini-fixture"))
     with client_for(service) as http, caplog.at_level(logging.INFO, logger=model.__name__):
         http.cookies.set("cuk_session", "alice-session")
         reply = http.post("/api/assistant/chat", json={"message": f"access_token={key}\n데이터 분석이 뭐야?"})
     assert reply.status_code == 503 and reply.json()["detail"]["code"] == "model_network_error"
-    assert len(calls) == 1 and key not in calls[0].data.decode()
+    assert len(calls) == 2 and all(key not in call.data.decode() for call in calls)
     assert key not in reply.text + caplog.text and "synthetic-config-key" not in caplog.text
     assert service.store.get_state("alice").revision == 0
 

@@ -49,13 +49,14 @@ def demo_headers(demo_id, profile=PROFILE):
 
 
 def test_profile_sends_only_study_fields():
-    facts = profile_facts(PROFILE).facts
+    facts = profile_facts({**PROFILE, "interests": ["ai-data", "private-free-text"]}).facts
     text = json.dumps([f.model_dump() for f in facts], ensure_ascii=False)
     assert "3" in {f.value for f in facts if f.kind == "grade"}
     assert any(f.kind == "goal" and f.value.startswith("취업") for f in facts)
     sources = {f.value: f.source for f in facts if f.kind == "skill"}
     assert set(sources.values()) == {"system", "user_claim"}  # 인증한 노드와 스스로 표시한 노드를 구분
-    for secret in ("secretid9", "2024", "부산", "2003", "905"):
+    assert any(f.kind == "interest" and f.source == "system" for f in facts)
+    for secret in ("secretid9", "2024", "부산", "2003", "905", "private-free-text"):
         assert secret not in text
 
 
@@ -170,6 +171,20 @@ def test_rag_endpoints_share_rank_and_verified_evidence_with_chat(fake):
     assert search.status_code == 200, search.text
     ids = [hit["postingId"] for hit in search.json()["hits"] if hit["postingId"].startswith("rag-")]
     assert len(ids) == 2
+    suggested = client.post("/api/assistant/chat", headers=headers, json={
+        "message": "LLM 응답 평가 공고 추천해줘", "conversationId": "rag-suggested",
+        "retrieval": {"scope": "suggested", "query": "판매직", "postingIds": []}})
+    assert suggested.status_code == 200, suggested.text
+    assert set(ids) <= {o["id"] for o in suggested.json()["opportunities"]}
+    assert not fake.calls
+    plan = client.get("/api/assistant/startup-plan", headers=headers).json()
+    saved_plan = client.patch("/api/assistant/startup-plan", headers=headers, json={
+        "revision": plan["revision"], "fields": {"idea": "검색 경로 검증용 아이디어"}})
+    assert saved_plan.status_code == 200 and saved_plan.json()["plan"]["idea"]
+    with_plan = client.post("/api/assistant/chat", headers=headers, json={
+        "message": "지원사업 신청 준비용 LLM 응답 평가 공고 추천해줘", "conversationId": "rag-existing-plan"})
+    assert with_plan.status_code == 200 and not with_plan.json()["startupPlanUpdated"]
+    assert set(ids) <= {o["id"] for o in with_plan.json()["opportunities"]}
     response = client.post("/api/assistant/chat", headers=headers, json={
         "message": "나한테 맞는 공고 알려줘", "conversationId": "rag-ranked",
         "retrieval": {"query": "LLM 응답 평가", "postingIds": list(reversed(ids))}})

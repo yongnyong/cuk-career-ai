@@ -210,7 +210,12 @@ class DocumentService:
                 r"실제|제출|실지원|확인된|(?:말한|알려\s*준|제공한)\s*정보만", request_text,
             )
         )
-        allowed = ([*claims, *(profile_facts if not profile.mock or fixture else [])])[:20]
+        allowed = [*claims, *(profile_facts if not profile.mock or fixture else [])]
+        if requirements.posting_requirements:
+            allowed.sort(key=lambda fact: not any(
+                mentioned(fact.value, label) for label in requirements.posting_requirements
+            ))
+        allowed = allowed[:20]
         background = [fact for fact in owned if fact.kind in ("department", "interest")]
         background.sort(key=lambda fact: (not mentioned(fact.value, topic), fact.id not in previous_ids))
         interest = draft_interest(requirements, background, topic)
@@ -248,6 +253,8 @@ class DocumentService:
                     if previous_text and len(previous_text.splitlines()) > 1 and previous_text.startswith("[AI 초안]") else "",
                     "previousFactIds": [fact.id for fact in prior],
                     "targetRole": requirements.role, "question": requirements.question,
+                    **({"targetPosting": {"title": requirements.posting_title, "requirements": requirements.posting_requirements,
+                                          "mock": requirements.posting_mock}} if requirements.posting_title else {}),
                     "minCharacters": requirements.minimum, "maxCharacters": requirements.maximum,
                     "facts": [model_fact(fact, fixture=fixture and fact.source in ("official", "system"))
                               for fact in allowed],

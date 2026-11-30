@@ -273,6 +273,8 @@ export interface StartupPlan {
     }>>;
   } | null;
   idea: string; customer: string; artifacts: string; goal: string; action: string; turns: number;
+  problem?: string; format?: string; differentiator?: string; strengths?: string; gaps?: string; support?: string;
+  exploring?: boolean;
   opportunity?: { id: string; title: string; version: number; source_url: string } | null;
   nodes: {
     id: string; title: string; action: string; completion: string; reason: string;

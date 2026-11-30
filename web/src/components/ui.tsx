@@ -1,8 +1,7 @@
 "use client";
 import { AlertTriangle, CheckCircle2, HelpCircle, Sparkles, XCircle } from "lucide-react";
-import { fmt, dday } from "@/lib/engine";
+import { fmt, dday, isOpen, latest } from "@/lib/engine";
 import type { Opportunity, OppType, Verdict } from "@/lib/types";
-import { latest } from "@/lib/engine";
 
 export function AiNotice({ className = "" }: { className?: string }) {
   return (
@@ -29,12 +28,14 @@ export function TypeTag({ type }: { type: OppType }) {
 }
 
 export function DDay({ opp, now }: { opp: Opportunity; now: Date }) {
+  const closed = <span className="chip bg-slate-200 text-slate-500">마감</span>;
+  if (opp.startup?.status === "closed") return closed;
   if (opp.opensAt && Date.parse(opp.opensAt) > now.getTime()) {
     return <span className="chip bg-slate-100 text-slate-600">접수 예정</span>;
   }
-  const d = dday(opp, now);
   if (opp.deadlineStatus === "unknown") return <span className="chip bg-slate-100 text-slate-600">기한 확인</span>;
-  if (d < 0) return <span className="chip bg-slate-200 text-slate-500">마감</span>;
+  if (!isOpen(opp, now)) return closed;
+  const d = dday(opp, now);
   return (
     <span className={`chip ${d <= 3 ? "bg-danger text-white" : d <= 7 ? "bg-orange-100 text-orange-700" : "bg-slate-100 text-slate-600"}`}>
       D-{d === 0 ? "Day" : d}

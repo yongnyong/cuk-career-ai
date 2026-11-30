@@ -1,11 +1,11 @@
 """Conservative, evidence-backed startup submission extraction. No model credentials needed."""
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from .startup_db import digest
 
 
-VERSION = "1"
+VERSION = "2"
 DOCUMENTS = {
     "사업계획서": r"사업\s*계획서",
     "발표자료": r"[Pp]itch\s*[Dd]eck|피치\s*덱|발표\s*자료|[Ii][Rr]\s*자료|투자\s*제안서",
@@ -31,6 +31,42 @@ DOC_HEADING = re.compile(r"^(?:[\d.\s□○■◦-]+)?(?:[가나다라][.)]\s*)?
 HEADING = re.compile(r"^(?:\d+[.)]|[□■]|[가나다라][.)])\s*")
 NO_SUBMIT = re.compile(r"제출\s*(?:불필요|하지\s*않|생략)|미제출\s*가능|제외|대필|대신\s*작성|허위|위배|위반|처벌|사업계획서\s*상|기\s*제출|사업계획서에\s*명시|제출서류\s*기반")
 DATE = re.compile(r"(?:(20\d{2})\s*[.년/-]\s*)?(\d{1,2})\s*[.월/-]\s*(\d{1,2})(?:\s*[.일])?")
+KST = timezone(timedelta(hours=9))
+CLOCK = re.compile(r"\s*(?:\([월화수목금토일](?:요일)?\)\s*)?(?:(오전|오후)\s*)?(\d{1,2})(?::(\d{2})|시(?:\s*(\d{1,2})분)?)(?!\d)")
+END_LABEL = re.compile(r"(?:신청|접수|모집)\s*마감")
+
+
+def period_bounds(raw, start, end):
+    """Recover times only from the matching endpoints of an application range."""
+    if not end:
+        return start, end
+    times = [set(), set()]
+    for line in (raw or "").splitlines():
+        matches = list(DATE.finditer(line))
+        if len(matches) == 1 and END_LABEL.search(line):
+            endpoints = [(1, matches[0], end)]
+        elif len(matches) == 2 and re.search(r"[~∼～–—-]|부터", line[matches[0].end():matches[1].start()]):
+            endpoints = [(0, matches[0], start), (1, matches[1], end)]
+        else:
+            continue
+        for index, match, day in endpoints:
+            if not day:
+                continue
+            parts = dates(match[0], day[:4])
+            clock = CLOCK.match(line, match.end())
+            if parts == [day[:10]] and clock:
+                hour, minute = int(clock[2]), int(clock[3] or clock[4] or 0)
+                if clock[1]:
+                    if not 1 <= hour <= 12:
+                        continue
+                    hour = hour % 12 + (12 if clock[1] == "오후" else 0)
+                if hour < 24 and minute < 60:
+                    times[index].add(f"{day[:10]}T{hour:02d}:{minute:02d}:00+09:00")
+    def bound(day, candidates):
+        if len(candidates) > 1:
+            return None
+        return next(iter(candidates), day)
+    return bound(start, times[0]), bound(end, times[1])
 
 
 def dates(text, year):
@@ -56,32 +92,43 @@ def application_period(text, year):
                     break
                 value += " " + following
             hits.append(value)
-    raw = "\n".join(dict.fromkeys(hits))
     parsed = [dates(line, year) for line in hits]
     periods = [values for values in parsed if len(values) >= 2]
     # Closing dates also appear inside application instructions and may be amended there.
     end_candidates = {values[-1] for values in periods}
     for line in lines:
-        if "발표" not in line and re.search(r"신청\s*방법|신청\s*마감|접수\s*마감", line):
+        if "발표" not in line and (END_LABEL.search(line) or re.search(r"신청\s*방법", line)):
             values = dates(line, year)
             if values:
                 end_candidates.add(values[-1])
+                if END_LABEL.search(line):
+                    hits.append(line)
+    raw = "\n".join(dict.fromkeys(hits))
     if len(end_candidates) > 1:
         return raw, None, None, "본문의 접수 마감 표현이 달라 원문 확인 필요"
     if periods:
-        return raw, periods[0][0], periods[0][-1], None
+        start, end = period_bounds(raw, periods[0][0], periods[0][-1])
+        if not start or not end:
+            return raw, None, None, "본문의 접수 시각이 달라 원문 확인 필요"
+        return raw, start, end, None
+    if len(end_candidates) == 1 and any(END_LABEL.search(line) for line in hits):
+        _, end = period_bounds(raw, None, next(iter(end_candidates)))
+        return raw, None, end, None if end else "본문의 접수 시각이 달라 원문 확인 필요"
     return raw, None, None, "접수 기간 확인 필요" if not raw else None
 
 
 def application_status(start, end, text, today):
-    if re.search(r"조기종료|모집\s*종료|접수\s*종료", text):
+    if re.search(r"(?:조기\s*종료|모집\s*종료|접수\s*종료)(?!\s*(?:시|후|예정|가능|될\s*수))", text):
         return "closed"
-    if end and end < today:
+    now = datetime.fromisoformat(today)
+    now = now.replace(tzinfo=KST) if now.tzinfo is None else now.astimezone(KST)
+    day = now.date().isoformat()
+    if end and (end[:10] < day or "T" in end and datetime.fromisoformat(end) <= now):
         return "closed"
-    if start and start > today:
+    if start and (start[:10] > day or "T" in start and datetime.fromisoformat(start) > now):
         return "upcoming"
     # Same-day closing time, remaining budget, and early closure require a live check.
-    if end and end > today and start:
+    if end and (end[:10] > day or "T" in end) and start:
         return "within_announced_period"
     return "needs_review"
 

@@ -202,7 +202,7 @@ def build_posting(url, title, published, sources, attachments, now):
                     if row["necessity"] != "needs_review" or row["document_type"] not in supported_types]
     for row in requirements:
         if row["stage"] == "application" and not row["deadline_date"] and end:
-            row.update(deadline_text=period, deadline_date=end, deadline_precision="day")
+            row.update(deadline_text=period, deadline_date=end[:10], deadline_precision="day")
     if not any(r["necessity"] != "needs_review" for r in requirements):
         notes.append("본문에서 명시적 제출물 미추출. 서류 없음으로 해석하지 않음")
     eligibility = "\n".join(line for line in body.splitlines() if re.search(
@@ -214,8 +214,8 @@ def build_posting(url, title, published, sources, attachments, now):
         "source_site": "K-Startup(창업진흥원)" if 'k-startup.go.kr' in url else "기업마당" if "bizinfo" in url else "가톨릭대학교",
         "category": category(title), "published_date": published,
         "application_period": period, "application_start": start, "application_end": end,
-        "application_end_precision": "day" if end else None,
-        "application_status": application_status(start, end, body, now[:10]),
+        "application_end_precision": ("minute" if "T" in end else "day") if end else None,
+        "application_status": application_status(start, end, body, now),
         "eligibility_text": eligibility, "support_text": support,
         "review_notes": json.dumps(notes, ensure_ascii=False),
         "content_hash": digest("\n".join(sorted(s["content_hash"] for s in sources))),

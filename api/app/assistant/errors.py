@@ -23,11 +23,14 @@ class ModelUnavailable(AssistantError):
     code = "model_unavailable"
 
     def __init__(self, message: str, *, upstream_status: int | None = None,
-                 operation: str | None = None, reason: str | None = None):
+                 operation: str | None = None, reason: str | None = None, phase: str | None = None,
+                 schema_diagnostics: tuple[str, ...] = ()):
         super().__init__(message)
         self.upstream_status = upstream_status
         self.operation = operation
         self.reason = reason
+        self.phase = phase
+        self.schema_diagnostics = schema_diagnostics
 
 
 class ModelTimeout(ModelUnavailable):
@@ -65,6 +68,10 @@ class ModelRequestRejected(ModelUnavailable):
     code = "model_request_rejected"
 
 
+class ModelSchemaRejected(ModelRequestRejected):
+    code = "model_schema_rejected"
+
+
 class ModelNetworkError(ModelUnavailable):
     code = "model_network_error"
 
@@ -76,6 +83,10 @@ class ModelInvalidResponse(ModelUnavailable):
 
 class ModelInvalidJSON(ModelInvalidResponse):
     code = "model_invalid_json"
+
+
+class ModelInvalidSchema(ModelInvalidResponse):
+    code = "model_invalid_schema"
 
 
 class UnsupportedDocument(AssistantError):

@@ -1,10 +1,12 @@
 """FastAPI integration, composed with the existing application session dependency."""
 
 from collections.abc import Callable
+from concurrent.futures import Future, TimeoutError
 from datetime import datetime
+import hashlib
 from threading import Lock
 from time import monotonic
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from typing import Literal
 from pydantic import Field
 
@@ -17,25 +19,36 @@ from .contracts import (
     Identifier, MemoryEdit, NarrativeRequest, NarrativeResult, Screen,
 )
 from .document_formats import MAX_UPLOAD_BYTES, MIME_TYPES
-from .errors import AssistantError, UploadTooLarge
+from .errors import AssistantError, Conflict, UploadTooLarge
+from .model import model_request
 from .service import AssistantService
 
 
-def _error(error: AssistantError) -> HTTPException:
-    return HTTPException(error.status, {"code": error.code, "message": str(error)})
+def _error(error: AssistantError, request_id: str) -> HTTPException:
+    return HTTPException(error.status, {"code": error.code, "message": str(error)},
+                         headers={"X-Request-ID": request_id, "Cache-Control": "no-store"})
 
 
 class AssistantRoute(APIRoute):
     def get_route_handler(self):
         handler = super().get_route_handler()
+        stage = self.name
 
         async def run(request: Request):
             try:
-                response = await handler(request)
+                with model_request(stage, log_empty=stage == "chat") as request_id:
+                    response = await handler(request)
             except AssistantError as error:
-                raise _error(error) from None
+                raise _error(error, request_id) from None
             except RequestValidationError:
-                raise HTTPException(422, {"code": "invalid_input", "message": "요청 입력값을 확인해 주세요."}) from None
+                raise HTTPException(
+                    422, {"code": "invalid_input", "message": "요청 입력값을 확인해 주세요."},
+                    headers={"X-Request-ID": request_id, "Cache-Control": "no-store"},
+                ) from None
+            except HTTPException as error:
+                error.headers = {**(error.headers or {}), "X-Request-ID": request_id, "Cache-Control": "no-store"}
+                raise
+            response.headers["X-Request-ID"] = request_id
             response.headers["Cache-Control"] = "no-store"
             return response
 
@@ -97,6 +110,8 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
     """Reuse main.current_user. Never read a user ID from headers, query, or body."""
     router = APIRouter(prefix="/api/assistant", tags=["career-assistant"], route_class=AssistantRoute)
     limit = _RateLimit()
+    in_flight: dict[tuple[str, str, str], tuple[str, Future[ChatResult]]] = {}
+    in_flight_lock = Lock()
 
     def owner(user=Depends(current_user)) -> str:
         return user.id
@@ -107,21 +122,71 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
 
     @router.post("/chat", response_model=ChatResult)
     def chat(body: ChatRequest, user_id: str = Depends(limited_owner)):
-        from .startup_plan import chat_plan, is_plan_message
-        from .service_data import FOCUS, RETRIEVAL_QUERY
-        focus = FOCUS.set(tuple(body.retrieval.posting_ids)) if body.retrieval is not None else None
-        query = RETRIEVAL_QUERY.set(body.retrieval.query) if body.retrieval is not None else None
+        if not body.request_id:
+            return run_chat(body, user_id)
+        key = user_id, body.conversation_id, body.request_id
+        fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+        with in_flight_lock:
+            existing = in_flight.get(key)
+            if existing:
+                saved_fingerprint, future = existing
+                if saved_fingerprint != fingerprint:
+                    raise Conflict("이미 사용한 요청 ID예요.")
+            else:
+                future = Future()
+                in_flight[key] = fingerprint, future
+        if existing:
+            try:
+                return future.result(timeout=95)
+            except TimeoutError:
+                raise Conflict("같은 질문을 처리 중이에요. 잠시 뒤 다시 시도해 주세요.") from None
+        try:
+            result = run_chat(body, user_id, fingerprint)
+            future.set_result(result)
+            return result
+        except Exception as error:
+            future.set_exception(error)
+            raise
+        finally:
+            with in_flight_lock:
+                in_flight.pop(key, None)
+
+    def run_chat(body: ChatRequest, user_id: str, fingerprint: str | None = None):
+        from .context import is_opportunity_search, mentions_opportunity
+        from .practice import practice_request
+        from .startup_plan import chat_plan, is_intake_advice, is_plan_message, wants_personal_quests
+        from .service_data import FOCUS
+        focus = None
+        if body.retrieval and body.retrieval.scope == "restricted":
+            ids = body.retrieval.posting_ids
+            header_ids = FOCUS.get()
+            focus = FOCUS.set(tuple(pid for pid in ids if header_ids is None or pid in header_ids))
         try:
             state = service.store.get_state(user_id)
-            if body.mode == "startup_intake" or body.context.startup_node_id or (
-                state.startup_plan and is_plan_message(body.message)):
-                return chat_plan(service, user_id, body)
-            return service.chat(user_id, body)
+            quests = (body.mode == "startup_intake" or state.startup_plan) and wants_personal_quests(body.message)
+            if body.mode == "startup_intake" and not quests and is_intake_advice(body.message):
+                return service.chat(user_id, body, state=state)
+            searching = is_opportunity_search(body.message)
+            node_question = (body.context.startup_node_id and not body.context.document_id and not searching
+                             and not mentions_opportunity(body.message) and not practice_request(body.message))
+            if body.mode == "startup_intake" or quests or node_question or (
+                state.startup_plan and not searching and is_plan_message(body.message)):
+                prior = AssistantService._prior_response(state.conversations.get(body.conversation_id), body, fingerprint)
+                if prior:
+                    return prior
+                try:
+                    return chat_plan(service, user_id, body, state)
+                except Conflict:
+                    if body.request_id:
+                        fresh = service.store.get_state(user_id)
+                        prior = AssistantService._prior_response(fresh.conversations.get(body.conversation_id), body, fingerprint)
+                        if prior:
+                            return prior
+                    raise
+            return service.chat(user_id, body, state=state)
         finally:
             if focus is not None:
                 FOCUS.reset(focus)
-            if query is not None:
-                RETRIEVAL_QUERY.reset(query)
 
     @router.post("/opportunity-search")
     def search_opportunities(body: OpportunitySearchRequest, user_id: str = Depends(owner)):
@@ -139,7 +204,7 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         return explain(search, service.model, body.query, body.posting_ids,
                        index_version=body.index_version, focus=body.focus)
 
-    from .startup_plan import PlanPatch, StartupPlan, select_opportunity, update_plan
+    from .startup_plan import ACTIONS, FACT_FIELDS, PlanPatch, StartupPlan, select_opportunity, update_plan
     from .startup_application import ApplicationRequest, apply_request, application_view
 
     @router.get("/startup-plan")
@@ -172,9 +237,9 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         state = service.store.get_state(user_id)
         if state.revision != body.revision:
             raise Conflict("다른 창에서 변경됐어요. 최신 계획을 읽고 다시 적용해 주세요.")
-        if any(k not in ("idea", "customer", "artifacts", "goal", "action") or len(v) > 240 for k, v in body.fields.items()):
+        if any(k not in FACT_FIELDS or len(v) > 240 for k, v in body.fields.items()):
             raise HTTPException(422, "허용된 창업 정보만 수정할 수 있어요.")
-        if body.fields.get("action") not in (None, "", "preorder", "demo", "launch", "competition", "customer"):
+        if body.fields.get("action") not in (None, *ACTIONS):
             raise HTTPException(422, "지원하는 창업 목표를 선택해 주세요.")
         plan = update_plan(state.startup_plan or StartupPlan(), body.fields, new_project=body.new_project)
         if body.opportunity_id:
@@ -196,7 +261,7 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         plan = update_plan(plan, {}, model=getattr(service, "model", None))
         state.startup_plan = plan
         service.store.save_state(user_id, state)
-        return {"revision": state.revision + 1, "plan": plan}
+        return {"revision": state.revision + 1, "plan": plan, "application_stale": application_view(plan)}
 
     @router.get("/conversations/{conversation_id}", response_model=HistoryResponse)
     def history(conversation_id: Identifier, user_id: str = Depends(owner)):
@@ -227,7 +292,11 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
             media: {"schema": {"type": "string", "format": "binary"}} for media in MIME_TYPES.values()
         }}
     })
-    async def upload(request: Request, filename: str, user_id: str = Depends(limited_owner)):
+    async def upload(request: Request, filename: str | None = None, user_id: str = Depends(limited_owner)):
+        if filename is None:
+            filename = unquote(request.headers.get("x-assistant-filename", ""))
+        if not filename or len(filename) > 255:
+            raise HTTPException(422, {"code": "invalid_input", "message": "파일 이름을 확인해 주세요."})
         content = bytearray()
         async for chunk in request.stream():
             if len(content) + len(chunk) > MAX_UPLOAD_BYTES:

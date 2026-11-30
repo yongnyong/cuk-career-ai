@@ -1,5 +1,6 @@
 """Public posting chunks, BM25 retrieval and optional cached embedding retrieval."""
 import argparse
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -153,6 +154,7 @@ def tokens(text):
 _DOCUMENTS = {}  # 문단 본문 → 낱말 수. 검색마다 수천 문단을 다시 쪼개지 않는다
 
 
+@lru_cache(maxsize=32768)
 def _document(quote):
     document = _DOCUMENTS.get(quote)
     if document is None:
@@ -164,6 +166,8 @@ def _document(quote):
 
 def keyword_scores(sections, query):
     words = set(tokens(query))
+    if not words:
+        return {}
     documents = [_document(section.quote) for section in sections]
     frequencies = Counter(term for document in documents for term in document)
     average = sum(sum(document.values()) for document in documents) / max(1, len(documents))
@@ -269,14 +273,15 @@ class OpportunitySearch:
                 progress(min(start + batch_size, len(pending)), len(pending))
         return len(pending)
 
-    def search(self, query, kind, *, offset=0, limit=100, focus="", retrieval=None, fusion=None):
-        retrieval = retrieval or getattr(self.embeddings, "default_retrieval", "hybrid")
+    def search(self, query, kind, *, offset=0, limit=100, focus="", retrieval=None, fusion=None, posting_ids=None, allow_embeddings=True):
+        retrieval = (retrieval if allow_embeddings else "keyword") or getattr(self.embeddings, "default_retrieval", "hybrid")
         if retrieval not in {"keyword", "semantic", "hybrid"}:
             raise ValueError("Unknown retrieval mode")
         from ..assistant.privacy import redact
         query = redact(query).strip()[:600]
         sections, _ = self.refresh()
-        sections = [section for section in sections if section.kind == kind]
+        sections = [section for section in sections if section.kind == kind
+                    and (posting_ids is None or section.posting_id in posting_ids)]
         topic = next((words for pattern, words in _SUPPORT_TOPICS if kind == "startup"
                       and re.search(pattern, focus)), ())
         if topic:

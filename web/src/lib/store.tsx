@@ -126,11 +126,13 @@ const initial = (): State => ({
 });
 
 interface Ctx extends State {
+  allVisibleOpportunities: Opportunity[];
   recommendations: Recommendation[];
   preparationRecommendations: Recommendation[];
   opportunitySearch: { query: string; status: "idle" | "loading" | "ready" | "fallback"; mode?: string; indexVersion?: string; focus?: string };
   explainOpportunity: (id: string) => Promise<OpportunityExplanation | null>;
   ready: boolean; // 저장소 복원과 서버 세션 확인 완료 여부
+  treeSettled: boolean; // 공고와 공고 근거를 다 받아 트리 크기가 정해졌는지(그 전의 진화 판정은 믿지 않는다)
   mode: "server" | "local";
   isAdmin: boolean;
   catalog: CatalogOverrides; // 관리자가 고친 직무·스킬
@@ -151,8 +153,9 @@ interface Ctx extends State {
   getQuestAction: (() => Promise<string | undefined>) | null;
   signup: (id: string, pw: string, interest?: CareerInterest) => Promise<string | null>; // 실패 시 사유 반환
   login: (id: string, pw: string) => Promise<string | null>;
-  loginDemo: (id: string, profile: Profile) => void;
-  logout: () => void;
+  loginDemo: (id: string, profile: Profile) => Promise<string | null>;
+  logout: () => Promise<string | null>;
+  finishOnboarding: (profile: Profile) => Promise<string | null>;
   setProfile: (p: Profile) => void;
   setSkill: (skill: string, st: SkillState) => void;
   setScore: (skill: string, value: string) => void; // 점수·등급 저장(값이 있으면 완료로 표시)
@@ -178,48 +181,70 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [catalog, setCatalog] = useState<CatalogOverrides>({ skills: {}, jobs: {} });
   const [catalogVersion, setCatalogVersion] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false); // 서버가 알려준 관리자 여부(저장하지 않는다)
-  const [startupPlanError, setStartupPlanError] = useState("");
-  const [ownedPlan, setOwnedPlan] = useState<{ owner: string | null; plan: StartupPlan | null; revision: number }>({ owner: null, plan: null, revision: 0 });
+  const [oppsLoaded, setOppsLoaded] = useState(false); // 서버 공고 목록의 첫 응답(성공·실패)이 왔는지
+  const activeSession = useRef<string | null>(null);
+  const stateWrites = useRef(Promise.resolve());
+  useEffect(() => { activeSession.current = state.session; }, [state.session]);
+  const [planError, setPlanError] = useState<{ owner: string | null; message: string } | null>(null);
+  const startupPlanError = planError?.owner === state.session ? planError.message : "";
+  const [ownedPlan, setOwnedPlan] = useState<{
+    owner: string | null; plan: StartupPlan | null; revision: number; application_stale?: Record<string, boolean>;
+  }>({ owner: null, plan: null, revision: 0 });
+  // 서버에 저장된 계획이 없으면 시연 계정 서준은 준비해 둔 시연 계획을 쓴다
   const startupPlan = (ownedPlan.owner === state.session ? ownedPlan.plan : null)
     ?? (state.session === "demo-seojun" ? startupDemo as StartupPlan : null);
-  const [startupApplicationStale, setStartupApplicationStale] = useState<Record<string, boolean>>({});
+  const startupApplicationStale = useMemo(() => ownedPlan.owner === state.session ? ownedPlan.application_stale ?? {} : {}, [ownedPlan, state.session]);
   const refreshStartupPlan = useCallback(async () => {
+    if (!state.session || activeSession.current !== state.session) return;
     const r = await call("/assistant/startup-plan", "GET", undefined, state.session);
-    if (r?.ok) setStartupApplicationStale(r.data.application_stale ?? {});
-    if (r?.ok) setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
-      ? previous : { owner: state.session, ...r.data });
+    if (r?.ok && activeSession.current === state.session) {
+      setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
+        ? previous : { owner: state.session, ...r.data });
+    }
   }, [state.session]);
   const saveStartupApplication = useCallback(async (body: object, revision = ownedPlan.revision) => {
+    if (!state.session || activeSession.current !== state.session) throw new Error("다시 로그인해 주세요.");
     const r = await call("/assistant/startup-application", "POST", { ...body, revision }, state.session);
     if (!r?.ok) {
       if (r?.status === 409) throw new Error("다른 창에서 변경됐어요. 팀 정보를 다시 불러온 뒤 수정 내용을 확인해 주세요.");
       throw new Error("초안을 저장하지 못했어요. 팀 아이디어·대상 고객과 서버 연결을 확인해 주세요.");
     }
-    setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
-      ? previous : { owner: state.session, ...r.data });
-    setStartupApplicationStale(r.data.application_stale ?? {});
+    if (activeSession.current === state.session) {
+      setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
+        ? previous : { owner: state.session, ...r.data });
+    }
   }, [ownedPlan.revision, state.session]);
   const patchStartupPlan = useCallback(async (body: object) => {
+    if (!state.session || activeSession.current !== state.session) throw new Error("다시 로그인해 주세요.");
     const latest = await call("/assistant/startup-plan", "GET", undefined, state.session);
-    if (!latest?.ok) throw new Error("계획을 읽지 못했어요. 다시 시도해 주세요.");
-    let r = await call("/assistant/startup-plan", "PATCH", { ...body, revision: latest.data.revision }, state.session);
-    if (r?.status === 409) {
-      const fresh = await call("/assistant/startup-plan", "GET", undefined, state.session);
-      if (fresh?.ok) r = await call("/assistant/startup-plan", "PATCH", { ...body, revision: fresh.data.revision }, state.session);
+    if (!latest?.ok || activeSession.current !== state.session) throw new Error("계획을 읽지 못했어요. 다시 시도해 주세요.");
+    if (ownedPlan.owner === state.session && JSON.stringify(latest.data.plan) !== JSON.stringify(ownedPlan.plan)) {
+      setOwnedPlan({ owner: state.session, ...latest.data });
+      throw new Error("다른 창에서 계획이 바뀌었어요. 최신 내용을 확인하고 다시 적용해 주세요.");
     }
-    if (!r?.ok) throw new Error("계획을 저장하지 못했어요. 새로고침 후 다시 시도해 주세요.");
-    setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
-      ? previous : { owner: state.session, ...r.data });
+    const r = await call("/assistant/startup-plan", "PATCH", { ...body, revision: latest.data.revision }, state.session);
+    if (r?.status === 409) {
+      await refreshStartupPlan();
+      throw new Error("다른 창에서 계획이 바뀌었어요. 최신 내용을 확인하고 다시 적용해 주세요.");
+    }
+    if (!r?.ok) throw new Error(r?.data?.detail?.message ?? r?.data?.detail ?? "계획을 저장하지 못했어요. 다시 시도해 주세요.");
+    if (activeSession.current === state.session) {
+      setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision
+        ? previous : { owner: state.session, ...r.data });
+    }
+  }, [ownedPlan.owner, ownedPlan.plan, refreshStartupPlan, state.session]);
+  const setStartupPlanError = useCallback((message: string) => {
+    if (activeSession.current === state.session) setPlanError(message ? { owner: state.session, message } : null);
   }, [state.session]);
   const editStartupPlan = useCallback(async (fields: Record<string, string>, newProject = false) => {
     if (!Object.keys(fields).length && !newProject) return;
     try { await patchStartupPlan({ fields, new_project: newProject }); setStartupPlanError(""); }
-    catch { setStartupPlanError("계획을 저장하지 못했어요. 다시 시도해 주세요."); }
-  }, [patchStartupPlan]);
+    catch (error) { setStartupPlanError(error instanceof Error ? error.message : "계획을 저장하지 못했어요."); }
+  }, [patchStartupPlan, setStartupPlanError]);
   const selectStartupOpportunity = useCallback(async (id: string) => {
     try { await patchStartupPlan({ opportunity_id: id }); setStartupPlanError(""); }
-    catch { setStartupPlanError("공고를 연결하지 못했어요. 팀 정보와 대회·지원사업 목표, 서버에 저장된 공고를 확인해 주세요."); }
-  }, [patchStartupPlan]);
+    catch (error) { setStartupPlanError(error instanceof Error ? error.message : "공고를 연결하지 못했어요."); }
+  }, [patchStartupPlan, setStartupPlanError]);
   useEffect(() => {
     if (!ready || !state.session) return;
     const sync = () => { void refreshStartupPlan(); };
@@ -241,8 +266,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const opportunities = [...(saved.opportunities ?? []), ...SEED_OPPORTUNITIES.filter((o) => !have.has(o.id))];
         const scenario = PERSONAS.find((person) => person.id === saved.session);
         const profile = scenario && saved.profile ? restoreDemoProfile(scenario.profile, saved.profile) : saved.profile;
+        const localSession = scenario || (saved.session && saved.users?.[saved.session]);
         setState({ ...initial(), ...saved, opportunities, profile,
-          careerInterest: profile ? careerInterestOf(profile) : saved.careerInterest });
+          careerInterest: profile ? careerInterestOf(profile) : saved.careerInterest,
+          ...(!localSession && { ...emptyUser(), session: null }) });
       }
     } catch {
       /* 저장소 사용 불가 시 기본값 */
@@ -272,20 +299,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try {
       // Exclude public snapshots before serialization, rather than after a quota failure.
       const saved = JSON.stringify({ ...state,
+        ...(mode === "server" && !isDemo(state.session) && { ...emptyUser(), session: null }),
         opportunities: state.opportunities.filter(o => !isCollected(o) || o.id.startsWith("man-")) });
       if (saved === lastSaved.current) return;
       localStorage.setItem(KEY, saved);
       lastSaved.current = saved;
     } catch { /* Browser storage may be disabled. */ }
-  }, [state, ready]);
+  }, [state, ready, mode]);
 
   // 서버 모드: 내 데이터가 바뀌면 잠시 모아 서버에 저장
   const { session, profile, careerInterest, followed, quests, notices, newOpps } = state;
+  const writeUserState = useCallback((owner: string, data: UserData) => {
+    const previous = stateWrites.current;
+    const write = previous.then(() => activeSession.current === owner
+      ? call("/me/state", "PUT", { state: data })
+      : null);
+    stateWrites.current = write.then(() => undefined);
+    return write;
+  }, []);
   useEffect(() => {
-    if (!ready || mode !== "server" || !session || isDemo(session)) return;
-    const t = setTimeout(() => call("/me/state", "PUT", { state: { profile, careerInterest, followed, quests, notices, newOpps } }), 600);
+    // During first-time setup the form saves the first complete profile explicitly.
+    if (!ready || mode !== "server" || !session || isDemo(session) || !profile) return;
+    const t = setTimeout(() => { void writeUserState(session, { profile, careerInterest, followed, quests, notices, newOpps }); }, 600);
     return () => clearTimeout(t);
-  }, [ready, mode, session, profile, careerInterest, followed, quests, notices, newOpps]);
+  }, [ready, mode, session, profile, careerInterest, followed, quests, notices, newOpps, writeUserState]);
 
   // 상태 변경 후 알림 재계산
   const update = useCallback((fn: (s: State) => State) => {
@@ -308,6 +345,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const refresh = async () => {
       const request = ++sequence;
       const r = await call("/opportunities");
+      if (active) setOppsLoaded(true);
       if (!active || request !== sequence || !r?.ok || !Array.isArray(r.data)) return;
       const signature = JSON.stringify(r.data.map((o: Opportunity) => [o.id, o.versions]));
       if (signature === lastSignature) return;
@@ -333,19 +371,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
     return () => { current = false; };
   }, [ready]);
-  const visible = useMemo(() => {
+  const allVisibleOpportunities = useMemo(() => {
     const merged = new Map(startupCatalog.opportunities.map(o => [o.id, o]));
     for (const posting of state.opportunities) {
       const previous = merged.get(posting.id);
       if (!previous || latest(posting).version > latest(previous).version
-        || latest(posting).version === latest(previous).version && latest(posting).checkedAt >= latest(previous).checkedAt) {
+        || latest(posting).version === latest(previous).version && (
+          latest(posting).checkedAt > latest(previous).checkedAt
+          || latest(posting).checkedAt === latest(previous).checkedAt && startupCatalog === STARTUP_CATALOG)) {
         merged.set(posting.id, posting);
       }
     }
-    const all = visibleOpps({ opportunities: [...merged.values()], session }, isAdmin);
-    if (!profile || isAdmin) return all;
-    return all.filter((o) => careerInterestOf(profile) === "startup" ? o.type === "창업지원" : o.type !== "창업지원");
-  }, [state.opportunities, session, isAdmin, profile, startupCatalog]);
+    return visibleOpps({ opportunities: [...merged.values()], session }, isAdmin);
+  }, [state.opportunities, session, isAdmin, startupCatalog]);
+  const visible = useMemo(() => {
+    if (!profile || isAdmin) return allVisibleOpportunities;
+    return allVisibleOpportunities.filter((o) => careerInterestOf(profile) === "startup" ? o.type === "창업지원" : o.type !== "창업지원");
+  }, [allVisibleOpportunities, isAdmin, profile]);
   const asOf = state.now;
   const searchQuery = useMemo(() => profile ? opportunityQuery(profile, startupPlan) : "", [profile, startupPlan]);
   const searchFocus = profile && careerInterestOf(profile) === "startup" ? startupPlan?.goal ?? "" : "";
@@ -411,6 +453,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   } : null, [profile, asOf]);
   const signalKey = signalRequest ? JSON.stringify([session, catalogVersion, signalRequest]) : "";
   const [snapshot, setSnapshot] = useState<{ key: string; signals: TreeSignal[] }>();
+  const [signalDone, setSignalDone] = useState("");
   useEffect(() => {
     if (!ready || !signalRequest) return;
     let current = true;
@@ -418,12 +461,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (current && response?.ok && Array.isArray(response.data.signals)) {
         setSnapshot({ key: signalKey, signals: response.data.signals });
       }
+      if (current) setSignalDone(signalKey);
     });
     return () => { current = false; };
   }, [ready, signalKey, signalRequest]);
   const careerPath = useMemo(() => {
     if (!profile) return null;
-    const path = buildCareerPath(profile, visible, new Date(asOf), snapshot?.key === signalKey ? snapshot.signals : [], startupCatalog, startupPlan ?? undefined);
+    const path = buildCareerPath(profile, visible, new Date(asOf), snapshot?.key === signalKey ? snapshot.signals : [],
+      startupCatalog, startupPlan ?? undefined);
     return { ...path, tree: withMyNodes(path.tree, profile.myNodes?.[profile.jobId]) };
   }, [profile, signalKey, visible, asOf, snapshot, startupCatalog, startupPlan]);
   const recommendation = careerPath?.recommendedQuest;
@@ -454,6 +499,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       ...state,
       recommendations, preparationRecommendations, opportunitySearch, explainOpportunity,
       opportunities: visible,
+      allVisibleOpportunities,
       startupCatalog,
       startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity,
       startupApplicationStale, saveStartupApplication,
@@ -472,6 +518,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         return null;
       },
       ready,
+      treeSettled: oppsLoaded && (!signalRequest || signalDone === signalKey),
       mode,
       nowDate: new Date(state.now),
       signup: async (id, pw, interest) => {
@@ -508,7 +555,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         update((s) => ({ ...s, ...acc.data, session: id }));
         return null;
       },
-      loginDemo: (id, profile) =>
+      loginDemo: async (id, profile) => {
+        if (mode === "server") {
+          const result = await call("/auth/logout", "POST");
+          if (!result?.ok) return "서버 세션을 종료하지 못했어요. 다시 시도해 주세요.";
+        }
+        activeSession.current = id;
+        setIsAdmin(false);
         update((s) => {
           const restored = restoreDemoProfile(profile, s.users[id]?.data.profile);
           return {
@@ -521,11 +574,30 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           now: DEMO_START,
           users: s.users[id] ? s.users : { ...s.users, [id]: { salt: "", hash: "", data: emptyUser() } },
           };
-        }),
-      logout: () => {
-        if (mode === "server" && !isDemo(state.session)) void call("/auth/logout", "POST");
+        });
+        return null;
+      },
+      logout: async () => {
+        if (mode === "server" && !isDemo(state.session)) {
+          const result = await call("/auth/logout", "POST");
+          if (!result?.ok) return "로그아웃하지 못했어요. 다시 시도해 주세요.";
+        }
+        activeSession.current = null;
         setIsAdmin(false);
         update((s) => ({ ...s, ...emptyUser(), session: null }));
+        return null;
+      },
+      finishOnboarding: async (profile) => {
+        const owner = state.session;
+        if (!owner) return "다시 로그인해 주세요.";
+        const careerInterest = careerInterestOf(profile);
+        if (mode === "server" && !isDemo(owner)) {
+          const result = await writeUserState(owner, { ...pickUser(state), profile, careerInterest });
+          if (!result?.ok) return "프로필을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+        }
+        if (activeSession.current !== owner) return "로그인 계정이 바뀌었어요.";
+        update((s) => s.session === owner ? { ...s, profile, careerInterest } : s);
+        return null;
       },
       setProfile: (p) => update((s) => ({ ...s, profile: p, careerInterest: careerInterestOf(p) })),
       setScore: (skill, value) =>
@@ -540,7 +612,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return { ...s, profile: { ...recordSkill(s.profile, skill, status, inTree), scores } };
         }),
       setSkill: (skill, st) => {
-        if (skill.startsWith("SUP-")) { void patchStartupPlan({ node_id: skill, completed: st !== "none" }).then(() => setStartupPlanError("")).catch(() => setStartupPlanError("완료 상태를 저장하지 못했어요. 다시 시도해 주세요.")); return; }
+        if (skill.startsWith("SUP-")) {
+          void patchStartupPlan({ node_id: skill, completed: st !== "none" })
+            .then(() => setStartupPlanError(""))
+            .catch(error => setStartupPlanError(error instanceof Error ? error.message : "완료 상태를 저장하지 못했어요."));
+          return;
+        }
         update((s) => (s.profile ? { ...s, profile: recordSkill(s.profile, skill, st, !!careerPath?.tree.some((node) => node.skill === skill)) } : s));
       },
       follow: (id) => update((s) => (s.followed.includes(id) ? s : { ...s, followed: [...s.followed, id] })),
@@ -611,7 +688,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       resetDemo: () => update(() => initial()),
     }),
-    [state, update, ready, mode, isAdmin, catalog, catalogVersion, visible, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision],
+    [state, update, ready, oppsLoaded, signalDone, signalKey, signalRequest, mode, isAdmin, catalog, catalogVersion, visible, allVisibleOpportunities, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision, writeUserState, setStartupPlanError],
   );
 
   return <StoreCtx.Provider value={api}>{children}</StoreCtx.Provider>;

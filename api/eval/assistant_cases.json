@@ -1,0 +1,113 @@
+[
+  {
+    "id": "undecided", "group": "consultation", "student": [["department", "사회학과"], ["grade", "1"]],
+    "web_profile": {"departmentId": "sociology", "grade": 1},
+    "turns": [{"message": "진로를 아직 못 정했어요. 무엇부터 살펴볼까요?", "mock": {"consultation": {"answer": "이번 주에 관심 있는 수업 두 과목의 과제를 비교해 보세요. 어떤 작업에 더 시간을 쓰고 싶었는지 기록하면 탐색 기준을 하나 얻을 수 있어요."}}}]
+  },
+  {
+    "id": "early-employment", "group": "consultation", "student": [["department", "경영학과"], ["grade", "2"]],
+    "web_profile": {"departmentId": "business", "grade": 2},
+    "turns": [{"message": "저학년 때 취업 준비에서 무엇부터 하면 좋을까요?", "mock": {"consultation": {"answer": "관심 직무 한 곳의 최근 채용 요건을 읽고, 이번 학기 팀 과제에서 보여 줄 수 있는 역량 하나를 고르세요."}}}]
+  },
+  {
+    "id": "graduating", "group": "consultation", "student": [["department", "컴퓨터공학과"], ["grade", "4"], ["status", "졸업예정"]],
+    "web_profile": {"departmentId": "cs", "grade": 4},
+    "turns": [{"message": "졸업 전에 포트폴리오 한 개를 마무리하려면 뭐부터 해야 할까요?", "mock": {"consultation": {"answer": "완성도가 가장 높은 프로젝트를 고르고 재현 방법, 맡은 역할, 결과를 한 페이지에 정리하세요."}}}]
+  },
+  {
+    "id": "career-change", "group": "consultation", "student": [["goal", "영상 편집"], ["skill", "SQL", "beginner"]],
+    "turns": [{"message": "영상 편집에서 데이터 분석으로 진로를 바꾸려면 무엇을 먼저 확인할까요?", "mock": {"consultation": {"answer": "영상 성과 데이터로 작은 분석을 해 보세요. 조회수 차이를 설명하는 SQL 집계표 하나를 만들면 기존 경험도 활용할 수 있어요."}}}]
+  },
+  {
+    "id": "experienced-learner", "group": "learning", "student": [["skill", "Python", "intermediate"], ["study_time", "주 4시간"]],
+    "turns": [{"message": "이미 아는 Python으로 파일 처리 실습을 하려면 뭐가 좋나요?", "mock": {"consultation": {"answer": "형식이 다른 CSV 두 개를 읽어 한 표로 합치고 누락 행을 로그로 남기는 과제를 해 보세요."}}}]
+  },
+  {
+    "id": "beginner-learning", "group": "learning", "student": [["skill", "SQL", "beginner"], ["study_time", "주 2시간"]],
+    "turns": [{"message": "초보자가 SQL을 일주일 동안 어떻게 공부하면 좋을까요?", "mock": {"consultation": {
+      "answer": "작은 주문 데이터 하나로 조회에서 집계까지 연습해 보세요.",
+      "schedule": [
+        {"task": "주문 표의 열과 행을 확인해요.", "minutes": 20, "done": "열 이름을 3개 설명할 수 있어요."},
+        {"task": "WHERE로 주문을 필터링해요.", "minutes": 25, "done": "결과 행 수를 직접 셀 수 있어요."},
+        {"task": "날짜 구간을 조회해요.", "minutes": 25, "done": "경계 날짜가 포함됐는지 확인해요."},
+        {"task": "상품별 주문 수를 집계해요.", "minutes": 25, "done": "그룹별 합계가 전체 주문 수와 맞아요."},
+        {"task": "이전 쿼리를 순서대로 다시 실행해요.", "minutes": 25, "done": "쿼리와 예상 결과를 한 파일에 저장해요."},
+        {"task": "휴식", "minutes": 0, "done": "추가 과제 없이 쉬어요."},
+        {"task": "휴식", "minutes": 0, "done": "추가 과제 없이 쉬어요."}
+      ]
+    }}, "check": {"has": ["1일차", "7일차", "완료 기준"]}}]
+  },
+  {
+    "id": "certificate-preparation", "group": "memory",
+    "turns": [{"message": "저는 SQLD 자격증을 준비 중이에요. 기억해 줘.", "mock": {"memory": {"updates": [{"kind": "certification", "action": "set", "value": "SQLD", "quote": "저는 SQLD 자격증을 준비 중이에요.", "progress": "preparing"}]}}, "check": {"memory": {"SQLD": "preparing"}}}]
+  },
+  {
+    "id": "no-startup-idea", "group": "startup",
+    "turns": [{"message": "아직 아이디어를 정하지 못했어요.", "intake": true, "check": {"plan": {"exploring": true}, "has": ["공통 스킬트리"], "max_calls": 0}}]
+  },
+  {
+    "id": "idea-only", "group": "startup",
+    "turns": [{"message": "도서관 물품 예약 앱을 만들고 있어요.", "intake": true, "mock": {"startup_fields": {"idea": "도서관 물품 예약 앱"}}, "check": {"plan": {"idea": "도서관 물품 예약 앱", "customer": ""}, "max_calls": 1}}]
+  },
+  {
+    "id": "existing-prototype", "group": "quest",
+    "turns": [{"message": "동아리 출석 앱을 만들었어요. 고객은 동아리 운영진이에요. 작동하는 시제품이 있어요. 다음 주 시연을 할 계획이에요.", "intake": true, "mock": {"startup_fields": {"idea": "동아리 출석 앱", "customer": "동아리 운영진", "artifacts": "작동하는 시제품", "goal": "다음 주 시연"}}, "check": {"quest": "demo", "max_calls": 1}}]
+  },
+  {
+    "id": "music-assistant", "group": "startup",
+    "turns": [
+      {"message": "AI 작곡 보조 서비스를 만들고 있어요. 고객은 인디 뮤지션이에요.", "intake": true, "mock": {"startup_fields": {"idea": "AI 작곡 보조 서비스"}}, "check": {"plan": {"idea": "AI 작곡 보조 서비스", "customer": "인디 뮤지션"}, "question_not": ["customer_missing"], "max_calls": 1}},
+      {"message": "사용자 멜로디 분석과 코드 진행 추천을 핵심 기능으로 만들 거예요.", "intake": true, "mock": {"startup_fields": {"idea": "사용자 멜로디 분석과 코드 진행 추천을 핵심 기능으로 만들 거예요."}}, "check": {"plan": {"idea": "AI 작곡 보조 서비스"}, "plan_contains": {"format": ["사용자 멜로디 분석", "코드 진행 추천"]}, "question_not": ["goal_missing"], "max_calls": 1}, "depends_on": {"plan_fields.idea": [1], "question_selection": [1]}},
+      {"message": "Python, 머신러닝, 음악 제작 경험이 있고 시제품은 아직 없어요.", "intake": true, "mock": {"startup_fields": {"strengths": "파이썬·ML·음악 제작 경험", "artifacts": "시제품 미보유", "customer": "대형 음반사"}}, "check": {"plan": {"customer": "인디 뮤지션"}, "plan_contains": {"strengths": ["Python", "머신러닝", "음악 제작 경험"]}, "prototype_absent": true, "max_calls": 1}, "depends_on": {"plan_fields.customer": [1]}},
+      {"message": "한 달 이내 코드 진행 추천 시제품을 개발할 계획이에요.", "intake": true, "mock": {"startup_fields": {"goal": "시제품 개발", "artifacts": "코드 진행 추천 시제품"}}, "check": {"quest": "prototype", "quest_contains": ["예시 입력", "코드 진행 추천"], "plan_contains": {"goal": ["1개월 이내", "시제품 개발"]}, "question_not": ["goal_missing"], "max_calls": 1}, "depends_on": {"quest": [1], "quest_content": [1, 2]}},
+      {"message": "코드 진행 초안을 만들기 어렵다는 점이 고객의 불편이에요.", "intake": true, "mock": {"startup_fields": {"problem": "코드 진행 초안을 만들기 어렵다는 점"}}, "check": {"quest": "prototype", "plan": {"customer": "인디 뮤지션"}, "question_not": ["customer_missing"], "no_repeat_quest": true, "no_repeat_answer": true, "max_calls": 1}, "depends_on": {"quest": [1, 4], "plan_fields.customer": [1]}}
+    ]
+  },
+  {
+    "id": "online-shop", "group": "quest",
+    "turns": [{"message": "재활용 의류 쇼핑몰을 만들어요. 고객은 대학생이에요. 이번 달 시제품 제작이 목표예요.", "intake": true, "mock": {"startup_fields": {"idea": "재활용 의류 쇼핑몰", "customer": "대학생", "goal": "이번 달 시제품 제작"}}, "check": {"quest": "prototype", "has": ["재료", "점검표"]}}]
+  },
+  {
+    "id": "education-service", "group": "quest",
+    "turns": [{"message": "온라인 취업 교육 서비스를 준비해요. 고객은 복학생이에요. 시제품을 만들 계획이에요.", "intake": true, "mock": {"startup_fields": {"idea": "온라인 취업 교육 서비스", "customer": "복학생", "goal": "시제품을 만들 계획"}}, "check": {"quest": "prototype", "has": ["모의 운영", "운영안"]}}]
+  },
+  {
+    "id": "local-service", "group": "quest",
+    "turns": [{"message": "동네 자전거 방문 수리 서비스를 준비해요. 예약 시간대 혼선이 문제예요. 다음 달에 시제품 완성을 목표로 해요.", "intake": true, "mock": {"startup_fields": {"idea": "동네 자전거 방문 수리 서비스", "problem": "예약 시간대 혼선", "goal": "다음 달에 시제품 완성"}}, "check": {"quest": "prototype", "has": ["가설"]}}]
+  },
+  {
+    "id": "startup-correction", "group": "startup",
+    "start_plan": {"idea": "독서 앱", "customer": "독립서점"},
+    "turns": [{"message": "아이템은 독서 앱이 아니라 재고 관리 도구예요.", "intake": true, "mock": {"startup_fields": {"idea": "재고 관리 도구", "customer": ""}}, "check": {"plan": {"idea": "재고 관리 도구", "customer": "독립서점"}}}]
+  },
+  {
+    "id": "multiple-startup-facts", "group": "startup",
+    "turns": [{"message": "실내 식물 키트를 만들어요. 대상은 초보 재배자예요. 조립 실패가 문제예요. 종이 시제품이 있어요.", "intake": true, "mock": {"startup_fields": {"idea": "실내 식물 키트", "customer": "초보 재배자", "problem": "조립 실패", "artifacts": "종이 시제품"}}, "check": {"plan": {"problem": "조립 실패", "customer": "초보 재배자", "artifacts": "종이 시제품"}}}]
+  },
+  {
+    "id": "selected-skill", "group": "skill", "student": [["skill", "Python 기초", "beginner"]],
+    "turns": [{"message": "이 노드의 선수학습과 먼저 해 볼 실습을 알려 줘.", "screen": {"page": "tree", "job_id": "mock-ai-engineer", "skill_id": "mock-data-analysis"}, "mock": {"consultation": {"answer": "작은 CSV 파일을 열고 비어 있는 행의 개수를 세어 보세요."}}, "check": {"has": ["Python"]}}]
+  },
+  {
+    "id": "posting-recommendation", "group": "opportunity", "student": [["goal", "취업"], ["skill", "Python"]],
+    "turns": [
+      {"message": "취업 공고를 추천해 줘.", "check": {"posting": true, "has": ["마감"], "max_calls": 0}},
+      {"message": "이 공고에 지원하려면 어떻게 준비할까요?", "screen": {"opportunity_id": "mock-job-001"}, "mock": {"opportunity": {"preparationIds": ["documents"]}}, "check": {"posting": true, "has": ["마감", "이력서"]}}
+    ]
+  },
+  {
+    "id": "history-follow-up", "group": "consultation",
+    "turns": [
+      {"message": "가상 학습 예시 이름을 별빛노트라고 정해 줄래요?", "mock": {"consultation": {"answer": "예시 이름은 별빛노트예요."}}},
+      {"message": "그럼 앞서 정한 이름은 무엇이었나요?", "mock": {"consultation": {"answer": "별빛노트예요."}}, "check": {"has": ["별빛노트"], "max_answer_chars": 80}, "depends_on": {"required_markers": [1]}}
+    ]
+  },
+  {
+    "id": "missing-posting", "group": "opportunity",
+    "turns": [{"message": "이 공고의 지원금은 얼마예요?", "screen": {"page": "opportunities", "opportunity_id": "missing-notice"}, "check": {"has": ["찾지 못했어요"], "max_calls": 0}}]
+  },
+  {
+    "id": "memory-correction", "group": "memory", "start_memory": [{"kind": "certification", "value": "SQLD", "progress": "completed"}],
+    "turns": [{"message": "SQLD는 아직 취득하지 않았고 준비 중이에요. 기억해 줘.", "mock": {"memory": {"updates": [{"kind": "certification", "action": "replace", "value": "SQLD", "quote": "SQLD는 아직 취득하지 않았고 준비 중이에요.", "progress": "preparing"}]}}, "check": {"memory": {"SQLD": "preparing"}}}]
+  }
+]

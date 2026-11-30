@@ -1,10 +1,12 @@
 """Bounded dialogue history and a separate extractive summary."""
 import re
+from collections.abc import Iterable
 
 from .contracts import Conversation, Screen, Turn
 from .memory import asks_to_remember
 from .practice import PracticeRequest, asks_next_step, practice_request, refers_to_plan, refers_to_practice, reported_progress
 from .privacy import redact, redact_secrets, secret_values
+from .response_style import particle
 
 RECENT_TURNS = 6
 MAX_TURNS = 50
@@ -13,6 +15,13 @@ _EXAMPLE_NAME = re.compile(
     r"""예시(?:의)?\s*이름(?:을|으로|은|는)\s*["'“‘]?"""
     r"""([가-힣A-Za-z0-9][가-힣A-Za-z0-9 _-]{0,47}?)["'”’]?\s*(?:이라고|라고)\s*(?:정하|정해|부르|불러|지었|지어)"""
 )
+_PREVIOUS_NAME_QUESTION = re.compile(
+    r"(?:그럼\s*)?(?:아까|앞서|전에|이전에)\s*정한\s*(?:예시(?:의)?\s*)?이름(?:은|이)?\s*"
+    r"(?:뭐였나요|뭐였죠|뭐였어요|무엇이었나요|무엇이었죠|무엇이었어요)[?？.]*"
+)
+_CALLBACK = re.compile(r"아까|앞서|이전|지난번|전에\s*(?:말|정|추천)")
+_OPENING_CALLBACK = re.compile(r"처음(?:에)?\s*(?:말|정|얘기|상담)|첫\s*(?:발언|상담|대화)")
+_CALLBACK_STOP = {"아까", "앞서", "이전", "지난번", "사용자", "대해서", "알려줘", "어떻게", "무엇이었나요"}
 PracticeTurn = tuple[Turn, PracticeRequest]
 
 
@@ -52,6 +61,12 @@ def _consultation_turn(turn: Turn, *, include_practice: PracticeRequest | None =
         include_practice is not None and not asks_to_remember(turn.message)
         and not turn.result.needs_confirmation
     )
+
+
+def earlier_user_summary(turns: Iterable[Turn]) -> str:
+    lines = ["사용자 " + redact(turn.message)[:140] for turn in turns
+             if _consultation_turn(turn) and not turn.result.opportunities and not asks_to_remember(turn.message)]
+    return "\n".join(lines[-4:])
 
 
 def practice_context(conversation: Conversation, message: str, screen: Screen
@@ -109,24 +124,55 @@ def recent_example_names(conversation: Conversation, message: str) -> tuple[str,
     return tuple(names[-8:])
 
 
+def example_name_answer(conversation: Conversation, message: str) -> str | None:
+    if not _PREVIOUS_NAME_QUESTION.fullmatch(message.strip()):
+        return None
+    if not conversation.turns:
+        return "어느 예시의 이름을 말씀하시는지 알려 주세요."
+    names = {match[1].strip() for match in _EXAMPLE_NAME.finditer(conversation.turns[-1].message)}
+    if not names and len(conversation.example_names) == 1:
+        names = set(conversation.example_names)
+    if len(names) != 1:
+        return None
+    name = next(iter(names))
+    if redact(name) != name:
+        return None
+    return f"앞서 정한 예시 이름은 ‘{name}’{particle(name, '이에요', '예요')}."
+
+
 def model_history(conversation: Conversation, *, object_names: tuple[str, ...] = (), compact: bool = False,
-                  practice: PracticeTurn | None = None) -> dict:
+                  practice: PracticeTurn | None = None, topic: str = "", synthesis: bool = False,
+                  include_claims: bool = False) -> dict:
     anchor = practice[0] if practice else None
     anchor_limit = 3000 if practice and (practice[1].days or practice[1].mode == "task") else 800
-    turns = [turn for turn in conversation.turns[-RECENT_TURNS:] if turn is anchor or _consultation_turn(turn)]
+    limit = 12 if synthesis else RECENT_TURNS
+    turns = [turn for turn in conversation.turns[-limit:] if turn is anchor or _consultation_turn(turn) or (
+        include_claims and not (turn.narrative_prompt or turn.result.document or asks_to_remember(turn.message))
+    )]
     if anchor is not None and all(turn is not anchor for turn in turns):
         turns = [anchor, *turns[-(RECENT_TURNS - 1):]]
     summary = "\n".join(line for line in conversation.summary.splitlines()
                         if not _document_answer(line.partition(" / 답변 ")[2]))
-    if compact and not anchor:
+    if compact and not anchor and not synthesis:
         turns = turns[-3:]
+    if not anchor and not synthesis and (_CALLBACK.search(topic) or _OPENING_CALLBACK.search(topic)):
+        earlier = conversation.turns[:-RECENT_TURNS]
+        if _OPENING_CALLBACK.search(topic):
+            older = next((turn for turn in earlier if _consultation_turn(turn)), None)
+        else:
+            keywords = set(re.findall(r"[\w+#]{3,}", topic.casefold())) - _CALLBACK_STOP
+            older = next((turn for turn in reversed(earlier)
+                          if _consultation_turn(turn) and any(word in turn.message.casefold() for word in keywords)), None)
+        if older:
+            turns = [older, *turns[-(2 if compact else RECENT_TURNS - 1):]]
     return {
         "summary": redact(summary, object_names=object_names)[-600:],
         "recent": [
             {
                 "page": redact(turn.context.page),
-                "user": redact(turn.message, object_names=object_names)[:350] if not turn.memory_evidence else "",
-                "assistant": redact(turn.result.answer, object_names=object_names)[:anchor_limit if turn is anchor else 450],
+                "user": redact(turn.message, object_names=object_names)[:350] if include_claims or not turn.memory_evidence else "",
+                "assistant": redact(turn.result.answer, object_names=object_names)[:anchor_limit if turn is anchor
+                                                                                 else 160 if synthesis else 450],
                 **({"priorPractice": True} if turn is anchor else {}),
             }
             for turn in turns

@@ -17,7 +17,7 @@ function Body() {
   const s = useStore();
   const p = s.profile!;
   const now = s.nowDate;
-  const o = s.opportunities.find((x) => x.id === id);
+  const o = s.allVisibleOpportunities.find((x) => x.id === id);
   if (!o) return <Empty>공고를 찾을 수 없어요.</Empty>;
   const v = latest(o);
   const { results, overall } = evaluate(o, p);

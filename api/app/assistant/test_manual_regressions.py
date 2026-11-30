@@ -192,7 +192,7 @@ def test_reported_comparison_returns_advice_and_remembers_evidence_in_one_call(m
     assert set(body["generationConfig"]["responseSchema"]["required"]) == {"answer", "updates"}
     payload = json.loads(body["contents"][0]["parts"][0]["text"])
     assert [role["name"] for role in payload["careerCandidates"]] == ["데이터 분석가"]
-    assert "general industry context" in body["systemInstruction"]["parts"][0]["text"]
+    assert "일반적인 업계 맥락" in body["systemInstruction"]["parts"][0]["text"]
     assert len(request.data) < 7500
     assert "stage=consultation_with_memory" in caplog.text and "calls=1 attempts=1" in caplog.text
     assert "request_bytes=" in caplog.text and "timeout_ms=8000" in caplog.text
@@ -226,7 +226,9 @@ def test_comparison_surfaces_owned_interests_and_skill_evidence_even_with_generi
 def test_comparison_transport_errors_are_retryable_by_client_without_partial_state(
     monkeypatch, tmp_path, caplog, failure, status, code,
 ):
-    calls, waits = install_transport(monkeypatch, failure, candidate({"answer": "비교 상담 답변", "updates": []}))
+    # 멈춘 응답(시간 초과)은 서버가 한 번 다시 보낸다. 다시 보낸 것도 멈추면 클라이언트가 재시도할 수 있는 오류로 끝난다
+    attempts = 2 if isinstance(failure, TimeoutError) else 1
+    calls, waits = install_transport(monkeypatch, *[failure] * attempts, candidate({"answer": "비교 상담 답변", "updates": []}))
     service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
     http = client_for(service)
     http.cookies.set("cuk_session", "alice-session")
@@ -235,13 +237,13 @@ def test_comparison_transport_errors_are_retryable_by_client_without_partial_sta
         error = http.post("/api/assistant/chat", json=body)
     assert error.status_code == status and error.json()["detail"]["code"] == code
     assert "다시" in error.json()["detail"]["message"]
-    assert service.store.get_state("alice").revision == 0 and len(calls) == 1 and not waits
+    assert service.store.get_state("alice").revision == 0 and len(calls) == attempts and not waits
     assert "phase=upstream_open " in caplog.text and f"error={code}" in caplog.text
     assert "private upstream" not in caplog.text
     recovered = http.post("/api/assistant/chat", json=body)
     assert "비교 상담 답변" in recovered.json()["answer"]
     assert http.post("/api/assistant/chat", json=body).json() == recovered.json()
-    assert service.store.get_state("alice").revision == 1 and len(calls) == 2
+    assert service.store.get_state("alice").revision == 1 and len(calls) == attempts + 1
 
 
 def test_retry_budget_counts_backoff_and_never_starts_an_attempt_after_expiry(monkeypatch, tmp_path, caplog):
@@ -282,7 +284,8 @@ def test_separate_answer_has_only_remaining_budget_and_does_not_save_memory_on_t
     service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
     with pytest.raises(model.ModelTimeout):
         ask(service, claim)
-    assert limits == [8, 5] and service.store.get_state("alice").revision == 0
+    # 남은 예산 5초로 한 번, 멈추면 같은 예산 안에서 한 번 더(시계를 고정한 테스트라 두 번째도 5초로 보인다)
+    assert limits == [8, 5, 5] and service.store.get_state("alice").revision == 0
 
 
 def test_motivation_and_revision_with_or_without_previous_draft(monkeypatch, tmp_path):

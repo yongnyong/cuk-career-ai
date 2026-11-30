@@ -1,0 +1,819 @@
+{
+  "limit": 80,
+  "final_reserve": 16,
+  "attempts": [
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 590,
+        "candidatesTokenCount": 226
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 580,
+        "candidatesTokenCount": 214
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 640,
+        "candidatesTokenCount": 211
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 614,
+        "candidatesTokenCount": 190
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 604,
+        "candidatesTokenCount": 161
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 93,
+        "candidatesTokenCount": 6
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 93,
+        "candidatesTokenCount": 6
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 93,
+        "candidatesTokenCount": 6
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 585,
+        "candidatesTokenCount": 174
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 697,
+        "candidatesTokenCount": 160
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 390,
+        "candidatesTokenCount": 206
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 456,
+        "candidatesTokenCount": 650
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 677,
+        "candidatesTokenCount": 243
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 670,
+        "candidatesTokenCount": 234
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 449,
+        "candidatesTokenCount": 613
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 479,
+        "candidatesTokenCount": 575
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 472,
+        "candidatesTokenCount": 487
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 398,
+        "candidatesTokenCount": 483
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 387,
+        "candidatesTokenCount": 591
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 379,
+        "candidatesTokenCount": 138
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 655,
+        "candidatesTokenCount": 144
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 437,
+        "candidatesTokenCount": 706
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 426,
+        "candidatesTokenCount": 853
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 435,
+        "candidatesTokenCount": 374
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 424,
+        "candidatesTokenCount": 324
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 664,
+        "candidatesTokenCount": 206
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 662,
+        "candidatesTokenCount": 172
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 721,
+        "candidatesTokenCount": 254
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 720,
+        "candidatesTokenCount": 207
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 516,
+        "candidatesTokenCount": 130
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 674,
+        "candidatesTokenCount": 120
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 516,
+        "candidatesTokenCount": 75
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 398,
+        "candidatesTokenCount": 208
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 516,
+        "candidatesTokenCount": 75
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 638,
+        "candidatesTokenCount": 224
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 721,
+        "candidatesTokenCount": 176
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 872,
+        "candidatesTokenCount": 165
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 1099,
+        "candidatesTokenCount": 147
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 606,
+        "candidatesTokenCount": 205
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 590,
+        "candidatesTokenCount": 270
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 566,
+        "candidatesTokenCount": 262
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 382,
+        "candidatesTokenCount": 188
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 382,
+        "candidatesTokenCount": 191
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 643,
+        "candidatesTokenCount": 200
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 733,
+        "candidatesTokenCount": 186
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 582,
+        "candidatesTokenCount": 231
+      },
+      "error_code": null,
+      "error_reason": null
+    }
+  ],
+  "circuit": {
+    "state": "closed",
+    "window_start": 21
+  },
+  "halted": false
+}

@@ -8,6 +8,7 @@ _FOLLOWUP = re.compile(r"^\s*(?:그럼|그러면|그중|그다음|그 다음)(?:
 _FILLER = re.compile(
     r"(?:더\s*)?(?:궁금한\s*(?:점|것)이\s*(?:있으신가요|있나요)|"
     r"궁금한\s*(?:점|것)이\s*있으면\s*(?:편하게\s*)?(?:물어봐|말씀해)\s*주세요)[.!?？]*|"
+    r"(?:정말\s+|아주\s+)?(?:좋은|훌륭한|멋진)\s*(?:질문|아이디어|생각|목표)(?:이에요|예요|네요|입니다)[.!]*|"
     r"(?:정말\s+)?(?:훌륭한|멋진)\s*(?:첫걸음|출발점)이\s*(?:된답니다|됩니다|돼요|될\s*거예요)[.!]*"
 )
 _INTERNAL_LINE = re.compile(
@@ -21,6 +22,8 @@ _TONE = {
     "하답니다": "해요", "한답니다": "해요", "된답니다": "돼요", "있답니다": "있어요",
     "없답니다": "없어요", "좋답니다": "좋아요", "많답니다": "많아요", "같답니다": "같아요",
     "쉽답니다": "쉬워요", "어렵답니다": "어려워요", "이랍니다": "이에요", "거랍니다": "거예요",
+    "같아": "같아요", "이야": "이에요", "해 봐": "해 보세요", "면 돼": "면 돼요",
+    "알려줄래": "알려 주실래요", "알려 줄래": "알려 주실래요",
 }
 _TONE_ENDING = re.compile(r"(?:" + "|".join(_TONE) + r")(?=[.!?。？！*]*$)")
 _PRAISE = re.compile(r"(?:훌륭한|멋진)\s*(?=(?:첫걸음|출발점)이\s*(?:된답니다|됩니다|돼요|될\s*거예요)[.!*]*$)")
@@ -85,6 +88,7 @@ def _question_key(sentence: str) -> str:
 def concise_consultation(answer: str, message: str, previous_answer: str = "", *,
                          recent_answers: Sequence[str] = (), preserve_steps: bool = False) -> str:
     asked = set()
+    limit_questions = not preserve_steps and not _REQUESTED_QUESTIONS.search(message)
     if not _REQUESTED_QUESTIONS.search(message):
         for reply in recent_answers:
             paragraphs = reply.rstrip().split("\n\n")
@@ -98,6 +102,7 @@ def concise_consultation(answer: str, message: str, previous_answer: str = "", *
         lines = []
         fence = ""
         schedule = False
+        kept_question = False
         for line in answer.splitlines():
             schedule = schedule or bool(preserve_steps and _PRACTICE_HEADING.match(line))
             if schedule:
@@ -117,8 +122,11 @@ def concise_consultation(answer: str, message: str, previous_answer: str = "", *
             kept = []
             for sentence in _SENTENCE_BREAK.split(line.rstrip()):
                 key = sentence.strip(" -*#`")
-                if key and (preserve_steps or key not in seen) and not _FILLER.fullmatch(key) and _question_key(key) not in asked:
+                question = _question_key(key)
+                if (key and (preserve_steps or key not in seen) and not _FILLER.fullmatch(key) and question not in asked
+                        and not (question and limit_questions and kept_question)):
                     seen.add(key)
+                    kept_question |= bool(question)
                     sentence = _TONE_ENDING.sub(lambda match: _TONE[match[0]], _PRAISE.sub("", sentence))
                     kept.append(sentence)
             lines.append(" ".join(kept))

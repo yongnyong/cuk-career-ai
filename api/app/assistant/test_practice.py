@@ -131,6 +131,35 @@ def test_explicit_new_length_and_limit_stay_with_the_plan_across_a_document_turn
     assert "3일차" in revised.answer and "4일차" not in revised.answer
 
 
+@pytest.mark.parametrize("duration", ["한 달", "1개월", "30일"])
+def test_monthly_plan_preserves_daily_time_and_validates_every_range(tmp_path, duration):
+    service = lab_service(tmp_path)
+    activity = _day("예제 표를 정리해 의미가 있는 질문 하나에 답해요.", 20, "질문과 SQL 결과를 한 파일에 기록해요.")
+    service.model.answer = {"answer": "30일 동안 SQL을 연습해요.", "schedule": [activity] * 5}
+    response = ask(service, f"SQL을 {duration} 동안 학습할 계획을 하루 20분에 맞춰 짜줄래?")
+    prompt, context, schema = service.model.calls[-1]
+    assert PRACTICE in prompt
+    assert context["practiceRequest"]["days"] == 30
+    assert context["practiceRequest"]["dailyMinutes"] == 20
+    assert context["practiceRequest"]["scheduleRanges"][-1] == {"startDay": 29, "endDay": 30}
+    assert schema["properties"]["schedule"]["maxItems"] == 5
+    assert "29~30일차 · 하루 20분" in response.answer and response.answer.count("완료 기준") == 5
+    service.model.answer = {"answer": "월간 계획이에요.", "schedule": [activity] * 4}
+    with pytest.raises(ModelInvalidResponse, match="학습 계획"):
+        ask(service, "SQL 한 달 학습 계획을 다시 짜줄래?")
+
+
+def test_practice_can_use_current_web_only_node_without_claiming_edges(tmp_path):
+    service = lab_service(tmp_path)
+    service.model.answer = {"answer": "결과 집계 방법부터 연습해 보세요."}
+    for label in ("나의 설문 구성", "나의 설문 결과 집계"):
+        ask(service, "이 노드는 어떻게 연습하면 돼?", page="tree", visible_node_name=label)
+        prompt, context, _ = service.model.calls[-1]
+        assert context["visibleNodeName"] == label
+        assert "skillGraph" not in context and "selectedSkill" not in context
+        assert "prerequisite links and completion status are unverified" in prompt
+
+
 @pytest.mark.parametrize("count,minutes", [(1, 10), (7, 25)])
 def test_incomplete_or_over_budget_schedule_is_not_presented_as_complete(tmp_path, count, minutes):
     service = lab_service(tmp_path)
