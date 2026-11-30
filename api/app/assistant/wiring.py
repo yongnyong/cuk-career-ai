@@ -22,7 +22,7 @@ from fastapi import Depends, HTTPException, Request, Response
 
 from .contracts import Identifier
 from .errors import ModelUnavailable
-from .model import GeminiModel
+from .model import DEFAULT_MODEL, WEB_MEMORY_BUDGET, WEB_MODEL_TIMEOUT, WEB_REQUEST_BUDGET, GeminiModel, RoutedModel
 from .router import make_router
 from .service import AssistantService
 from .service_data import FOCUS, ID, MemoryAssistantStore, RoutingStore, ServiceCareerData, make_pg_store
@@ -44,9 +44,17 @@ class _NoModel:
 
 def default_model():
     key = os.environ.get("GEMINI_API_KEY", "")
-    name = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
-    # 운영 측정(11/23): 호출 한 번이 1~8초, 질문 하나에 호출 1~3번. 8초·12초 상한에서는 시간 초과가 잦았다
-    return GeminiModel(key, name, timeout=15, request_budget=25) if key else _NoModel()
+    if not key:
+        return _NoModel()
+    default = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+    consultation = os.environ.get("GEMINI_CONSULTATION_MODEL") or default
+    extraction = os.environ.get("GEMINI_EXTRACTION_MODEL") or default
+    models = {name: GeminiModel(key, name, timeout=WEB_MODEL_TIMEOUT, request_budget=WEB_REQUEST_BUDGET,
+                               memory_budget=WEB_MEMORY_BUDGET, max_503_retries=1)
+              for name in {default, consultation, extraction}}
+    if len(models) == 1:
+        return models[default]
+    return RoutedModel(models[default], models[consultation], models[extraction])
 
 
 def make_assistant(Base, SessionLocal, career_session, Posting, User, session_user, model=None):
@@ -79,8 +87,9 @@ def make_assistant(Base, SessionLocal, career_session, Posting, User, session_us
 
     # async: 여기서 정한 FOCUS가 같은 요청의 엔드포인트(스레드풀)까지 이어지도록 이벤트 루프의 컨텍스트에서 실행한다
     async def owner(request: Request, response: Response, user=Depends(session_user)):
-        focus = [x for x in request.headers.get("x-assistant-focus", "").split(",") if ID.match(x)]
-        FOCUS.set(tuple(focus) if "x-assistant-focus" in request.headers else None)
+        focus_header = request.headers.get("x-assistant-focus")
+        focus = [key for key in (focus_header or "").split(",")[:2000] if ID.fullmatch(key)]
+        FOCUS.set(tuple(focus) if focus_header is not None else None)
         if user:
             return user
         demo_id = request.headers.get("x-demo-id", "")
@@ -101,6 +110,8 @@ def make_assistant(Base, SessionLocal, career_session, Posting, User, session_us
         uid = f"demo:{demo_id}:{token}"
         raw = request.headers.get("x-demo-profile", "")
         if raw:
+            if len(raw) > ((MAX_PROFILE_BYTES + 2) // 3) * 4:
+                raise HTTPException(422, "시연 프로필을 읽을 수 없어요.")
             try:
                 text = base64.b64decode(raw, validate=True)
                 profile = json.loads(text) if len(text) <= MAX_PROFILE_BYTES else None

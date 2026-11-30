@@ -1,0 +1,60 @@
+{
+  "employment": {
+    "request": {
+      "message": "지금까지 내가 말한 내용을 바탕으로 최종적인 취업 준비 방향을 정리해 줘.",
+      "conversationId": "main",
+      "requestId": "rmx244c9j1nq6og20vi",
+      "context": {
+        "page": "home"
+      },
+      "retrieval": {
+        "query": "",
+        "postingIds": [],
+        "scope": "suggested"
+      }
+    },
+    "http": 200,
+    "answer": "졸업까지 약 3개월, 주 6시간을 기준으로 백엔드를 기반으로 한 AI 서비스 개발을 준비해 보세요. API·DB·테스트를 먼저 익히고 모델 출력을 검증하는 작은 포트폴리오를 완성하세요.",
+    "rendered": "졸업까지 약 3개월, 주 6시간을 기준으로 백엔드를 기반으로 한 AI 서비스 개발을 준비해 보세요. API·DB·테스트를 먼저 익히고 모델 출력을 검증하는 작은 포트폴리오를 완성하세요."
+  },
+  "program": {
+    "request": {
+      "message": "그럼 선발 방식이랑 끝나고 꼭 해야 하는 게 정해져 있어?",
+      "conversationId": "main",
+      "requestId": "rmx244n2ds66pjgsypt",
+      "context": {
+        "page": "tree",
+        "jobId": "sw-social",
+        "visibleNodeName": "2026학년도 동계 직무 부트캠프"
+      },
+      "retrieval": {
+        "query": "사회적경제·소셜벤처 사회적경제 고객 인터뷰·아이디어 검증",
+        "postingIds": [],
+        "scope": "suggested"
+      }
+    },
+    "http": 200,
+    "answer": "현재 선택에 대해 프로그램 원문이나 공식 관계를 확인할 수 없어요.",
+    "rendered": "현재 선택에 대해 프로그램 원문이나 공식 관계를 확인할 수 없어요."
+  },
+  "skill": {
+    "request": {
+      "message": "이 역량을 완료로 체크했는데 그럼 공식 인증을 받은 거야?",
+      "conversationId": "main",
+      "requestId": "rmx244njvjpd00mmnj1",
+      "context": {
+        "page": "tree",
+        "jobId": "sw-social",
+        "skillId": "SW-SOCIAL"
+      },
+      "retrieval": {
+        "query": "사회적경제·소셜벤처 사회적경제 고객 인터뷰·아이디어 검증",
+        "postingIds": [],
+        "scope": "suggested"
+      }
+    },
+    "http": 200,
+    "answer": "선택 직무 노드 사회적경제 · self_reported",
+    "rendered": "선택 직무 노드 사회적경제 · self_reported"
+  }
+}

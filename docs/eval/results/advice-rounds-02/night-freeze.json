@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-30T05:17:53.304875+09:00",
+  "ticket": 57,
+  "initial": "original",
+  "candidate": "nightUI",
+  "final_cases": [
+    "H1",
+    "H2",
+    "H4",
+    "H5"
+  ],
+  "excluded": {
+    "H3": "개발과 같은 프로그램",
+    "H6": "개인 과제 생성 경로 양쪽 동일"
+  },
+  "sha256": {
+    "api/app/assistant/prompts.py": "0e7c27093289e8d8880cfb59c60ef5deab169962e1ffebbf8fcfc4c63b71f0bd",
+    "api/app/assistant/service.py": "9eb236ff0679d1a3fca3ac696dcdac76b374987a2fb18734acc1e8a58e15fa11",
+    "api/app/assistant/consultation.py": "c64a5c250a25959f06a16371f661d19b12ca999478dc4bd92b8c9fc53433f3e3",
+    "api/app/assistant/history.py": "0b13b62154821a6d83064ed48c2b4af299008639ea96a715247328fed71f9b75",
+    "api/app/assistant/startup_plan.py": "13db8d23780a8575eddc70188e566f22dc32215e9aaf23e6605ad2d0fa271bc8",
+    "web/src/components/Assistant.tsx": "121134d88734ce39541ab5414634973bdcd3b5eddc870357397c81a7755719ea",
+    "docs\\eval\\results\\advice-rounds-02\\run.py": "e2a1b91dbdd0f91a2aba34e73ef41151a8419d40f0e3aeaf0d147029464a6bea",
+    "docs\\eval\\results\\advice-rounds-02\\versions.json": "1d453ec2f3d58d6872294da35b46ef50573a2823f53f108b80b7a640811f489c"
+  }
+}

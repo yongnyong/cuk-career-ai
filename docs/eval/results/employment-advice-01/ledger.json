@@ -1,0 +1,195 @@
+{
+  "limit": 16,
+  "final_reserve": 0,
+  "attempts": [
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "development",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "recovery": true,
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 95,
+        "candidatesTokenCount": 6
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 682,
+        "candidatesTokenCount": 292
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 733,
+        "candidatesTokenCount": 234
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": null,
+      "usage": null,
+      "error_code": "model_timeout",
+      "error_reason": "socket_timeout"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 652,
+        "candidatesTokenCount": 228
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 703,
+        "candidatesTokenCount": 234
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 652,
+        "candidatesTokenCount": 200
+      },
+      "error_code": null,
+      "error_reason": null
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 503,
+      "usage": null,
+      "error_code": "model_service_unavailable",
+      "error_reason": "UNAVAILABLE"
+    },
+    {
+      "phase": "final",
+      "operation": "generateContent",
+      "retry": 0,
+      "outcome": "completed",
+      "status": 200,
+      "usage": {
+        "promptTokenCount": 703,
+        "candidatesTokenCount": 219
+      },
+      "error_code": null,
+      "error_reason": null
+    }
+  ],
+  "circuit": {
+    "state": "closed",
+    "window_start": 7
+  },
+  "halted": false
+}

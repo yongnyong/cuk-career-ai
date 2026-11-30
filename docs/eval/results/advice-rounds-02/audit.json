@@ -1,0 +1,87 @@
+{
+  "total": 18,
+  "phase_counts": {
+    "development": 18
+  },
+  "groups": {
+    "r1": {
+      "attempts": 4,
+      "tickets": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "http200": 4,
+      "provider_503": 0,
+      "tokens": {
+        "promptTokenCount": 2388,
+        "candidatesTokenCount": 791
+      }
+    },
+    "r2": {
+      "attempts": 7,
+      "tickets": [
+        3,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14
+      ],
+      "http200": 1,
+      "provider_503": 6,
+      "tokens": {
+        "promptTokenCount": 640,
+        "candidatesTokenCount": 211
+      }
+    },
+    "recovery": {
+      "attempts": 7,
+      "tickets": [
+        8,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18
+      ],
+      "http200": 2,
+      "provider_503": 5,
+      "tokens": {
+        "promptTokenCount": 186,
+        "candidatesTokenCount": 12
+      }
+    }
+  },
+  "pairs": {
+    "r1-survey": {
+      "records": [
+        "development-original-survey.json",
+        "development-r1-survey.json"
+      ],
+      "state_sha256": "5be99ae8819668be9b216f337e5e4298558ca6bae3b5d00cc9d9c065b940ac42",
+      "same_chat_request": true,
+      "changed_model_input_fields": [],
+      "changed_system": true
+    },
+    "r1-poster": {
+      "records": [
+        "development-original-poster.json",
+        "development-r1-poster.json"
+      ],
+      "state_sha256": "4f5be9dfcc3dbed82da98453946ca31dbb274758f499474e00dc725f20ebc6e4",
+      "same_chat_request": true,
+      "changed_model_input_fields": [],
+      "changed_system": true
+    }
+  },
+  "successful_web_replies": 5,
+  "usage_count": 7,
+  "tokens": {
+    "promptTokenCount": 3214,
+    "candidatesTokenCount": 1014
+  }
+}

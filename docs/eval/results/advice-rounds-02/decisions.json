@@ -1,0 +1,200 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "status": "개발 채택",
+      "next": "채택된 취업 프롬프트의 독립 최종 비교는 미실시. 두 개발 사례로만 결론 제한.",
+      "hypothesis": "이미 가진 자료의 일부를 완료 단위로 잡으면 짧은 시간에 부수 과제를 줄일 수 있다.",
+      "evidence": "포스터 B의 ‘어떤 장비를 썼는지’ 추가 과제 대신 A는 두 시안과 짧은 메모에 집중. 설문 A의 ‘취업 시장에서 더 전문적인 역량으로 평가’ 대신 B의 ‘한 문단 정도의 요약문’. 자료와 직무 연결은 유지. 설문 후보의 ‘아주 잘 맞습니다’는 단정적이다.",
+      "review": "survey B, poster A",
+      "calls": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "change": "EMPLOYMENT_CONSULTATION 마지막 문장 교체",
+      "prior": "이전 실험 원문 6건 재사용. 두 기준선은 기존 예측 모델 및 교정 사례를 권했고 후보는 새 서비스 기능, 공고 3곳 검색을 추가했다. 두 번째 편집 후보는 교정 원고 두 편에 집중했다."
+    },
+    {
+      "round": 2,
+      "status": "판단 보류 · 후보 패치 보관, 서비스 원복",
+      "next": "공급자 복구 후 r1과 r2의 long 및 translation에서 비어 있는 답변부터 수집. 성공 쌍을 얻기 전 채택하지 않음.",
+      "failure": "어떤 경험들이 있는지 조금 더 구체적으로 들려주실 수 있을까요?",
+      "cause": "창업 턴 제외 시 누적 요약 전체 삭제, 6턴보다 오래된 현재 취업 상담의 직접 발언 누락. 직무 선택지와 포스터 자료가 입력에 없음. 최신 40분은 입력에 존재.",
+      "strengths": "최초 답변은 수요일 40분과 장비 구매를 미뤄도 된다는 점은 반영했다.",
+      "verification": "원래 입력과 후보 입력을 저장한 기록과 보관된 모듈로 재현했다. 후보에서는 포스터 초안과 수정본, 촬영 경험이 없다는 발언이 복원됐다. 완성된 실모델 A/B 쌍은 없다."
+    },
+    {
+      "round": 3,
+      "status": "화면 기능 확인 · 상담 품질 판단 보류",
+      "symptom": "현재 선택에 대해 프로그램 원문이나 공식 관계를 확인할 수 없어요. (모의 브라우저)",
+      "cause": "useAssistantNode가 programId를 보관하지 않아 노드를 선택한 뒤 채팅창에서 직접 입력하는 경로에서 ID가 누락됨. 상세 버튼은 별도 경로.",
+      "next": "r2 및 r3로 동일 이력에 화면에서 캡처한 요청을 적용. 성공 쌍 대조 전 서비스 반영 보류.",
+      "strengths": "기존 공식 직무 노드에서 자기보고 완료가 분리되고 홈 취업 종합 화면에는 최신 주 6시간이 표시됨.",
+      "verification": "브라우저 원본에는 부트캠프 visibleNodeName만 전달됨. 수정 화면은 programId를 함께 보내 기존 카탈로그 근거로 신청서 선발과 OT를 안내. 두 화면 모두 공식 직무의 self_reported를 유지."
+    }
+  ],
+  "final_design": {
+    "independent": [
+      "H1",
+      "H2",
+      "H4",
+      "H5"
+    ],
+    "known_program_transfer": "H3는 개발 페이지와 같은 프로그램·프로필의 재표현이므로 독립 학생 수에서 제외한다.",
+    "budget": "64 development including all recoveries, 16 final attempts; no unmetered probes",
+    "blinding": "쌍 안에서 A/B 무작위 순서. 같은 검토자가 개발 기준선 일부를 먼저 읽었으므로 완전 맹검이 아니다.",
+    "sealed_status": "모든 봉인 파일의 최초 지문 유지, 최종 사례용 모델 호출 0회. H5는 창업 대화 경로 발견 후 별도로 봉인한 추가 사례."
+  },
+  "verification": {
+    "backend": {
+      "passed": 569,
+      "warnings": 70
+    },
+    "frontend_tests": 90,
+    "browser": "Chrome 격리 세션에서 홈 취업 종합, 부트캠프, 사회적경제 공식 노드 선택과 후속 입력. 모의 DOM과 전송 본문 저장.",
+    "offline_candidate_replay": "보관한 원본·후보 모듈로 긴 사례의 실제 전송 conversation 필드와 동일한 값을 재현함.",
+    "real_reply_rendering": "성공한 실모델 웹 답변 5건을 모의 서버의 실제 React 채팅창에서 재표시해 텍스트를 대조. 모두 Gemini answer 및 화면 텍스트와 일치.",
+    "backend_final_worktree": {
+      "passed": 568,
+      "warnings": 70
+    },
+    "pending_patch_checks": "r2.patch와 r3.patch가 현재 트리에 적용 가능한지 git apply --check로 확인",
+    "servers": "실험용 Next.js 및 모의 API 서버 종료"
+  },
+  "prior_six": [
+    {
+      "ticket": 8,
+      "excerpt": "수업 시간에 다뤘던 Python 예측 모델을 간단한 웹 API(FastAPI 등)로 감싸서",
+      "finding": "재사용할 출발점을 짚었다. 블로그나 README까지 제안해 주간 끝점은 넓다."
+    },
+    {
+      "ticket": 10,
+      "excerpt": "내가 만들고 싶은 서비스의 기능 1가지",
+      "finding": "1시간과 5시간으로 나눴지만 새 기능 고르기와 프레임워크 조사를 학생에게 남겼다."
+    },
+    {
+      "ticket": 12,
+      "excerpt": "학보사에서 작업했던 원고 교정 사례를 포트폴리오 형태로 정리하는 데",
+      "finding": "교정을 좋아한 이유와 경험을 편집 보조 선택에 연결했다."
+    },
+    {
+      "ticket": 14,
+      "excerpt": "본인이 어떤 기준으로 문장을 수정했는지",
+      "finding": "교정 전후와 판단 기준을 하나의 자료로 만드는 데 3시간을 집중시켰다."
+    },
+    {
+      "ticket": 13,
+      "excerpt": "출판사 채용 공고를 3곳 정도 찾아보시고",
+      "finding": "자기 원고 정리와 별도로 공고 검색을 더해 3시간의 범위를 늘렸다."
+    },
+    {
+      "ticket": 16,
+      "excerpt": "그동안 교정했던 원고 두 편을 다시 꺼내어",
+      "finding": "실제로 가진 자료와 이번 주 한 가지 일을 특정했다. 같은 후보에서도 일관성 차이가 있었다."
+    }
+  ],
+  "exploration": {
+    "topic": "창업 온보딩 직후 홈에서 기술 대안을 묻는 흐름",
+    "status": "오프라인 탐색만 완료 · 라운드 채택 평가에 미포함",
+    "evidence": "pilot과 pilot2 모두 consultation으로 분류됐지만 startupPlan과 recent 사용자 발언이 비어 있었다. 현재 프로필은 창업이고 저장 계획은 존재한다.",
+    "next": "원본 실답변으로 이전 자료와 기간이 빠지는 영향을 확인한 뒤 후보 구현 여부 결정. 기존 창업 정보가 있는 취업 계정을 음성 대조로 사용."
+  },
+  "run_status": "지속된 공급자 장애로 실호출 종료. 개발 채택본은 r1. 독립 최종 비교 미실시.",
+  "usage": {
+    "total": 18,
+    "phase_counts": {
+      "development": 18
+    },
+    "groups": {
+      "r1": {
+        "attempts": 4,
+        "tickets": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "http200": 4,
+        "provider_503": 0,
+        "tokens": {
+          "promptTokenCount": 2388,
+          "candidatesTokenCount": 791
+        }
+      },
+      "r2": {
+        "attempts": 7,
+        "tickets": [
+          3,
+          6,
+          7,
+          9,
+          10,
+          13,
+          14
+        ],
+        "http200": 1,
+        "provider_503": 6,
+        "tokens": {
+          "promptTokenCount": 640,
+          "candidatesTokenCount": 211
+        }
+      },
+      "recovery": {
+        "attempts": 7,
+        "tickets": [
+          8,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18
+        ],
+        "http200": 2,
+        "provider_503": 5,
+        "tokens": {
+          "promptTokenCount": 186,
+          "candidatesTokenCount": 12
+        }
+      }
+    },
+    "pairs": {
+      "r1-survey": {
+        "records": [
+          "development-original-survey.json",
+          "development-r1-survey.json"
+        ],
+        "state_sha256": "5be99ae8819668be9b216f337e5e4298558ca6bae3b5d00cc9d9c065b940ac42",
+        "same_chat_request": true,
+        "changed_model_input_fields": [],
+        "changed_system": true
+      },
+      "r1-poster": {
+        "records": [
+          "development-original-poster.json",
+          "development-r1-poster.json"
+        ],
+        "state_sha256": "4f5be9dfcc3dbed82da98453946ca31dbb274758f499474e00dc725f20ebc6e4",
+        "same_chat_request": true,
+        "changed_model_input_fields": [],
+        "changed_system": true
+      }
+    },
+    "successful_web_replies": 5,
+    "usage_count": 7,
+    "tokens": {
+      "promptTokenCount": 3214,
+      "candidatesTokenCount": 1014
+    }
+  },
+  "resume": {
+    "ledger": "이 폴더의 ledger.json을 그대로 사용. 기존 195/200 및 employment-advice-01 원장과 독립.",
+    "development_remaining": 46,
+    "final_remaining": 16,
+    "completed": "원장 18회까지 완료. 성공 답변 5건은 다시 수집할 필요 없음. 복구 제한과 사용 가능 시각은 원장 circuit 참조.",
+    "pending": "제공자 복구 시 보관된 r1/r2 긴 대화 쌍, r2/r3 프로그램 쌍, 창업 기준선 순. 최종 후보를 확정하기 전에는 봉인 사례 입력을 열지 않는다."
+  }
+}

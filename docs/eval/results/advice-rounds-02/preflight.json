@@ -1,0 +1,152 @@
+{
+  "long": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile"
+        ],
+        "summary": "사용자 지금은 콘텐츠 디자인과 촬영 중에서 취업 방향을 정하려 해. 포스터 초안과 수정본이 있어. 작은 글씨를 고쳐서 판독성을 높였어.\n사용자 촬영은 장비를 빌려본 적도 없어.",
+        "recent_users": [
+          "원래는 저녁에 두 시간씩 생각했어.",
+          "촬영용 장비를 먼저 사야 할까?",
+          "여럿이 일할 때 설명하는 것도 좋아해.",
+          "방금 근무표를 받았어. 이제 이번 주는 수요일에 40분만 가능해.",
+          "지원서 마감은 당장 이번 주는 아니야.",
+          "새로 뭔가 만들 생각을 하니까 막막하네."
+        ],
+        "program": null,
+        "plan": null
+      }
+    ]
+  },
+  "translation": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile"
+        ],
+        "summary": "사용자 지금은 취업이 우선이야. 번역이랑 출판 홍보 중에서 고민인데, 수업에서 내가 번역한 단편 한 쪽과 선생님이 어순 때문에 고쳐준 부분이 남아 있어.\n사용자 홍보 게시물을 만들어본 적은 없어.",
+        "recent_users": [
+          "책을 읽는 건 계속 좋아해.",
+          "처음엔 이번 주 저녁마다 두 시간씩 생각했어.",
+          "책상에 앉아 혼자 작업해도 괜찮아.",
+          "그런데 수요일 저녁 25분밖에 못 쓸 것 같아.",
+          "일단 큰돈이 드는 건 미루고 싶어.",
+          "새로 준비하려니 좀 막막해."
+        ],
+        "program": null,
+        "plan": null
+      }
+    ]
+  },
+  "program": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile",
+          "selectedProgram",
+          "viewedRole"
+        ],
+        "summary": "",
+        "recent_users": [
+          "부트캠프를 알아보고 있어."
+        ],
+        "program": {
+          "id": "ACT-cuk-bootcamp-277842",
+          "title": "2026학년도 동계 직무 부트캠프",
+          "kind": "직무·일경험교육",
+          "description": "운영기간 12월 19일~1월 31일. 희망 직무와 참여 의지가 드러나는 신청서를 제출. 본문에 직무 목록이 없어 전 학과 공통 추천으로 자동 연결하지 않음.",
+          "audience": "가톨릭대학교 재학생 전체",
+          "requirements": "12월 18일 15시 온라인 OT 필참. 신청서로 선발하며 선착순 아님. 상세 직무별 일정 확인 필요.",
+          "outcome": "현직자 멘토와 직무 경험",
+          "sourceUrl": "https://www.catholic.ac.kr/ko/campuslife/notice.do?articleNo=277842&mode=view",
+          "deadlineDate": "2026-12-14",
+          "completion": "unrecorded",
+          "graphRelationships": "unverified"
+        },
+        "plan": null
+      }
+    ]
+  },
+  "skill": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile",
+          "selectedSkill",
+          "skillGraph",
+          "learning"
+        ],
+        "summary": "",
+        "recent_users": [
+          "사회적경제 직무 노드를 보고 있어."
+        ],
+        "program": null,
+        "plan": null
+      }
+    ]
+  },
+  "pilot": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile",
+          "learning"
+        ],
+        "summary": "",
+        "recent_users": [],
+        "program": null,
+        "plan": null
+      }
+    ]
+  },
+  "pilot2": {
+    "http": 200,
+    "calls": [
+      {
+        "stage": "consultation",
+        "fields": [
+          "message",
+          "facts",
+          "conversation",
+          "page",
+          "mockProfile"
+        ],
+        "summary": "",
+        "recent_users": [],
+        "program": null,
+        "plan": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+--- a/web/src/components/Assistant.tsx
++++ b/web/src/components/Assistant.tsx
+@@ -317,10 +317,11 @@
+   const name = node?.name;
+   const skillId = node?.skillId;
+   const startupNodeId = node?.startupNodeId;
++  const programId = node?.programId;
+   useEffect(() => {
+-    setNode(name ? { name, skillId, startupNodeId } : null);
++    setNode(name ? { name, skillId, startupNodeId, programId } : null);
+     return () => setNode(null);
+-  }, [name, skillId, startupNodeId, setNode]);
++  }, [name, skillId, startupNodeId, programId, setNode]);
+ }
+ 
+ // 노드 상세의 "이 노드 물어보기": 챗봇 창을 열고 이 노드를 주제로 바로 묻는다

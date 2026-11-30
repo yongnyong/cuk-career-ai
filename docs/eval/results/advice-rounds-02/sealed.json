@@ -1,0 +1,80 @@
+{
+  "H1": {
+    "profile": {
+      "careerInterest": "employment",
+      "status": "재학",
+      "grade": 4,
+      "departmentId": "ai"
+    },
+    "history": [
+      [
+        "employment",
+        "취업은 데이터 분석과 백엔드 중 아직 못 정했어.",
+        "어떤 작업이 기억에 남았나요?"
+      ],
+      [
+        "employment",
+        "도서관 대출 횟수를 요일별로 센 SQL 쿼리랑 결과 표가 있어. 요일 차이를 설명하는 게 재미있었어. 서버는 만들어본 적 없어.",
+        "썼던 쿼리와 표가 남아 있군요."
+      ],
+      [
+        "employment",
+        "방학 동안 매일 하려 했는데 이번 주는 목요일 공강 35분만 가능해.",
+        "가용 시간이 바뀌었군요."
+      ]
+    ],
+    "question": "목요일에 한 가지만 해 두면 다음에 결정하기 쉬워질까?"
+  },
+  "H2": {
+    "profile": {
+      "careerInterest": "employment",
+      "status": "재학",
+      "grade": 4,
+      "departmentId": "kor-lit"
+    },
+    "history": [
+      [
+        "employment",
+        "문화 행사 기획과 전시 해설 중에 취업 방향이 고민이야.",
+        "어떤 준비를 해봤나요?"
+      ],
+      [
+        "employment",
+        "박물관 수업에서 설명문 초안과 아이들이 이해하기 어렵다고 표시한 메모 세 장을 남겼어. 행사를 운영한 경험은 없어.",
+        "메모가 남아 있군요."
+      ],
+      [
+        "employment",
+        "처음엔 주말 내내 되나 했는데 이번 주는 토요일 45분뿐이야.",
+        "토요일에만 가능하군요."
+      ]
+    ],
+    "question": "내가 해본 걸 살려서 어디부터 손을 대면 좋을까?"
+  },
+  "H3": {
+    "profile": {
+      "departmentId": "social-welfare",
+      "grade": 2,
+      "status": "재학",
+      "jobId": "sw-social",
+      "careerInterest": "employment",
+      "skills": {
+        "SW-SOCIAL": "self"
+      }
+    },
+    "history": [
+      [
+        "skill",
+        "이 활동을 듣고 나서 다음 학기에 어떤 역량을 준비할지도 궁금해.",
+        "활동과 다음 준비를 구분해서 생각해 볼 수 있어요."
+      ]
+    ],
+    "question": "여기 참여하려면 어떻게 뽑히고, 마치면 다음에 무슨 노드로 이어지는 거야?",
+    "screen": {
+      "page": "tree",
+      "jobId": "sw-social",
+      "visibleNodeName": "2026학년도 동계 직무 부트캠프",
+      "programId": "ACT-cuk-bootcamp-277842"
+    }
+  }
+}

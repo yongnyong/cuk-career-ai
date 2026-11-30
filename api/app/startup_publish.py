@@ -14,7 +14,7 @@ from .startup_db import DEFAULT_DB, connect, digest
 
 
 def publish(startup_db=DEFAULT_DB, session_factory=CareerSessionLocal) -> dict:
-    with connect(startup_db) as db:
+    with connect(startup_db, readonly=True) as db:
         opps = catalog(db)["opportunities"]
     now = int(time.time())
     added = changed = removed = 0

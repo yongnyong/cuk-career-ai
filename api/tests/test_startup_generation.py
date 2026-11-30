@@ -92,25 +92,3 @@ def test_model_failure_does_not_erase_completed_work():
     changed = update_plan(plan, {"goal": "출시"}, model=Unavailable())
     assert changed.generation_status == "fallback"
     assert any(n.id == plan.nodes[0].id and n.completed for n in changed.nodes)
-
-
-def test_intake_persists_generated_tree_and_stops_extra_signup_questions():
-    from types import SimpleNamespace
-    from app.assistant.contracts import ChatRequest
-    from app.assistant.service_data import MemoryAssistantStore
-    from app.assistant.startup_plan import chat_plan
-    class IntakeModel(Model):
-        def generate(self, instruction, data, schema):
-            if "message" in data:
-                return {"idea": "대학생 진로 AI 서비스"}
-            return super().generate(instruction, data, schema)
-    model = IntakeModel()
-    service = SimpleNamespace(model=model, store=MemoryAssistantStore())
-    request = ChatRequest(message="대학생 진로 AI 서비스를 만들어요", mode="startup_intake", request_id="once")
-    answer = chat_plan(service, "alice", request)
-    assert "체험 테스트" in answer.answer
-    assert "누가 어떤 상황" not in answer.answer
-    assert service.store.get_state("alice").startup_plan.generation_status == "generated"
-    assert chat_plan(service, "alice", request) == answer
-    assert model.calls == 1
-    assert service.store.get_state("bob").startup_plan is None

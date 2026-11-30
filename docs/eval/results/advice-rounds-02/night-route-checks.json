@@ -1,0 +1,55 @@
+{
+  "pilot": {
+    "previous_implementation_choice": true,
+    "adopted_implementation_choice": true,
+    "production_history_equals_evaluated_history": true
+  },
+  "pilot2": {
+    "previous_implementation_choice": true,
+    "adopted_implementation_choice": true,
+    "production_history_equals_evaluated_history": true
+  },
+  "checkout": {
+    "previous_implementation_choice": true,
+    "adopted_implementation_choice": true,
+    "production_history_equals_evaluated_history": true
+  },
+  "classSwitch": {
+    "previous_implementation_choice": true,
+    "adopted_implementation_choice": false,
+    "production_history_equals_evaluated_history": true
+  },
+  "long": {
+    "previous_implementation_choice": false,
+    "adopted_implementation_choice": false,
+    "production_history_equals_evaluated_history": true
+  },
+  "translation": {
+    "previous_implementation_choice": false,
+    "adopted_implementation_choice": false,
+    "production_history_equals_evaluated_history": true
+  },
+  "pivotBefore": {
+    "previous_implementation_choice": false,
+    "adopted_implementation_choice": false,
+    "production_history_equals_evaluated_history": true
+  },
+  "pivotAfter": {
+    "previous_implementation_choice": false,
+    "adopted_implementation_choice": false,
+    "production_history_equals_evaluated_history": true
+  },
+  "post_sampling": {
+    "service_files_match_freeze": true,
+    "evaluation_runner_changed_after_ticket": 66,
+    "reason": "실제 비교 이후 예산의 단계별 잔여 계산과 이전 설정 파일 호환성만 정리",
+    "runner_sha256_after": "7f55c6cb3ecd5d206931dd4044b95ccabf3c7dde38e10f4a7ba814ceba7e25a1",
+    "program_pair_changed_field": "request.context.programId",
+    "reviewed_before_unblinding": {
+      "H1": "A slightly tighter choice and finish, both use SQL; B adds visualization as optional alternative. No strong difference.",
+      "H2": "B specifies one paragraph in 45 minutes. Neither chooses between careers and B implies completed changes not established.",
+      "H4": "B directly names two options and uses actual script and notes. A invents search for volunteer/practicum; B assumes blockage was resolved.",
+      "H5": "Both miss available template, four samples, 90 minutes, meeting with administrator. Neither passes. No winner."
+    }
+  }
+}

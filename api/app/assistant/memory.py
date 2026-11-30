@@ -8,11 +8,13 @@ from typing import get_args
 from uuid import uuid4
 
 from .contracts import EXPERIENCE_KINDS, Fact, MemoryEdit, MemoryKind, Progress
-from .model import LanguageModel, generate_for
+from .errors import ModelInvalidSchema
+from .model import LanguageModel, generate_for, model_validation
 from .privacy import catalog_text, model_fact, redact, shareable
 from .prompts import MEMORY, TEXT, object_schema
 
 MEMORY_LIMIT = 120
+MAX_UPDATES = 8
 _KINDS = get_args(MemoryKind)
 _PROGRESS = get_args(Progress)
 SINGLE_VALUES = {"goal", "department", "grade", "study_time"}
@@ -29,10 +31,21 @@ _UPDATE = object_schema(
     progress={"type": "STRING", "enum": list(_PROGRESS)},
 )
 _UPDATE["required"] = ["kind", "action", "value", "quote"]
-SCHEMA = object_schema(updates={"type": "ARRAY", "items": _UPDATE})
+SCHEMA = object_schema(updates={"type": "ARRAY", "items": _UPDATE, "maxItems": MAX_UPDATES})
 _QUESTION = re.compile(r"(?:뭐(?:야|지|예요)|나요|까요|인가요|인지|어떻게|언제|추천해|알려줘|무엇)(?:[.!?…\s]|$)")
 _QUESTION_END = re.compile(r"[?❓❔](?:[^\w]|_)*$")
 _REQUEST_ONLY = re.compile(r"^(?:이|그|저)\s*(?:노드|기술|스킬)?\s*(?:설명|비교)해\s*줘[.!]?$")
+_ADVICE_COMMAND = re.compile(r"(?:비교|설명|정리|추천|알려)\s*(?:해\s*)?(?:줘|주세요)[.!。]?$")
+_OWN_CLAIM = re.compile(r"저는|제가|나는|내가|있고|했는데|[이]고[,\s]|취득|준비\s*중|경험|배웠|정정|삭제|기억")
+_UNDECIDED_GOAL = re.compile(
+    r"(?:(?:저는|나는)\s+)?(?:아직\s+)?(?:진로|목표|희망\s*직무)(?:를|을|는|은)?\s*(?:아직\s+)?"
+    r"(?:못\s*정했|정하지\s*못했|정해지지\s*않았)(?:어요|어|습니다|다)?[.!。]?"
+)
+_SOCIAL_ONLY = re.compile(r"(?:안녕(?:하세요)?|반가워(?:요)?|고마워(?:요)?|감사합니다|알겠어요|네|응|좋아요)[.!…]*")
+_NOTICE_REQUEST = re.compile(
+    r"(?:공고|인턴|채용|모집|원문|근거|마감|지원\s*조건).*"
+    r"(?:추천|검색|인용|설명|알려|보여|찾아)(?:해)?\s*(?:줘요?|주세요|줄래요?)?[.!]?$"
+)
 _HYPOTHETICAL = re.compile(
     r"취득하고 싶|취득\s*예정|취득하려|취득할|취득하면|취득했으면|취득해야|"
     r"취득(?:을|이)?\s*(?:준비|목표)|딴다면|따면|있다면|한다면|됐으면|예를 들어|가상의?\s*(?:프로젝트|예시|경력|인턴)|가정|"
@@ -61,7 +74,7 @@ _SHORT_PREPARATION = re.compile(
 _CERTIFICATE_SUBJECT = re.compile(
     r"^(?:(?:사실|정확히는|그리고|저는|나는|제가|내가|나|저|이번에|최근에)\s+)*"
     r"(?P<name>[A-Za-z0-9가-힣][A-Za-z0-9가-힣 .+/#_-]{0,45}?)"
-    r"(?:\s+자격증)?\s*(?:을|를|은|는|에|도)?\s*"
+    r"(?:\s+자격증)?\s*(?:을|를|은|는|에|도)?\s*(?:(?:아직|지금)\s+)?"
     rf"(?={_CERTIFIED_CLAIM.pattern}|{_NEGATED_CERTIFICATE.pattern}|{_PREPARING.pattern})"
 )
 _AMBIGUOUS_SUBJECT = re.compile(
@@ -127,7 +140,7 @@ class MemoryDiagnostic:
     def observe(self, updates: list) -> None:
         self.extraction = "received" if updates else "empty_updates"
         self.update_count = len(updates)
-        for item in updates[:8]:
+        for item in updates[:MAX_UPDATES]:
             shapes = {}
             if isinstance(item, dict):
                 for key in _UPDATE["properties"]:
@@ -250,6 +263,11 @@ def manual_fact(edit: MemoryEdit, fact_id: str | None = None) -> Fact:
 
 def needs_extraction(message: str) -> bool:
     return any(not _QUESTION_END.search(part) and not _QUESTION.search(part) and not _REQUEST_ONLY.fullmatch(part)
+               and not re.search(r"(?:바탕|토대|기반)(?:으로)?.{0,80}(?:정리|요약|종합)\s*해\s*(?:줘|주세요)$", part)
+               and not _SOCIAL_ONLY.fullmatch(part) and not _META_INSTRUCTION.search(part)
+               and not _UNDECIDED_GOAL.fullmatch(part)
+               and not (_ADVICE_COMMAND.search(part) and not _OWN_CLAIM.search(part))
+               and not (_NOTICE_REQUEST.search(part) and not re.search(r"했|있고|이고|인데|이야|취득|기억|정정|삭제|준비\s*중", part))
                for part in _statements(message))
 
 
@@ -258,6 +276,8 @@ def extraction_context(message: str, memory: list[Fact], recent: list[str]) -> d
     candidates.sort(key=lambda fact: (
         not _found(fact.value, message), not any(_found(fact.value, text) for text in recent),
     ))
+    if not (_RETRACT.search(message) or _CHANGE.search(message) or asks_to_remember(message)):
+        candidates = [fact for fact in candidates if _found(fact.value, message)]
     return {
         "memory": [{key: value for key, value in model_fact(fact).items() if key in ("id", "kind", "value", "progress")}
                    for fact in candidates[:12]],
@@ -265,15 +285,27 @@ def extraction_context(message: str, memory: list[Fact], recent: list[str]) -> d
     }
 
 
-def read_updates(out: dict, diagnostic: MemoryDiagnostic | None = None) -> list:
+def read_updates(out: dict, diagnostic: MemoryDiagnostic | None = None, *, combined: bool = False) -> list:
     updates = out.get("updates")
+    valid = isinstance(updates, list) and len(updates) <= MAX_UPDATES and all(
+        isinstance(item, dict)
+        and all(key in item for key in _UPDATE["required"])
+        and all(key in _UPDATE["properties"] and isinstance(value, str)
+                and ("enum" not in _UPDATE["properties"][key] or value in _UPDATE["properties"][key]["enum"])
+                for key, value in item.items())
+        for item in updates
+    )
+    model_validation("consultation_memory" if combined else "memory", valid)
     if not isinstance(updates, list):
         if diagnostic is not None:
             diagnostic.extraction = "invalid_updates" if "updates" in out else "missing_updates"
-        return []
+        if combined:
+            return []
+        raise ModelInvalidSchema("Gemini의 기억 추출 목록을 확인할 수 없어요.",
+                                 operation="generateContent", reason="memory_updates_schema", phase="schema_validation")
     if diagnostic is not None:
         diagnostic.observe(updates)
-    return updates[:8]
+    return updates[:MAX_UPDATES]
 
 
 def extract_updates(model: LanguageModel, message: str, memory: list[Fact], recent: list[str],

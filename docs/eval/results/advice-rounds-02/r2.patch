@@ -1,0 +1,102 @@
+--- a/api/app/assistant/consultation.py
++++ b/api/app/assistant/consultation.py
+@@ -2,7 +2,8 @@
+ 
+ import re
+ 
+-from .contracts import Conversation, Screen
++from .contracts import Conversation, Screen, Turn
++from .history import RECENT_TURNS, earlier_user_summary
+ 
+ _EMPLOYMENT = re.compile(r"취업|이직|구직|채용|졸업\s*(?:까지|후)|(?:AI|백엔드|프론트엔드)\s*(?:서비스\s*)?개발자|지원\s*직무", re.I)
+ _STARTUP = re.compile(r"창업|사업\s*아이템|사업\s*계획|예비\s*창업|고객\s*인터뷰|MVP|시제품|프로토타입", re.I)
+@@ -39,18 +40,27 @@
+     return None
+ 
+ 
++def _turn_scope(turn: Turn) -> str | None:
++    return turn.consultation_scope or (
++        "startup" if turn.context.page == "onboarding" or turn.context.startup_node_id else stated_scope(turn.message)
++    )
++
++
+ def scoped_history(conversation: Conversation, scope: str | None) -> Conversation:
+     if scope is None and not any(turn.context.page == "onboarding" for turn in conversation.turns):
+         return conversation
+     turns = []
+     excluded = False
+     for turn in conversation.turns:
+-        topic = turn.consultation_scope or (
+-            "startup" if turn.context.page == "onboarding" or turn.context.startup_node_id
+-            else stated_scope(turn.message)
+-        )
++        topic = _turn_scope(turn)
+         if topic and topic != scope and (topic == "startup" or scope in ("employment", "startup")):
+             excluded = True
+             continue
+         turns.append(turn)
+-    return conversation.model_copy(update={"turns": turns, "summary": "" if excluded else conversation.summary})
++    summary = conversation.summary
++    if excluded:
++        # A stored summary has no per-turn scope. Rebuild from attributable user messages only.
++        summary = ""
++        if scope in ("employment", "startup"):
++            summary = earlier_user_summary(turn for turn in turns[:-RECENT_TURNS] if _turn_scope(turn) == scope)
++    return conversation.model_copy(update={"turns": turns, "summary": summary})
+--- a/api/app/assistant/history.py
++++ b/api/app/assistant/history.py
+@@ -1,5 +1,6 @@
+ """Bounded dialogue history and a separate extractive summary."""
+ import re
++from collections.abc import Iterable
+ 
+ from .contracts import Conversation, Screen, Turn
+ from .memory import asks_to_remember
+@@ -60,6 +61,12 @@
+         include_practice is not None and not asks_to_remember(turn.message)
+         and not turn.result.needs_confirmation
+     )
++
++
++def earlier_user_summary(turns: Iterable[Turn]) -> str:
++    lines = ["사용자 " + redact(turn.message)[:140] for turn in turns
++             if _consultation_turn(turn) and not turn.result.opportunities and not asks_to_remember(turn.message)]
++    return "\n".join(lines[-4:])
+ 
+ 
+ def practice_context(conversation: Conversation, message: str, screen: Screen
+--- a/api/tests/test_assistant_web_refinement.py
++++ b/api/tests/test_assistant_web_refinement.py
+@@ -128,6 +128,32 @@
+     assert "음악 작곡" not in str(context)
+     assert reply == turn(client, messages[-1], request_id="employment-9")
+     assert service.store.get_state("student").startup_plan.goal == "한 달 이내 시제품 개발"
++
++
++def test_mixed_goal_history_recovers_only_attributable_older_user_evidence(setup):
++    from app.assistant.contracts import ChatResult, Conversation, Screen, Turn
++
++    client, service, model, _ = setup
++    def prior(scope, message, **kwargs):
++        return Turn(timestamp=NOW, consultation_scope=scope, message=message, context=Screen(),
++                    result=ChatResult(conversation_id="main", answer="과거 비서의 추측"), **kwargs)
++
++    state = service.store.get_state("student")
++    state.conversations["main"] = Conversation(summary="다른 목적의 누적 요약", turns=[
++        prior("startup", "공연 대관 창업 구상"),
++        prior("employment", "편집 취업을 위해 교정 원고 두 편을 모아 뒀어."),
++        prior("employment", "저장 전용 발언", memory_evidence=True),
++        prior(None, "주제가 불명확한 초기 발언"),
++        *[prior("employment", "상담을 이어가자.") for _ in range(5)],
++        prior("employment", "이번 주는 금요일 45분만 가능해."),
++    ])
++    service.store.save_state("student", state)
++    turn(client, "그럼 이번 주엔 어디부터 시작할까?")
++    history = model.calls[-1][2]["conversation"]
++    assert "교정 원고 두 편" in history["summary"]
++    assert history["recent"][-1]["user"] == "이번 주는 금요일 45분만 가능해."
++    for excluded in ("창업", "누적 요약", "저장 전용", "불명확", "비서의 추측"):
++        assert excluded not in history["summary"]
+ 
+ 
+ def test_startup_intake_repeats_technical_advice_and_saves_designed_quests(setup):

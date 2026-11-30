@@ -192,7 +192,7 @@ def test_reported_comparison_returns_advice_and_remembers_evidence_in_one_call(m
     assert set(body["generationConfig"]["responseSchema"]["required"]) == {"answer", "updates"}
     payload = json.loads(body["contents"][0]["parts"][0]["text"])
     assert [role["name"] for role in payload["careerCandidates"]] == ["데이터 분석가"]
-    assert "general industry context" in body["systemInstruction"]["parts"][0]["text"]
+    assert "일반적인 업계 맥락" in body["systemInstruction"]["parts"][0]["text"]
     assert len(request.data) < 7500
     assert "stage=consultation_with_memory" in caplog.text and "calls=1 attempts=1" in caplog.text
     assert "request_bytes=" in caplog.text and "timeout_ms=8000" in caplog.text

@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Bell, Clock, GitBranch, Home, LogOut, ScrollText, Sparkles, UserRound } from "lucide-react";
@@ -18,6 +19,8 @@ export function Header() {
   const store = useStore();
   const path = usePathname();
   const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
   // 저장된 상태는 하이드레이션 이후에만 반영(서버 HTML과 일치시키기 위함)
   const mounted = useMounted();
   const profile = mounted ? store.profile : null;
@@ -74,8 +77,13 @@ export function Header() {
                 </Link>
                 <button
                   className="btn-ghost !px-2 !py-1 text-xs"
-                  onClick={() => {
-                    store.logout();
+                  disabled={leaving}
+                  onClick={async () => {
+                    setLeaving(true);
+                    setLogoutError("");
+                    const error = await store.logout();
+                    setLeaving(false);
+                    if (error) return setLogoutError(error);
                     router.push("/");
                   }}
                 >
@@ -94,6 +102,7 @@ export function Header() {
             )}
           </div>
         </div>
+        {session && logoutError && <p role="alert" className="px-4 pb-2 text-right text-xs text-danger">{logoutError}</p>}
       </header>
 
       {profile && (

@@ -13,9 +13,10 @@ from reportlab.pdfgen.canvas import Canvas
 from .contracts import DraftEdit, DraftRequest
 from .document_formats import MAX_UPLOAD_BYTES
 from .errors import Conflict, ModelTimeout, NotFound, UnsupportedDocument, UploadTooLarge
+from .model import RoutedModel
 from .prompts import CONSULTATION, FIELD_MATCHING
 from .router import make_router
-from .test_chat import CERT_MESSAGE, ask, make_assistant
+from .test_chat import CERT_MESSAGE, FakeModel, ask, make_assistant
 
 JSON_FIELDS = [
     {"id": "name", "label": "이름"},
@@ -139,10 +140,14 @@ def test_flat_pdf_wrong_formats_and_upload_size(service):
 
 def test_unknown_labels_cannot_add_fields_and_failure_keeps_local_mapping(service):
     doc = json.dumps({"fields": [{"id": "misc", "label": "내 포트폴리오 과업"}]}, ensure_ascii=False).encode()
-    service.model.field_mapping = [{"id": "misc", "kind": "project"}, {"id": "invented", "kind": "award"}]
+    default = FakeModel()
+    extraction = service.model
+    service.documents.model = RoutedModel(default, default, extraction)
+    extraction.field_mapping = [{"id": "misc", "kind": "project"}, {"id": "invented", "kind": "award"}]
     record = service.documents.upload("alice", "mapped.json", doc)
     assert [(field.id, field.kind) for field in record.fields] == [("misc", "project")]
-    service.model.failures[FIELD_MATCHING] = ModelTimeout("fixture")
+    assert not default.calls and [prompt for prompt, _, _ in extraction.calls] == [FIELD_MATCHING]
+    extraction.failures[FIELD_MATCHING] = ModelTimeout("fixture")
     record = service.documents.upload("alice", "fallback.json", doc)
     assert record.fields[0].kind == "unknown" and record.warnings
 

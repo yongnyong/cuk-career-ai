@@ -1,0 +1,15 @@
+{
+  "source": "development-r1-questPilot.json",
+  "synthetic_account": true,
+  "first_title": "고객 미팅 질문지 작성",
+  "tree_button_visible": true,
+  "visible_titles": [
+    "고객 미팅 질문지 작성",
+    "테스트 대상자 섭외 및 일정 확정",
+    "테스트용 시나리오 구성",
+    "스태프 인터뷰 및 목업 테스트",
+    "자동화 개발 여부 최종 결정"
+  ],
+  "reason_visible": true,
+  "deliverable_visible": true
+}

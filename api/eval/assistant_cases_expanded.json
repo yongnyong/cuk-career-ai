@@ -1,0 +1,41 @@
+[
+  {
+    "id": "exploration-library", "group": "consultation",
+    "student": [["department", "국어국문학과"], ["grade", "2"], ["study_time", "주 2시간"]],
+    "turns": [{"message": "진로를 못 정했어요. 도서관 행사 안내문을 고치는 건 재밌었는데 행사 진행은 지쳤어요. 이번 주에 저한테 맞는 일을 확인하려면 뭘 해 보면 좋을까요?"}]
+  },
+  {
+    "id": "major-change-scholarship", "group": "consultation",
+    "student": [["department", "전자공학과"], ["grade", "2"]],
+    "turns": [{"message": "전자공학에서 시각디자인으로 전과할까 고민이에요. 회로 실습은 재미있는데 수업 밖에서는 포스터를 더 자주 만들어요. 장학금 때문에 이번 학기에 전과 신청은 못 해요. 다음 학기 전까지 뭘 비교해야 할까요?"}]
+  },
+  {
+    "id": "graduate-confidential-capstone", "group": "consultation",
+    "student": [["department", "산업공학과"], ["grade", "4"]],
+    "turns": [{"message": "열흘 뒤 첫 물류 운영직에 지원해요. 캡스톤에서 창고 동선 관찰과 엑셀 집계를 맡았지만 기업 자료는 공개할 수 없어요. 지원 전에 포트폴리오에 뭘 한 장으로 보여주는 게 좋을까요?"}]
+  },
+  {
+    "id": "skilled-role-choice", "group": "consultation",
+    "student": [["skill", "Python", "intermediate"], ["skill", "SQL", "intermediate"], ["study_time", "주 3시간"]],
+    "turns": [{"message": "Python으로 주간 리포트를 자동화했고 SQL로 지표를 만들어 봤어요. 데이터 분석과 데이터 운영 중 목표를 못 정했어요. 새 강의를 듣기 전에 같은 데이터로 두 일을 비교할 방법이 있을까요?"}]
+  },
+  {
+    "id": "founder-no-idea", "group": "startup",
+    "turns": [{"message": "창업은 해보고 싶은데 아이템이 없어요. 학교 축제 운영을 두 번 도왔고, 이번 주에는 돈 없이 두 시간만 쓸 수 있어요. 작은 문제부터 찾아보려면 뭘 하면 좋을까요?", "intake": true}]
+  },
+  {
+    "id": "founder-lab-software", "group": "startup",
+    "start_plan": {"idea": "공용 실험 장비 예약 도구", "customer": "동아리 실험실 운영진", "problem": "예약 취소가 다른 팀에 전달되지 않음", "strengths": "Python과 SQLite"},
+    "turns": [{"message": "공용 실험 장비 예약 도구에 실시간 알림부터 넣고 싶어요. 실제 실험실 계정에는 아직 접근 못 하고 주말에 네 시간만 있어요. 알림부터 구현하는 게 맞을까요?", "intake": true}]
+  },
+  {
+    "id": "founder-repair-workshop", "group": "startup",
+    "start_plan": {"idea": "헌 우산 수선 워크숍", "customer": "기숙사 학생", "strengths": "기초 봉제와 행사 진행"},
+    "turns": [{"message": "기숙사 학생용 헌 우산 수선 워크숍을 열고 싶어요. 무료 예약 폼의 신청이 실제 참석 의향인지 어떻게 확인하면 좋을까요? 장소 예약 전에 두 명만 만나 볼 수 있어요.", "intake": true}]
+  },
+  {
+    "id": "founder-working-prototype", "group": "startup",
+    "start_plan": {"idea": "폐기 예정 꽃 픽업 안내 서비스", "customer": "동네 꽃집", "artifacts": "픽업 상태를 기록하는 작동 시제품", "goal": "시제품 검증"},
+    "turns": [{"message": "픽업 상태를 남기는 시제품은 이미 있어요. 꽃집 한 곳에서만 써볼 수 있는데, 동작하는지만 확인하면 되는지 꽃집이 계속 쓸지도 확인해야 하는지 고민이에요. 첫 테스트에서는 뭘 봐야 할까요?", "intake": true}]
+  }
+]

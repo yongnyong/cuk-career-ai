@@ -279,8 +279,12 @@ function TreeView() {
     .map(id => tree.find(node => node.skill === id))
     .filter((node): node is TreeNode => !!node && node.state !== "none");
   const outcome = selNode && questOutcome(selNode);
-  // 비서 카탈로그에는 직무 기본 노드만 있다. 공고·활동에서 더해진 노드는 이름만 넘긴다
-  const askNode = selNode ? { name: selNode.name, ...(selNode.skill.startsWith("SUP-") ? { startupNodeId: selNode.skill } : {}), ...(jobById(p.jobId)?.nodes.some((n) => n.skill === selNode.skill) ? { skillId: selNode.skill } : {}) } : null;
+  const askNode = selNode ? {
+    name: selNode.name,
+    ...((selNode.startup || selNode.skill.startsWith("SUP-")) && { startupNodeId: selNode.skill }),
+    ...(jobById(p.jobId)?.nodes.some((n) => n.skill === selNode.skill) && { skillId: selNode.skill }),
+    ...(selNode.skill.startsWith("ACT-") && { programId: selNode.skill }),
+  } : null;
   useAssistantNode(askNode);
   const selectedQuest = recommendedQuest?.skillId === sel ? recommendedQuest : null;
   const routedQuest = selectedQuest?.signals[0]?.preparation ? selectedQuest : undefined;

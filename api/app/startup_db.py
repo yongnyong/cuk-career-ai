@@ -110,8 +110,9 @@ def digest(value):
 
 
 @contextmanager
-def connect(path=DEFAULT_DB):
-    db = sqlite3.connect(path, timeout=30)
+def connect(path=DEFAULT_DB, *, readonly=False):
+    target = Path(path).resolve().as_uri() + "?mode=ro" if readonly else path
+    db = sqlite3.connect(target, timeout=30, uri=readonly)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
     try:
