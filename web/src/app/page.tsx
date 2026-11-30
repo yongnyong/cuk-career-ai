@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, KeyRound, Swords } from "lucide-react";
@@ -27,6 +27,8 @@ function Landing() {
   const s = useStore();
   const router = useRouter();
   const demo = PERSONAS[0];
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoError, setDemoError] = useState("");
   const now = s.nowDate;
   const rows = useMemo(() => {
     const { tree } = buildCareerPath(demo.profile, s.opportunities, now, []);
@@ -52,13 +54,18 @@ function Landing() {
             <Link href={s.session ? "/onboarding" : "/signup"} className="btn-gold">
               내 스킬트리 만들기
             </Link>
-            <button className="btn-ghost" onClick={() => {
-              s.loginDemo(demo.id, demo.profile);
+            <button className="btn-ghost" disabled={demoBusy || !s.ready} onClick={async () => {
+              setDemoBusy(true);
+              setDemoError("");
+              const error = await s.loginDemo(demo.id, demo.profile);
+              setDemoBusy(false);
+              if (error) return setDemoError(error);
               router.push("/tree");
             }}>
               {demo.label}의 트리로 둘러보기
             </button>
           </div>
+          {demoError && <p role="alert" className="mt-2 text-sm text-danger">{demoError}</p>}
         </div>
 
         <div className="window overflow-hidden">

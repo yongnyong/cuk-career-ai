@@ -1,0 +1,25 @@
+[
+  {
+    "id": "transfer-fieldwork-access", "group": "consultation",
+    "student": [["department", "지리학과"], ["grade", "3"], ["study_time", "주 90분"]],
+    "turns": [
+      {"message": "도시계획 쪽 현장 조사와 지도 데이터 정리 중에서 진로를 고민해요. 이번 달은 이동하기 어려워 집에서만 할 수 있어요. 두 일을 실감나게 비교하려면 뭘 해보면 좋을까요?"},
+      {"message": "지도 프로그램 설치도 안 돼요. 전에 본 동네 안내 지도랑 종이만 남겨서 비교할 수 있게 바꿔 주세요."}
+    ]
+  },
+  {
+    "id": "transfer-mentor-conflict", "group": "consultation",
+    "student": [["department", "통계학과"], ["grade", "4"], ["skill", "R", "intermediate"]],
+    "turns": [{"message": "지도교수님은 졸업 전에 분석 대회 하나 더 나가래요. 그런데 의료 데이터 운영직 면접이 일주일 뒤고, R로 누락값 검사를 했던 프로젝트는 있어요. 둘 다 하기 힘들다면 어느 쪽에 시간을 써야 할까요?"}]
+  },
+  {
+    "id": "transfer-founder-cafe-kit", "group": "startup",
+    "start_plan": {"idea": "카페용 반납컵 정리 키트", "customer": "교내 카페 운영자", "artifacts": "종이 배치 모형", "strengths": "종이 모형 제작"},
+    "turns": [{"message": "반납컵 키트의 종이 모형을 만들었어요. 매장 책임자는 호의적인데 직원은 바쁜 시간에 손이 더 갈 거래요. 매장 운영을 방해하지 않고 이 반론을 검증하려면 어떤 실험이 나을까요?", "intake": true}]
+  },
+  {
+    "id": "transfer-founder-defect-monitor", "group": "startup",
+    "start_plan": {"idea": "실습 장비 고장 알림", "customer": "실습실 조교", "artifacts": "수동 입력을 받는 동작 화면", "strengths": "웹 폼 제작"},
+    "turns": [{"message": "조교는 고장을 기록할 때마다 알림을 받는 것보다 교대할 때 한눈에 보고 싶대요. 센서 접근은 없고 웹 폼은 만들 수 있어요. 다음 데모에서 뭘 그대로 두고 뭘 바꾸는 게 맞을까요?", "intake": true}]
+  }
+]

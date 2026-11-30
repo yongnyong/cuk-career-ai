@@ -86,6 +86,31 @@ def test_evaluation_preparation_does_not_become_required_submission(db):
     assert {e["relation"] for e in graph["edges"]} == {"evaluation_preparation"}
 
 
+def test_assistant_uses_current_public_startup_node_and_real_links(db, tmp_path, monkeypatch):
+    from app import startup_db
+    from app.assistant.contracts import ChatRequest
+    from app.assistant.service import AssistantService
+    from app.assistant.service_data import MemoryAssistantStore, ServiceCareerData
+    from app.assistant.startup_plan import StartupPlan, chat_plan
+
+    store(db, 1, "사업계획서 제출\n평가항목\n문제인식과 수익모델")
+    rebuild_nodes(db)
+    monkeypatch.setattr(startup_db, "DEFAULT_DB", tmp_path / "startup.db")
+    data = ServiceCareerData(None, None, lambda user: {"skills": {"SK-BIZPLAN": "self"}} if user == "owner" else {})
+    assistant = AssistantService(data, MemoryAssistantStore(), None)
+    state = assistant.store.get_state("owner")
+    state.startup_plan = StartupPlan(idea="서점 재고 예측 앱")
+    for node_id, title, expected_link in (
+        ("SU-DOC-business-plan", "사업계획서 작성 · 완료로 표시됨", "연결된 하위 항목"),
+        ("SU-PREP-problem", "고객 문제·개발 필요성 정리 · 준비 중", "연결된 상위 항목"),
+    ):
+        body = ChatRequest(message="이건 어떻게 준비해?", context={"page": "tree", "startupNodeId": node_id})
+        answer = chat_plan(assistant, "owner", body, state).answer
+        assert answer.startswith(title) and expected_link in answer and "서점 재고 예측 앱" in answer
+        assert "필수" not in answer
+        state = assistant.store.get_state("owner")
+
+
 def test_unfamiliar_business_form_field_extends_review_pool(db):
     store(db, 1, "참가신청서 제출", template="1. 지식재산권 확보 전략\n작성 내용을 기재\n2. 인적사항")
     rebuild_nodes(db)

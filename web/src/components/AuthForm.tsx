@@ -21,6 +21,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy || !s.ready) return;
     if (signup && pw !== pw2) return setErr("비밀번호가 서로 달라요.");
     if (signup && !interest) return setErr("관심 분야를 선택해 주세요.");
     setBusy(true);
@@ -83,8 +84,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             </div>
           </fieldset>
         )}
-        {err && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-danger">{err}</p>}
-        <button className="btn-primary w-full" disabled={busy}>
+        {err && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-danger">{err}</p>}
+        <button className="btn-primary w-full" disabled={busy || !s.ready}>
           {signup ? <UserPlus size={16} /> : <LogIn size={16} />} {signup ? "가입하고 기본 정보 입력하기" : "로그인"}
         </button>
         <p className="text-center text-sm text-slate-500">
@@ -112,8 +113,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               type="button"
               className="btn-ghost !py-1"
               title={x.desc}
-              onClick={() => {
-                s.loginDemo(x.id, x.profile);
+              disabled={busy || !s.ready}
+              onClick={async () => {
+                setBusy(true);
+                const error = await s.loginDemo(x.id, x.profile);
+                setBusy(false);
+                if (error) return setErr(error);
                 router.push("/tree");
               }}
             >

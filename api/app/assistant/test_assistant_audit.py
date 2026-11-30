@@ -208,8 +208,9 @@ def test_audit_users_conversations_and_storage_roots_are_isolated(audit, tmp_pat
 
 
 def test_audit_unicode_named_example_and_subject_switch(audit):
-    audit.turn("안녕! 진로 상담을 시작할 수 있을까?", (MEMORY, CHAT),
+    audit.turn("안녕! 진로 상담을 시작할 수 있을까?", (CHAT,),
                answer="진로와 학습 중 먼저 궁금한 것을 살펴봐요.")
+    assert not audit.service.memory("alice")
     example = "별빛정리"
     ask = f"예시 이름을 {example}라고 정하고 그대로 써 줄래요?"
     assert example in audit.turn(ask, answer=f"이름은 **{example}**예요.").answer

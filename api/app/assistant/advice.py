@@ -3,6 +3,7 @@ import re
 
 from .contracts import Fact, Profile
 from .memory import identity
+from .practice import time_limit
 from .privacy import catalog_text, provenance, redact, shareable
 from .response_style import korean_list, particle
 from .skill_context import mentioned
@@ -56,7 +57,8 @@ def compares_skill_nodes(message: str) -> bool:
 
 
 def compares_skill_trees(message: str) -> bool:
-    return bool(_TREE_COMPARISON.search(message) and compares_skill_nodes(message))
+    clauses = re.split(r"(?<=[.!?。？！])\s*|\n+", message)
+    return any(_TREE_COMPARISON.search(clause) and compares_skill_nodes(clause) for clause in clauses)
 
 
 def skill_tree_comparison(data, message: str, job_id: str | None, previous_jobs: list[str]) -> dict | None:
@@ -137,13 +139,32 @@ def skill_evidence(names: list[str], facts: list[Fact], fixture_ids: set[str]) -
 def learning_context(message: str, facts: list[Fact], node, graph, fixture_ids: set[str]) -> dict | None:
     if not node and not _LEARNING.search(message):
         return None
-    names = [node.skill_name, *node.prerequisites] if node else []
+    names = [node.skill_name, *node.prerequisites] if node else [
+        fact.value for fact in facts if fact.kind == "skill" and shareable(fact) and mentioned(fact.value, message)
+    ]
     if graph:
         names.extend(item["skillName"] for item in graph["nodes"])
-    return {
+    context = {
         "skillEvidence": skill_evidence(list(dict.fromkeys(names))[:16], facts, fixture_ids),
         "availableTime": next((redact(fact.value) for fact in facts if fact.kind == "study_time" and shareable(fact)), None),
     }
+    if context["availableTime"] and (weekly := re.fullmatch(r"(?:주(?:당|에)?|일주일에?|한\s*주에?)\s*(.+)", context["availableTime"])):
+        if minutes := time_limit(weekly[1], stored=True):
+            context["weeklyMinutes"] = minutes
+    if minutes := time_limit(message):
+        context["currentTimeLimitMinutes"] = minutes
+    if graph and node:
+        names_by_id = {item["skillId"]: item["skillName"] for item in graph["nodes"]}
+        neighbors = [edge["from"] for edge in graph["edges"] if edge["to"] == node.skill_id]
+        records = {item["skill"]: item["records"] for item in context["skillEvidence"]}
+        context["prerequisitesToCheck"] = [
+            names_by_id[key] for key in neighbors if not any(
+                record["kind"] == "skill" and record["provenance"] != "fixture"
+                and record["progress"] not in ("preparing", "not_held", "beginner")
+                for record in records.get(names_by_id[key], ())
+            )
+        ][:5]
+    return context
 
 
 def catalog_relationship_answer(node, graph: dict, message: str, comparison_skill: dict | None = None
@@ -225,11 +246,12 @@ def career_context(data, profile: Profile, facts: list[Fact], message: str, job_
             {"value": redact(fact.value), "provenance": provenance(fact, fact.id in fixture_ids)}
             for fact in interests if any(mentioned(theme, fact.value) or mentioned(fact.value, theme) for theme in themes)
         ]
-        candidates.append((role, direct, matched))
+        if direct or role.id == job_id or matched:
+            candidates.append((role, direct, matched))
     candidates.sort(key=lambda entry: (not entry[1], entry[0].id != job_id,
                                        -sum(match["provenance"] != "fixture" for match in entry[2]), entry[0].id))
     result = []
-    direct_candidates = [entry for entry in candidates if entry[1]] if compares_careers(message) else []
+    direct_candidates = [entry for entry in candidates if entry[1]]
     for role, _, matched in (direct_candidates or candidates)[:4]:
         tree = tree_lookup(role.id) if tree_lookup else None
         required = list(dict.fromkeys(node.skill_name for node in tree.nodes.values() if node.required)) if tree else []

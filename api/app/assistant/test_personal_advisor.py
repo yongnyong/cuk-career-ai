@@ -187,7 +187,7 @@ def test_coaching_uses_stated_level_progress_and_time_without_marking_mastery(tm
     assert evidence["Pandas"] == []
     assert any(row["progress"] == "beginner" and row["provenance"] == "user_statement"
                for row in evidence["Python 기초"])
-    assert "not an" in instruction and "assessment of mastery" in instruction
+    assert "과정 수료를 숙련도 평가로 보지 않아요" in instruction
 
 
 def test_career_comparison_includes_personal_reason_and_evidence_gaps(tmp_path):
@@ -204,7 +204,7 @@ def test_career_comparison_includes_personal_reason_and_evidence_gaps(tmp_path):
     skills = {item["skill"]: item["records"] for item in data_role["catalogRequiredSkills"]}
     assert skills["SQL"] == [{"value": "SQL", "provenance": "user_statement", "kind": "skill", "progress": "beginner"}]
     assert not skills["데이터 시각화"]
-    assert "avoid numerical suitability ratings" in prompt
+    assert "적합도를 수치로 매기지 않아요" in prompt
 
 
 def test_long_conversation_restarts_retains_goal_and_revisits_old_topic(tmp_path):
@@ -338,7 +338,7 @@ def test_skill_rebuttal_and_compound_question_preserve_active_evidence(tmp_path)
     instruction, payload, _ = service.model.calls[-1]
     assert result.memory_updated and "Pandas 전에 Python 기초부터 배워요" in result.answer
     assert payload["selectedSkill"]["skillId"] == PANDAS["skill_id"]
-    assert "re-evaluate" in instruction
+    assert "반론과 정정을 받아들이고 무엇을 바꾸고 무엇을 살릴지" in instruction
     assert [(f.value, f.progress) for f in service.memory("alice")] == [("Python", "completed")]
 
 

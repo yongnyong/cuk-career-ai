@@ -13,7 +13,8 @@ _PLAN = re.compile(
 )
 _PLAN_TOPIC = re.compile(r"계획|일정|로드맵|공부|학습|준비|연습|실습")
 _PERIOD = re.compile(
-    r"(?P<amount>\d{1,3})\s*(?P<unit>주일?|일)(?=간|동안|짜리|치|로|만|[^\d가-힣]|$)|(?P<week>일주일|한\s*주)(?!말)"
+    r"(?P<amount>\d{1,3})\s*(?P<unit>개월|달|주일?|일)(?=간|동안|짜리|치|로|만|[^\d가-힣]|$)|"
+    r"(?P<week>일주일|한\s*주)(?!말)|(?P<month>한\s*달)"
 )
 _ONE_TASK = re.compile(
     r"(?:오늘|지금|당장|바로).{0,38}(?:하나|한\s*(?:가지|개))|"
@@ -38,6 +39,7 @@ _TIME_LIMIT = re.compile(
     rf"({_DURATION})\s*(?:정도\s*)?(?:밖에|이내|만\s*(?:가능|할|공부|쓸)|공부할\s*수)"
 )
 _MAX_DAILY_ENTRIES = 14
+_MAX_WEEKLY_DAYS = 84
 
 
 @dataclass(frozen=True)
@@ -49,10 +51,18 @@ class PracticeRequest:
     plan_days: int | None = None
     completed_through: int | None = None
 
+    def schedule_ranges(self) -> list[tuple[int, int]]:
+        if self.days is None or self.days <= 0 or self.days > _MAX_WEEKLY_DAYS:
+            return []
+        length = 1 if self.days <= _MAX_DAILY_ENTRIES else 7
+        return [(start, min(start + length - 1, self.days)) for start in range(1, self.days + 1, length)]
+
     def context(self) -> dict:
         result = {"mode": self.mode}
         if self.days:
             result["days"] = self.days
+            if self.days > _MAX_DAILY_ENTRIES and (ranges := self.schedule_ranges()):
+                result["scheduleRanges"] = [{"startDay": start, "endDay": end} for start, end in ranges]
         if self.daily_minutes:
             result["dailyMinutes"] = self.daily_minutes
         if self.verify:
@@ -101,7 +111,10 @@ def practice_request(message: str, previous: PracticeRequest | None = None) -> P
     days = None
     if periods:
         period = periods[-1]
-        days = 7 if period["week"] else int(period["amount"]) * (7 if period["unit"].startswith("주") else 1)
+        if period["week"] or period["month"]:
+            days = 7 if period["week"] else 30
+        else:
+            days = int(period["amount"]) * {"일": 1, "주": 7, "주일": 7, "개월": 30, "달": 30}[period["unit"]]
     minutes = time_limit(message)
     limit = minutes or (previous.daily_minutes if previous else None)
     plans = _PLAN.search(message) or days and _PLAN_TOPIC.search(message)
@@ -132,11 +145,11 @@ def practice_request(message: str, previous: PracticeRequest | None = None) -> P
 def practice_schema(request: PracticeRequest | None, base: dict) -> dict:
     if not request:
         return base
-    daily = bool(request.days and request.days <= _MAX_DAILY_ENTRIES)
-    minutes = {"type": "INTEGER", "minimum": 0 if daily else 1, "maximum": request.daily_minutes or 1440}
+    ranges = request.schedule_ranges()
+    minutes = {"type": "INTEGER", "minimum": 0 if ranges else 1, "maximum": request.daily_minutes or 1440}
     exercise = object_schema(task=TEXT, minutes=minutes, done=TEXT)
-    if daily:
-        schedule = {"type": "ARRAY", "minItems": request.days, "maxItems": request.days, "items": exercise}
+    if ranges:
+        schedule = {"type": "ARRAY", "minItems": len(ranges), "maxItems": len(ranges), "items": exercise}
         return object_schema(**base["properties"], schedule=schedule)
     if request.mode == "task" and not request.verify:
         return object_schema(**base["properties"], exercise=exercise)
@@ -144,26 +157,32 @@ def practice_schema(request: PracticeRequest | None, base: dict) -> dict:
 
 
 def render_practice(result: dict, answer: str, request: PracticeRequest, schema: dict) -> str:
-    def exercise(entry, *, day: int | None = None) -> str:
+    def exercise(entry, *, days: tuple[int, int] | None = None) -> str:
         if not isinstance(entry, dict):
             raise invalid
         task, minutes, done = (entry.get(key) for key in ("task", "minutes", "done"))
-        minimum = 0 if day is not None else 1
+        minimum = 0 if days is not None else 1
         if (not isinstance(task, str) or not task.strip() or not isinstance(done, str) or not done.strip()
                 or type(minutes) is not int or not minimum <= minutes <= (request.daily_minutes or 1440)
                 or minutes == 0 and not _REST.search(task)):
             raise invalid
-        heading = f"{day}일차 · {minutes}분" if day else f"오늘 할 일 · 약 {minutes}분"
-        rest = "**휴식일** " if minutes == 0 else ""
+        if not days:
+            heading = f"오늘 할 일 · 약 {minutes}분"
+        elif request.days <= _MAX_DAILY_ENTRIES:
+            heading = f"{days[0]}일차 · {minutes}분"
+        else:
+            heading = f"{days[0]}~{days[1]}일차 · 하루 {minutes}분"
+        rest = "**휴식** " if minutes == 0 and days and days[0] != days[1] else "**휴식일** " if minutes == 0 else ""
         return f"**{heading}**\n{rest}{task.strip()}\n**완료 기준** {done.strip()}"
 
     invalid = ModelInvalidResponse("학습 계획의 일정이나 실습 내용을 확인할 수 없어요. 다시 시도해 주세요.",
                                    operation="consultation", reason="practice_schema")
     if "schedule" in schema["properties"]:
         schedule = result.get("schedule")
-        if not isinstance(schedule, list) or len(schedule) != request.days:
+        ranges = request.schedule_ranges()
+        if not isinstance(schedule, list) or len(schedule) != len(ranges):
             raise invalid
-        return "\n\n".join([answer, *(exercise(entry, day=day) for day, entry in enumerate(schedule, start=1))])
+        return "\n\n".join([answer, *(exercise(entry, days=days) for entry, days in zip(schedule, ranges))])
     if "exercise" in schema["properties"]:
         return f"{answer}\n\n{exercise(result.get('exercise'))}"
     return answer

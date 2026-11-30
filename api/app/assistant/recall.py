@@ -14,10 +14,14 @@ _OWN_RECORD = re.compile(
 )
 _LOOKUP = re.compile(r"알려|기억나|뭐|무엇|어떤|보여|확인|정리")
 _ADVICE = re.compile(
-    r"추천|어울|(?:실습|연습|공부|활용)\s*(?:방법|순서)|어떻게\s*(?:학습|공부|배우|실습|활용)|지원\s*조건"
+    r"추천|어울|(?:실습|연습|공부|활용)\s*(?:방법|순서)|어떻게\s*(?:학습|공부|배우|실습|활용)|지원\s*조건|"
+    r"(?:바탕|토대|기반)(?:으로)?|(?:취업|진로|학습|준비)\s*(?:방향|전략|계획)"
 )
+_PROFILE_LOOKUP = re.compile(r"^(?:그럼\s*)?(?:내|제)\s*(학과|전공|학년)(?:이|가|은|는)?\s*"
+                             r"(?:뭐|몇|무엇)(?:이었|였|예|이야|야|지|더라|인가|이에)?(?:어요|죠|요|지)?[?？.]*$")
 _UNCONFIRMED_ACK = re.compile(
     r"기억\s*(?:했|할게|하겠|해\s*(?:둘|뒀|두었|두겠|드릴))|"
+    r"(?:기억에\s*)?(?:저장|기록)\s*(?:했어요|했습니다|해\s*(?:뒀어요|두었어요)|됐어요|되었습니다)|"
     r"(?:말씀하신|알려주신|해당|이)\s*(?:내용|정보).{0,30}(?:저장|기록)\s*"
     r"(?:했|할게|하겠|해\s*(?:둘|뒀|두었|두겠|드릴))"
 )
@@ -47,7 +51,8 @@ _GENERIC_SKILL_MODIFIER = re.compile(
 
 
 def asks_for_user_memory(message: str) -> bool:
-    return bool(_OWN_RECORD.search(message) and _LOOKUP.search(message) and not _ADVICE.search(message))
+    return bool(_PROFILE_LOOKUP.fullmatch(message) or
+                _OWN_RECORD.search(message) and _LOOKUP.search(message) and not _ADVICE.search(message))
 
 
 def without_unconfirmed_ack(answer: str) -> str:
@@ -84,6 +89,15 @@ def _matching(facts: list[Fact], message: str) -> list[Fact]:
 
 
 def user_memory_answer(message: str, profile: Profile, memory: list[Fact]) -> str:
+    if match := _PROFILE_LOOKUP.fullmatch(message):
+        kind = "grade" if match[1] == "학년" else "department"
+        fact = next((fact for fact in [*profile.facts, *memory] if fact.kind == kind and shareable(fact)), None)
+        if fact:
+            value = f"{fact.value}학년" if kind == "grade" else fact.value
+            if fact.source in ("system", "official"):
+                return f"프로필에 등록된 정보는 {value}{particle(value, '이에요', '예요')}."
+            return f"{value}{particle(value, '이라고', '라고')} 말씀하셨어요."
+        return "해당 정보를 확인할 수 있는 기록이 없어요."
     kinds = [kind for kind, (pattern, _) in _TOPICS.items() if re.search(pattern, message)]
     targets = [match["name"] for match in _SKILL_TARGET.finditer(message)
                if not _GENERIC_SKILL_MODIFIER.fullmatch(match["name"])] if "skill" in kinds else []

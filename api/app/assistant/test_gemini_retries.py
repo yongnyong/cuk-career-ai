@@ -1,14 +1,18 @@
 """Exercise real adapter retries and live-check budgets without network or delays."""
 
 import json
+import logging
+from concurrent.futures import Future, ThreadPoolExecutor
+from threading import Event
 from urllib.error import HTTPError
 
 import pytest
 
-from . import live_check, model
+from . import live_check, model, router
 from .contracts import ChatRequest
 from .errors import ModelServiceUnavailable, ModelUnavailable
 from .test_chat import make_assistant, update
+from .test_documents import client_for
 from .test_gemini_diagnostics import candidate, response
 
 
@@ -184,3 +188,233 @@ def test_preflight_shows_hard_limits_without_requests(monkeypatch, capsys):
     assert all(f"총 요청 상한 {limit}회" in output for limit in (8, 4, 1))
     assert "fixture-key" not in output
     assert calls == [] and waits == []
+
+
+_STARTUP_BODY = {
+    "message": "독립서점의 재고를 예측하는 웹 서비스를 만들고 있어요.",
+    "context": {"page": "onboarding"}, "mode": "startup_intake", "requestId": "fixture-startup",
+}
+_STARTUP_IDEA = "재고를 예측하는 웹 서비스"
+
+
+def test_startup_schema_rejection_is_logged_safely_and_same_request_can_succeed(monkeypatch, tmp_path, caplog):
+    rejected = HTTPError("https://example.invalid", 400, "private HTTP reason", {}, response({"error": {
+        "status": "INVALID_ARGUMENT",
+        "message": "* GenerateContentRequest.generation_config.response_schema.properties[action].enum[0]: "
+                   "cannot be empty (private person and prompt)",
+        "details": [{"fieldViolations": [
+            {"field": "generation_config.response_schema.additionalProperties",
+             "description": 'Unknown name "additionalProperties" (private raw description)'},
+            {"field": "generationConfig.responseSchema.properties[private_person_field]",
+             "description": 'Unknown name "private_property"'},
+        ]}],
+    }}))
+    calls, waits = install_transport(monkeypatch, rejected, candidate({"idea": _STARTUP_IDEA}))
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-secret", "gemini-3.1-flash-lite"))
+    with client_for(service) as http, caplog.at_level(logging.INFO, logger=model.__name__):
+        http.cookies.set("cuk_session", "alice-session")
+        failure = http.post("/api/assistant/chat", json=_STARTUP_BODY, headers={"X-Request-ID": "private incoming ID"})
+        assert failure.status_code == 502 and failure.json()["detail"]["code"] == "model_schema_rejected"
+        assert not service.store.get_state("alice").conversations and service.store.get_state("alice").startup_plan is None
+        success = http.post("/api/assistant/chat", json=_STARTUP_BODY)
+        assert success.status_code == 200 and success.json()["startupPlanUpdated"]
+        assert "누가 어떤 상황" in success.json()["answer"]
+        assert http.post("/api/assistant/chat", json=_STARTUP_BODY).json() == success.json()
+        assert service.store.get_state("alice").revision == 1
+    assert len(calls) == 2 and not waits
+    schema = json.loads(calls[0].data)["generationConfig"]["responseSchema"]
+    assert schema["type"] == "OBJECT" and "additionalProperties" not in schema and "required" not in schema
+    assert schema["properties"]["idea"] == {"type": "STRING"}
+    assert schema["properties"]["action"]["enum"] and all(schema["properties"]["action"]["enum"])
+    assert f'request_id={failure.headers["x-request-id"]} model=gemini-3.1-flash-lite stage=startup_fields' in caplog.text
+    assert "upstream_status=400 reason=INVALID_ARGUMENT" in caplog.text
+    assert "schema_path=generationConfig.responseSchema.properties.action.enum[0] schema_issue=empty_value" in caplog.text
+    assert "schema_issue=unsupported_attribute unsupported_attribute=additionalProperties" in caplog.text
+    assert "phase=candidate_json parsed=true" in caplog.text and "phase=schema_validation valid=true" in caplog.text
+    assert "stage=chat elapsed_ms=" in caplog.text
+    for private in ("private HTTP reason", "private person and prompt", "fixture-secret", "private incoming ID",
+                    "private raw description", "private_person_field", "private_property",
+                    _STARTUP_BODY["message"], "학생이 이번 답변"):
+        assert private not in caplog.text + failure.text
+
+
+@pytest.mark.parametrize("fields", [
+    {"idea": None}, {"idea": "x" * 241}, {"unknown": "value"}, {"action": "unknown"}, {"action": ""},
+    {"customer": "언급하지 않은 고객"},
+])
+def test_invalid_startup_schema_does_not_save_and_manual_entry_needs_no_model(monkeypatch, tmp_path, fields):
+    calls, waits = install_transport(monkeypatch, candidate(fields))
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
+    with client_for(service) as http:
+        http.cookies.set("cuk_session", "alice-session")
+        failed = http.post("/api/assistant/chat", json=_STARTUP_BODY)
+        assert failed.status_code == 502 and failed.json()["detail"]["code"] == "model_invalid_schema"
+        assert http.get("/api/assistant/startup-plan").json()["plan"] is None
+        saved = http.patch("/api/assistant/startup-plan", json={
+            "revision": 0, "fields": {"idea": "재고 예측 서비스", "customer": "서점 운영자"},
+        })
+        assert saved.status_code == 200 and saved.json()["plan"]["idea"] == "재고 예측 서비스"
+    assert len(calls) == 1 and not waits and not service.store.get_state("alice").conversations
+
+
+def test_simultaneous_startup_replay_shares_one_generation_and_commit(monkeypatch, tmp_path):
+    generating, replay_waiting = Event(), Event()
+    calls = []
+
+    class ObservedFuture(Future):
+        def result(self, timeout=None):
+            replay_waiting.set()
+            return super().result(timeout)
+
+    def fetch(request, timeout):
+        calls.append(request)
+        generating.set()
+        assert replay_waiting.wait(5)
+        return candidate({"idea": _STARTUP_IDEA})
+
+    monkeypatch.setattr(router, "Future", ObservedFuture)
+    monkeypatch.setattr(model, "urlopen", fetch)
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
+    with client_for(service) as http, ThreadPoolExecutor(max_workers=2) as workers:
+        http.cookies.set("cuk_session", "alice-session")
+        first = workers.submit(http.post, "/api/assistant/chat", json=_STARTUP_BODY)
+        assert generating.wait(5)
+        duplicate = workers.submit(http.post, "/api/assistant/chat", json=_STARTUP_BODY)
+        assert first.result(timeout=10).json() == duplicate.result(timeout=10).json()
+    state = service.store.get_state("alice")
+    assert len(calls) == 1 and state.revision == 1 and len(state.conversations["default"].turns) == 1
+
+
+def test_startup_intake_stores_grounded_fields_and_keeps_team_facts_on_correction(monkeypatch, tmp_path):
+    from .startup_plan import FACT_FIELDS
+
+    supplied = {
+        "idea": "재고 예측 서비스", "customer": "독립서점 점주", "artifacts": "작동하는 시제품",
+        "goal": "다음 주에 고객에게 시연", "action": "demo", "problem": "재고 부족",
+        "format": "웹 서비스", "differentiator": "매일 자동으로 예측", "strengths": "데이터 분석",
+        "gaps": "디자인 역량", "support": "사용성 평가 지원",
+    }
+    calls, waits = install_transport(
+        monkeypatch, candidate(supplied),
+        candidate({"idea": "매출 리포트", "customer": "", "support": "언급하지 않은 자금 지원", "action": "launch"}),
+    )
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
+    first = {
+        **_STARTUP_BODY, "message": (
+            "재고 예측 서비스를 만들고 있어요. 대상은 독립서점 점주예요. 작동하는 시제품이 있어요. "
+            "다음 주에 고객에게 시연하는 게 목표예요. 재고 부족 문제를 해결하는 웹 서비스예요. "
+            "매일 자동으로 예측하는 게 차별점이에요. 데이터 분석을 할 수 있고 디자인 역량이 부족해요. "
+            "사용성 평가 지원이 필요해요."
+        ),
+    }
+    correction = {
+        **_STARTUP_BODY, "message": "아이템은 재고 예측 서비스가 아니라 매출 리포트예요.",
+        "requestId": "fixture-correction",
+    }
+    with client_for(service) as http:
+        http.cookies.set("cuk_session", "alice-session")
+        first_response = http.post("/api/assistant/chat", json=first)
+        assert first_response.status_code == 200
+        original = http.get("/api/assistant/startup-plan").json()["plan"]
+        assert {key: original[key] for key in supplied} == supplied
+        corrected_response = http.post("/api/assistant/chat", json=correction)
+        assert corrected_response.status_code == 200
+        latest = http.get("/api/assistant/startup-plan").json()["plan"]
+        assert {key: latest[key] for key in supplied} == {**supplied, "idea": "매출 리포트"}
+        assert latest["project_id"] == original["project_id"] and latest["nodes"]
+    schema = json.loads(calls[0].data)["generationConfig"]["responseSchema"]
+    assert set(schema["properties"]) == {*FACT_FIELDS, "evidence"}
+    assert all(set(schema["properties"][key]) <= {"type", "enum"} and schema["properties"][key]["type"] == "STRING"
+               for key in FACT_FIELDS)
+    assert schema["properties"]["evidence"] == {
+        "type": "OBJECT", "properties": {key: {"type": "STRING"} for key in FACT_FIELDS if key != "action"},
+    }
+    assert len(calls) == 2 and not waits
+
+
+def test_startup_evidence_excludes_questions_and_retracted_ideas(monkeypatch, tmp_path):
+    calls, _ = install_transport(monkeypatch, candidate({"idea": "재고 예측 서비스", "customer": "고등학생"}))
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
+    request = {
+        **_STARTUP_BODY, "message": (
+            "재고 예측 서비스가 아니라 예약 관리 앱을 만들고 있어요. 고객이 고등학생이면 어떨까요?"
+        ),
+    }
+    with client_for(service) as http:
+        http.cookies.set("cuk_session", "alice-session")
+        result = http.post("/api/assistant/chat", json=request)
+        assert result.status_code == 502 and result.json()["detail"]["code"] == "model_invalid_schema"
+    state = service.store.get_state("alice")
+    assert len(calls) == 1 and state.startup_plan is None and not state.conversations
+
+
+def test_memory_read_timeout_reserves_time_for_consultation(monkeypatch, tmp_path, caplog):
+    class SlowBody:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def read(self, size):
+            raise TimeoutError("private timeout detail")
+
+    replies = iter([SlowBody(), candidate({"answer": "정보를 저장했어요. 작은 데이터셋으로 실습해 보세요."})])
+    timeouts = []
+
+    def fetch(request, timeout):
+        timeouts.append(timeout)
+        return next(replies)
+
+    monkeypatch.setattr(model, "urlopen", fetch)
+    client = model.GeminiModel("fixture-key", "gemini-fixture", timeout=30, request_budget=90, memory_budget=12)
+    service = make_assistant(tmp_path, client)
+    with caplog.at_level(logging.INFO, logger=model.__name__):
+        reply = service.chat("alice", ChatRequest(message="나 SQLD 자격증을 취득했어."))
+    assert 0 < timeouts[0] <= 12 and timeouts[1:] == [30]
+    assert "작은 데이터셋" in reply.answer and "저장할 수 없었어요" in reply.answer
+    assert "저장했어요" not in reply.answer and not reply.memory_updated and service.memory("alice") == []
+    assert "stage=memory phase=upstream_read" in caplog.text and "reason=socket_timeout" in caplog.text
+    assert "private timeout detail" not in caplog.text
+
+
+def test_unavailable_memory_is_not_automatically_retried(monkeypatch, tmp_path):
+    calls, waits = install_transport(monkeypatch, http_error(), candidate({"answer": "실습부터 시작해 보세요."}))
+    client = model.GeminiModel("fixture-key", "gemini-fixture", timeout=30, request_budget=90, memory_budget=12)
+    service = make_assistant(tmp_path, client)
+    result = service.chat("alice", ChatRequest(message="나 SQLD 자격증을 취득했어."))
+    assert not result.memory_updated and "실습부터" in result.answer
+    assert len(calls) == 2 and waits == []
+
+
+def test_invalid_combined_json_falls_back_to_consultation_without_memory(monkeypatch, tmp_path):
+    malformed = response({"candidates": [{"content": {"parts": [{"text": "{bad json"}]}}]})
+    calls, waits = install_transport(monkeypatch, malformed, candidate({"answer": "두 직무의 업무 범위를 비교해 보세요."}))
+    service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
+    request = ChatRequest(message="나 SQLD 자격증을 취득했어. 데이터 분석가와 데이터 엔지니어를 비교해 줘.",
+                          request_id="comparison")
+    result = service.chat("alice", request)
+    assert not result.memory_updated and "업무 범위" in result.answer
+    assert not service.memory("alice") and service.store.get_state("alice").revision == 1
+    schemas = [json.loads(call.data)["generationConfig"]["responseSchema"]["properties"] for call in calls]
+    assert [set(fields) for fields in schemas] == [{"answer", "updates"}, {"answer"}]
+    assert not waits
+
+
+@pytest.mark.parametrize(("scope", "reply", "expected_schema_key"), [
+    ("minimal_json", {"answer": "OK"}, "answer"),
+    ("memory_schema", {"updates": [update("certification", "add", "SQLD", "나 SQLD 자격증을 취득했어.")]}, "updates"),
+    ("startup_schema", {"idea": _STARTUP_IDEA}, "idea"),
+    ("startup_onboarding", {"idea": _STARTUP_IDEA}, "idea"),
+])
+def test_each_isolated_diagnostic_plans_and_sends_one_request(monkeypatch, capsys, scope, reply, expected_schema_key):
+    calls, waits = install_transport(monkeypatch, candidate(reply))
+    assert live_check.main(["--" + scope.replace("_", "-"), "--retries", "0"]) == 0
+    assert not calls and "총 요청 상한 1회" in capsys.readouterr().out
+    assert live_check.run_live("fixture-key", "gemini-3.1-flash-lite", scope=scope, retries=0) == 0
+    [request] = calls
+    schema = json.loads(request.data)["generationConfig"]["responseSchema"]
+    assert expected_schema_key in schema["properties"] and not waits
+    assert "Gemini 요청 시도 1회 / 상한 1회" in capsys.readouterr().out

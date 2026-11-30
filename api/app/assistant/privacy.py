@@ -13,6 +13,26 @@ _PATTERNS = (
     r"(?:TOEIC|TOEFL|OPIc|JLPT|토익|토플|오픽|학점|성적|어학 점수)\s*(?:은|는|이|:)?\s*(?:\d+(?:\.\d+)?(?:\s*(?:점|등급))?|(?:AL|IH|IM[123]?|IL|N[1-5])\b)",
 )
 _PRIVATE_TEXT = re.compile("|".join(f"(?:{value})" for value in _PATTERNS), re.IGNORECASE)
+_SOURCE = re.compile(r"원본|캡처|(?:회사|기업|내부|비공개)\s*(?:자료|문서|데이터)|(?:설문|응답)\s*(?:표|자료)|그대로")
+_SHARING_LIMIT = re.compile(
+    r"(?:공개|공유|제출|반출|첨부|올리|올릴|(?<!\S)(?:낼|내는|내면)|가져가).{0,20}(?:없|안\s*돼|금지|말아|말라고|하지\s*마)|"
+    r"(?:못|안)\s*(?:공개|공유|제출|올려|내요)|비공개\s*유지"
+)
+_CONTACT_LIMIT = re.compile(r"연락처.{0,28}(?:안\s*돼|않|금지|받지\s*마|수집하지\s*마|수집하면\s*안|수집할\s*수\s*없)")
+_SHARING_TOPIC = re.compile(r"자료|표|원본|포트폴리오|지원서|결과물|공유|제출|아까|앞서|예시|정리해")
+_CONTACT_TOPIC = re.compile(r"창업|시제품|연락처|고객|검증|테스트|체크리스트|제약|아까|앞서")
+_SHARING_PERMISSION = re.compile(r"(?:같은|그|해당)\s*(?:원본|자료).{0,22}(?:공개|공유|제출)\s*(?:허가|승인)를?\s*받았(?:어요|습니다)[.!。]?$")
+_FORBIDDEN_ADVICE = re.compile(
+    r"(?:원본|캡처|(?:회사|기업|내부|비공개)\s*(?:자료|데이터|문서)|(?:엑셀|표|파일)(?=[^.!?。\n]{0,45}캡처))"
+    r"[^.!?。\n]{0,85}(?:캡처(?:하고|해서|한\s*(?:뒤|다음))|(?:공개|공유|제출|첨부|업로드|캡처)(?:해\s*보세요|하세요|해\s*주세요|하면\s*돼요)|"
+    r"(?:올려|넣어|붙여|내)\s*(?:보세요|세요|주세요))"
+)
+_CONTACT_ADVICE = re.compile(
+    r"연락처[^.!?。\n]{0,55}(?:수집(?:하세요|해\s*보세요|해서|하고)|"
+    r"받(?:으세요|아\s*두세요|아\s*보세요|아서)|적어\s*두세요|기록(?:하세요|해\s*보세요))"
+)
+_EXCLUDING_SOURCE = re.compile(r"대신|하지\s*마|쓰지\s*마|없이|제외|빼고|구조만|(?:받지|수집하지)\s*않")
+_SYNTHETIC_SUBJECT = re.compile(r"(?:가상|합성)\s*(?:(?:자료|표|데이터|예시|번호)(?:의)?\s*)?$")
 _SECRET_MARK = "[비밀정보 삭제]"
 _SECRET_FIELD = re.compile(
     r"(?<![\w-])(?:x-)?(?:[A-Z][A-Z0-9]*_)*(?:api[ _-]*key|client[ _-]*secret|private[ _-]*key|"
@@ -111,6 +131,47 @@ def catalog_text(text: str) -> str:
     if _CATALOG_INSTRUCTION.search(text):
         return "[카탈로그 설명 확인 필요]"
     return redact(text)
+
+
+def consultation_limits(message: str, prior_messages: Iterable[str]) -> dict[str, str]:
+    """Carry only explicit constraints that are relevant to the current consultation."""
+    limits = {}
+    share_relevant = bool(_SHARING_TOPIC.search(message))
+    contact_relevant = bool(_CONTACT_TOPIC.search(message))
+    for text in (message, *prior_messages):
+        clauses = re.split(r"(?<=[.!?。？！])\s*|\n+", text)
+        if share_relevant and "source" not in limits:
+            for clause in reversed(clauses):
+                if _SOURCE.search(clause) and _SHARING_LIMIT.search(clause):
+                    limits["source"] = "공개할 수 없는 원본과 캡처는 결과물에서 빼요."
+                    break
+                if _SHARING_PERMISSION.search(clause):
+                    share_relevant = False
+                    break
+        if contact_relevant and "contact" not in limits and any(_CONTACT_LIMIT.search(clause) for clause in clauses):
+            limits["contact"] = "연락처를 수집하지 않아요."
+        if len(limits) == 2 or not share_relevant and not contact_relevant:
+            break
+    return limits
+
+
+def protect_consultation_advice(answer: str, limits: dict[str, str]) -> str:
+    """Replace positive advice that conflicts with explicit limits, keeping adjacent advice."""
+    if not limits:
+        return answer
+    parts = re.split(r"(?<=[.!?。？！])(?=\s)|(?=\n)", answer)
+    for index, part in enumerate(parts):
+        replacement = ""
+        if ("source" in limits and (match := _FORBIDDEN_ADVICE.search(part))
+                and not _EXCLUDING_SOURCE.search(match[0])
+                and not _SYNTHETIC_SUBJECT.search(part[:match.start()])):
+            replacement = "같은 구조에 가상 예시를 넣어 새로 만들고, 실제 자료나 실적이 아니라는 표시를 붙여요."
+        if ("contact" in limits and (match := _CONTACT_ADVICE.search(part))
+                and not _EXCLUDING_SOURCE.search(match[0])):
+            replacement += (" " if replacement else "") + "연락처 없이 참가자별 임의 번호로 관찰 결과만 기록해요."
+        if replacement:
+            parts[index] = part[:len(part) - len(part.lstrip())] + replacement
+    return "".join(parts)
 
 
 def shareable(fact: Fact) -> bool:

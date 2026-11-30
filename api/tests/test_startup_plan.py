@@ -87,7 +87,7 @@ def test_model_and_persisted_facts_use_existing_privacy_filter():
             assert "010-1234-5678" not in str(data)
             assert "student@example.com" not in str(data)
             return dict(idea="AI 앱", customer="학생 student@example.com")
-    fields = extract_fields("내 연락처는 010-1234-5678, 이메일 student@example.com, AI 앱을 만들고 있어",
+    fields = extract_fields("내 연락처는 010-1234-5678. 고객은 학생 student@example.com, AI 앱을 만들고 있어",
                             StartupPlan(), Model())
     assert "student@example.com" not in fields["customer"]
     plan = update_plan(StartupPlan(), dict(idea="AI 앱", customer="student@example.com",
@@ -188,7 +188,8 @@ def test_structured_model_handles_other_products_and_questions_do_not_edit():
         def generate(self, instruction, data, schema):
             return dict(idea="재고 예측 도구", customer="동네 서점주",
                         artifacts="재고 예측 시제품", goal="서점 방문 시연", action="demo")
-    fields = extract_fields("서점의 재고 예측 도구를 만들었고 방문해서 시연할 거예요", StartupPlan(), Model())
+    fields = extract_fields("재고 예측 도구를 만들었어요. 고객은 동네 서점주예요. "
+                            "재고 예측 시제품이 있고 서점 방문 시연을 할 거예요.", StartupPlan(), Model())
     plan = update_plan(StartupPlan(), fields)
     assert "서점주" in plan.nodes[0].title
     assert "재고 예측" in plan.nodes[0].title

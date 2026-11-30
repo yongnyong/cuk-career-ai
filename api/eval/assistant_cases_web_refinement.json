@@ -1,0 +1,778 @@
+[
+  {
+    "id": "web-employment-synthesis",
+    "web_profile": {
+      "departmentId": "ai",
+      "grade": 4,
+      "status": "재학",
+      "careerInterest": "employment"
+    },
+    "start_plan": {
+      "idea": "음악 작곡·편곡 AI",
+      "goal": "한 달 이내 시제품 개발"
+    },
+    "turns": [
+      {
+        "message": "나는 인공지능학과 4학년인데 아직 어떤 직무로 취업할지 결정하지 못했어.",
+        "mock": {
+          "consultation": {
+            "answer": "준비 직무를 고르려면 직접 해 본 작업과 남은 시간을 먼저 대조해 봐요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "준비 직무를 고르려면 직접 해 본 작업과 남은 시간을 먼저 대조해 봐요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "Python과 머신러닝을 공부하기는 했는데 혼자 프로젝트를 완성할 정도로 잘하지는 못해.",
+        "mock": {
+          "consultation": {
+            "answer": "작은 구현을 끝까지 완성해 보면 개념을 배우는 일과 구현하는 일 중 어느 쪽에 더 끌리는지 알 수 있어요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "작은 구현을 끝까지 완성해 보면 개념을 배우는 일과 구현하는 일 중 어느 쪽에 더 끌리는지 알 수 있어요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "AI 개발자랑 백엔드 개발자 중에서 현실적으로 어떤 쪽을 준비하는 게 좋을까?",
+        "mock": {
+          "consultation": {
+            "answer": "AI 개발은 모델과 데이터 평가 비중이 커요. 백엔드는 API와 데이터 흐름을 다뤄요. AI 서비스 개발은 둘 사이에서 모델을 실제 제품에 연결하는 일이에요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "AI 개발은 모델과 데이터 평가 비중이 커요. 백엔드는 API와 데이터 흐름을 다뤄요. AI 서비스 개발은 둘 사이에서 모델을 실제 제품에 연결하는 일이에요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "그런데 AI 개발자는 전망이 좋으니까 무조건 AI 쪽으로 가는 게 낫지 않아?",
+        "mock": {
+          "consultation": {
+            "answer": "시장 전망만으로 직무를 결정하기는 어려워요. 졸업 전 보여줄 수 있는 결과와 실제로 선호하는 업무도 중요해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "시장 전망만으로 직무를 결정하기는 어려워요. 졸업 전 보여줄 수 있는 결과와 실제로 선호하는 업무도 중요해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "졸업까지 3개월 정도 남았고 하루에 2시간 정도 공부할 수 있어.",
+        "mock": {
+          "consultation": {
+            "answer": "3개월을 기준으로 처음에는 작은 API를 완성하고 후반에는 배포와 설명 자료를 준비해 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "3개월을 기준으로 처음에는 작은 API를 완성하고 후반에는 배포와 설명 자료를 준비해 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "그럼 당장 내일부터 뭘 하면 좋을까?",
+        "mock": {
+          "consultation": {
+            "answer": "내일은 예시 입력 하나를 받아 응답을 주는 작은 Python API부터 만들어 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "내일은 예시 입력 하나를 받아 응답을 주는 작은 Python API부터 만들어 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "포트폴리오용 프로젝트를 하나 만든다면 어떤 프로젝트가 좋을까?",
+        "mock": {
+          "consultation": {
+            "answer": "텍스트를 넣으면 요약과 원문 근거를 반환하는 서비스를 포트폴리오로 만들 수 있어요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "텍스트를 넣으면 요약과 원문 근거를 반환하는 서비스를 포트폴리오로 만들 수 있어요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "생각해 보니까 모델 개발보다는 AI를 활용한 서비스 개발에 더 관심이 있는 것 같아.",
+        "mock": {
+          "consultation": {
+            "answer": "AI를 활용한 서비스 개발에 관심이 있다면 백엔드 기반 위에 모델 호출과 평가를 얹는 방향을 검토해 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "AI를 활용한 서비스 개발에 관심이 있다면 백엔드 기반 위에 모델 호출과 평가를 얹는 방향을 검토해 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "그리고 하루 2시간은 어려울 것 같아. 일주일에 6시간 정도 가능해.",
+        "mock": {
+          "consultation": {
+            "answer": "주 6시간이면 한 기능만 끝까지 구현하는 범위로 줄여요. 예를 들어 2시간씩 세 번 나눌 수 있어요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "주 6시간이면 한 기능만 끝까지 구현하는 범위로 줄여요. 예를 들어 2시간씩 세 번 나눌 수 있어요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": [
+              {
+                "action": "set",
+                "kind": "study_time",
+                "value": "일주일에 6시간",
+                "quote": "일주일에 6시간 정도 가능해."
+              }
+            ]
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ]
+        }
+      },
+      {
+        "message": "지금까지 내가 말한 내용을 바탕으로 최종적인 취업 준비 방향을 정리해 줘.",
+        "mock": {
+          "consultation": {
+            "answer": "졸업까지 약 3개월, 주 6시간을 기준으로 백엔드를 기반으로 한 AI 서비스 개발을 준비해 보세요. API·DB·테스트를 먼저 익히고 모델 출력을 검증하는 작은 포트폴리오를 완성하세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "졸업까지 약 3개월, 주 6시간을 기준으로 백엔드를 기반으로 한 AI 서비스 개발을 준비해 보세요. API·DB·테스트를 먼저 익히고 모델 출력을 검증하는 작은 포트폴리오를 완성하세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "한 달 이내 시제품 개발",
+            "새 기억을 저장할 수 없었어요"
+          ],
+          "has": [
+            "6시간",
+            "포트폴리오"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-startup-intake",
+    "turns": [
+      {
+        "message": "AI를 활용해서 인디 뮤지션들의 작곡과 편곡을 도와주는 서비스를 만들고 싶어. 아직 개발은 시작하지 않았어.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "idea": "AI 작곡·편곡 보조 서비스",
+            "artifacts": "아직 개발은 시작하지 않았어"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "주요 고객은 작곡 경험이 부족하거나 혼자 음악을 제작하는 싱어송라이터야.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "customer": "작곡 경험이 부족하거나 혼자 음악을 제작하는 싱어송라이터야"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "음악을 대신 만들어주는 것보다는 사용자가 만든 멜로디를 분석해서 어울리는 코드 진행과 편곡 방향을 추천하는 서비스야.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "format": "멜로디 분석 및 코드 진행·편곡 방향 추천"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "음악을 대신 만들어주는 것보다는 사용자가 만든 멜로디를 분석해서 어울리는 코드 진행과 편곡 방향을 추천하는 서비스야.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "format": "멜로디 분석 및 코드 진행·편곡 방향 추천"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "Python과 머신러닝을 공부했고 음악 제작 경험도 있어. 아직 팀원이나 시제품은 없어.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "strengths": "Python · 머신러닝 · 음악 제작 경험",
+            "artifacts": "시제품은 없어"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "이 서비스를 만들려면 생성형 AI 모델을 직접 학습시켜야 할까?",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "이 서비스를 만들려면 생성형 AI 모델을 직접 학습시켜야 할까?",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "한 달 안에 코드 진행 추천 기능을 가진 시제품을 만들고 싶어.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_fields": {
+            "goal": "한 달 이내 코드 진행 추천 MVP 개발"
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "시장조사나 고객 인터뷰보다 일단 제품부터 만드는 게 낫지 않을까?",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "제품을 먼저 만들더라도 검증할 입력과 실제 사용자 반응을 확인할 기준을 잡아 두세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "제품을 먼저 만들더라도 검증할 입력과 실제 사용자 반응을 확인할 기준을 잡아 두세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ]
+        }
+      },
+      {
+        "message": "지금까지 이야기한 내용을 기반으로 내가 실제로 수행해야 할 창업 준비 과제를 만들어 줘.",
+        "intake": true,
+        "mock": {
+          "consultation": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "코드 진행 추천부터라면 음악 이론과 구성음 규칙으로 기준선을 만들 수 있어요. 직접 모델을 학습할지는 결과와 데이터 요구량을 본 뒤 결정해요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          },
+          "startup_quests": {
+            "quests": [
+              {
+                "title": "멜로디 입력 구현",
+                "action": "짧은 예시 멜로디를 음표 배열로 읽으세요.",
+                "deliverable": "입력 모듈과 예제 3개",
+                "done": "세 예제의 음높이 배열이 기대 결과와 일치해요.",
+                "reason": "추천 결과를 반복해서 확인할 입력이 필요해요.",
+                "prerequisites": []
+              },
+              {
+                "title": "코드 진행 후보 비교",
+                "action": "구성음 규칙으로 만든 후보를 같은 입력에서 비교하세요.",
+                "deliverable": "코드 후보 비교표",
+                "done": "세 예제의 추천 이유와 실패 사례 하나가 기록돼 있어요.",
+                "reason": "모델 도입 전에 기준선 결과를 확인할 수 있어요.",
+                "prerequisites": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        "check": {
+          "lacks": [
+            "창업 정보의 근거를 확인하지 못했어요",
+            "팀이 이미 보유한"
+          ],
+          "quest": "personal"
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-program-skill",
+    "web_profile": {
+      "departmentId": "social-welfare",
+      "grade": 2,
+      "status": "재학",
+      "jobId": "sw-social",
+      "careerInterest": "employment",
+      "weeklyHours": 5,
+      "interests": [
+        "sw-youth"
+      ],
+      "skills": {
+        "SW-SOCIAL": "self"
+      }
+    },
+    "turns": [
+      {
+        "message": "해당 노드는 어떻게 준비하면 돼?",
+        "screen": {
+          "page": "tree",
+          "jobId": "sw-social",
+          "programId": "ACT-cuk-bootcamp-277842"
+        },
+        "mock": {
+          "consultation": {
+            "answer": "12월 18일 온라인 OT 참여 여부를 먼저 확인하세요. 신청서에는 희망 직무와 참여 동기를 구체적으로 적어 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "12월 18일 온라인 OT 참여 여부를 먼저 확인하세요. 신청서에는 희망 직무와 참여 동기를 구체적으로 적어 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "사회적경제 기초를 갖추",
+            "공식 후속 노드는 데이터 기반 임팩트 측정"
+          ]
+        }
+      },
+      {
+        "message": "지금 내가 보고 있는 스킬트리 노드가 왜 필요한 거야?",
+        "screen": {
+          "page": "tree",
+          "jobId": "sw-social",
+          "programId": "ACT-cuk-bootcamp-277842"
+        },
+        "mock": {
+          "consultation": {
+            "answer": "현직자 멘토와 직무를 경험해 볼 수 있는 프로그램이에요. 세부 직무는 프로그램 안내에서 확인할 수 있어요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "현직자 멘토와 직무를 경험해 볼 수 있는 프로그램이에요. 세부 직무는 프로그램 안내에서 확인할 수 있어요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "사회적경제 기초를 갖추",
+            "공식 후속 노드는 데이터 기반 임팩트 측정"
+          ]
+        }
+      },
+      {
+        "message": "이전에 공부한 내용도 있는데 처음부터 전부 학습해야 해?",
+        "screen": {
+          "page": "tree",
+          "jobId": "sw-social",
+          "programId": "ACT-cuk-bootcamp-277842"
+        },
+        "mock": {
+          "consultation": {
+            "answer": "이미 배운 내용은 예제 하나로 확인하고, 막힌 부분 위주로 복습해도 돼요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "이미 배운 내용은 예제 하나로 확인하고, 막힌 부분 위주로 복습해도 돼요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "사회적경제 기초를 갖추",
+            "공식 후속 노드는 데이터 기반 임팩트 측정"
+          ]
+        }
+      },
+      {
+        "message": "이 역량을 확보했다는 걸 보여줄 수 있는 실습 과제를 추천해 줘.",
+        "screen": {
+          "page": "tree",
+          "jobId": "sw-social",
+          "programId": "ACT-cuk-bootcamp-277842"
+        },
+        "mock": {
+          "consultation": {
+            "answer": "관심 직무를 하나 골라 실제 업무 문제를 한 페이지로 정의하고 지금 해결할 수 있는 범위를 적어 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "관심 직무를 하나 골라 실제 업무 문제를 한 페이지로 정의하고 지금 해결할 수 있는 범위를 적어 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "사회적경제 기초를 갖추",
+            "공식 후속 노드는 데이터 기반 임팩트 측정"
+          ]
+        }
+      },
+      {
+        "message": "이걸 완료하면 다음으로 어떤 역량을 준비하는 게 좋아?",
+        "screen": {
+          "page": "tree",
+          "jobId": "sw-social",
+          "programId": "ACT-cuk-bootcamp-277842"
+        },
+        "mock": {
+          "consultation": {
+            "answer": "이 프로그램에 공식 후속 연결이 있는지는 서버 자료에서 확인되지 않아요. 희망 직무에 맞춰 다음 실습을 고를 수 있어요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "이 프로그램에 공식 후속 연결이 있는지는 서버 자료에서 확인되지 않아요. 희망 직무에 맞춰 다음 실습을 고를 수 있어요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "사회적경제 기초를 갖추",
+            "공식 후속 노드는 데이터 기반 임팩트 측정"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "web-posting-followups",
+    "web_profile": {
+      "departmentId": "social-welfare",
+      "grade": 2,
+      "status": "재학",
+      "jobId": "sw-social",
+      "careerInterest": "employment",
+      "weeklyHours": 5,
+      "interests": [
+        "sw-youth"
+      ],
+      "skills": {
+        "SW-SOCIAL": "self"
+      }
+    },
+    "turns": [
+      {
+        "message": "지금 내 상황에서 지원할 만한 공고를 찾아 줘.",
+        "mock": {
+          "consultation": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "제과제빵 생산직",
+            "조선소 교통안전요원",
+            "전기 배선 및 조립",
+            "줄기세포 뷰티성형 전문 TM",
+            "경기창조경제혁신센터 경영지원팀 총무"
+          ],
+          "max_postings": 3
+        }
+      },
+      {
+        "message": "그중에서 내가 실제로 지원 자격을 충족하는 공고는 뭐야?",
+        "mock": {
+          "consultation": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "제과제빵 생산직",
+            "조선소 교통안전요원",
+            "전기 배선 및 조립",
+            "줄기세포 뷰티성형 전문 TM",
+            "경기창조경제혁신센터 경영지원팀 총무"
+          ],
+          "reuse_postings": true
+        }
+      },
+      {
+        "message": "가장 적합한 공고 하나를 골라서 부족한 역량과 준비해야 할 서류를 알려 줘.",
+        "mock": {
+          "consultation": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "consultation_with_memory": {
+            "answer": "공고 원문의 지원 조건을 확인해 보세요.",
+            "updates": []
+          },
+          "memory": {
+            "updates": []
+          }
+        },
+        "check": {
+          "lacks": [
+            "제과제빵 생산직",
+            "조선소 교통안전요원",
+            "전기 배선 및 조립",
+            "줄기세포 뷰티성형 전문 TM",
+            "경기창조경제혁신센터 경영지원팀 총무"
+          ],
+          "max_postings": 1,
+          "reuse_postings": true
+        }
+      }
+    ]
+  }
+]

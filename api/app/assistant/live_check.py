@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 import os
 import re
 import sys
@@ -10,10 +11,12 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .errors import AssistantError, ModelServiceUnavailable, ModelUnavailable
-from .model import MAX_503_RETRIES, GeminiModel
+from .errors import AssistantError, ModelSchemaRejected, ModelServiceUnavailable, ModelUnavailable
+from .model import (
+    DEFAULT_MODEL, MAX_503_RETRIES, WEB_MEMORY_BUDGET, WEB_MODEL_TIMEOUT, WEB_REQUEST_BUDGET,
+    GeminiModel, generate_for, model_request, model_validation,
+)
 
-DEFAULT_MODEL = "gemini-3.5-flash-lite"
 CHECKS = (
     ("사용자 정보 추출 및 기억 저장", 2),
     ("저장된 사용자 정보로 새 대화 답변", 1),
@@ -23,7 +26,14 @@ CHECKS = (
     ("챗봇에서 이력서 자동 작성 및 지원동기 초안", 1),
 )
 MAX_CALLS = 8
+ISOLATED_CHECKS = {
+    "minimal_json": "최소 JSON 스키마 생성",
+    "memory_schema": "실제 기억 추출 스키마 생성",
+    "startup_schema": "실제 창업 정보 추출 스키마 생성",
+    "startup_onboarding": "창업 온보딩 응답 및 가상 계획 저장",
+}
 USER = "demo001"
+_STARTUP_MESSAGE = "작은 서점의 재고를 예측하는 웹 서비스를 만들고 있어요."
 _PREREQUISITE_ORDER = re.compile(r"선수|선행|먼저|우선|전제|전에|부터|이미.+(?:갖추|익혔|배웠|보유)")
 _PREREQUISITE_DENIAL = re.compile(r"필요(?:는|가|하지)?\s*(?:없|않)|선수학습(?:이|은)?\s*아니|몰라도")
 
@@ -70,6 +80,8 @@ class CountedModel:
         self.last_consultation = None
 
     def _call(self, operation, *args):
+        if self.last_error is not None:
+            raise self.last_error
         try:
             response = operation(*args)
         except ModelUnavailable as error:
@@ -247,6 +259,10 @@ def _error_summary(error: ModelUnavailable) -> str:
         details.append(f"Gemini HTTP {error.upstream_status}")
     if error.reason:
         details.append(error.reason)
+    if error.phase:
+        details.append(error.phase)
+    if isinstance(error, ModelSchemaRejected):
+        details.extend(error.schema_diagnostics or ("schema_diagnostics=unavailable",))
     return f"{' / '.join(details)}. {error}"
 
 
@@ -263,7 +279,7 @@ def _report_candidates(model):
 
 def run_model_check(api_key, model_id, *, list_models=False):
     budget = RequestBudget(1)
-    model = GeminiModel(api_key, model_id, timeout=20, before_request=budget.take)
+    model = GeminiModel(api_key, model_id, timeout=20, request_budget=20, before_request=budget.take)
     try:
         if list_models:
             _report_candidates(model)
@@ -290,25 +306,29 @@ def _plan(scope, retries):
         return CHECKS[:1], CHECKS[0][1]
     if scope == "context":
         return CHECKS[2:4], 3
+    if scope in ISOLATED_CHECKS:
+        return ((ISOLATED_CHECKS[scope], 1),), 1 if scope == "memory_schema" else 1 + retries
     return CHECKS, MAX_CALLS
 
 
-def _run_checks(plan, checks, model, budget, memory_diagnostic=None):
+def _run_checks(plan, checks, model, budget, memory_diagnostic=None, *, discover_alternatives=True):
     passed = failed = 0
     for index, ((label, expected), check) in enumerate(zip(plan, checks, strict=True)):
         before = budget.attempted
         retries_before = budget.retries
         completed = model.completed
         try:
-            check()
-            if model.last_error:
-                raise model.last_error
+            try:
+                check()
+            finally:
+                if model.last_error:
+                    raise model.last_error
             require(model.completed - completed == expected, "예상한 Gemini 응답을 전부 받지 못했습니다.")
         except ModelUnavailable as error:
             print(f"[실패] {label} · {_error_summary(error)} (요청 {budget.attempted - before}회, "
                   f"재시도 {budget.retries - retries_before}회)")
             failed += 1
-            if isinstance(error, ModelServiceUnavailable) and error.retries_taken:
+            if discover_alternatives and isinstance(error, ModelServiceUnavailable) and error.retries_taken:
                 if budget.attempted < budget.limit:
                     try:
                         _report_candidates(model.model)
@@ -339,16 +359,58 @@ def _run_checks(plan, checks, model, budget, memory_diagnostic=None):
     return 1 if failed else 0
 
 
+@model_request("live_check")
+def _check_structure(model, scope):
+    if scope == "minimal_json":
+        from .prompts import ANSWER_SCHEMA
+
+        result = generate_for(model, scope, 'Set the answer field to "OK".', {}, ANSWER_SCHEMA)
+        valid = result == {"answer": "OK"}
+        model_validation(scope, valid)
+        require(valid, "최소 JSON 응답의 answer 필드가 예상과 다릅니다.")
+    elif scope == "memory_schema":
+        from .memory import extract_updates, reconcile
+
+        message = "나 SQLD 자격증을 취득했어."
+        updates = extract_updates(model, message, [], [])
+        facts, _ = reconcile(message, updates, [], [], [])
+        require(any(fact.kind == "certification" and fact.value.upper() == "SQLD" for fact in facts),
+                "기억 추출 응답에서 검증 가능한 가상 자격증을 확인하지 못했습니다.")
+    elif scope == "startup_schema":
+        from .startup_plan import StartupPlan, generate_startup_fields
+
+        fields = generate_startup_fields(model, _STARTUP_MESSAGE, StartupPlan())
+        require(bool(fields.get("idea")), "창업 정보 추출 응답에서 가상 아이디어를 확인하지 못했습니다.")
+
+
+def _check_startup_onboarding(assistant):
+    from .contracts import ChatRequest, Screen
+    from .startup_plan import chat_plan
+
+    request = ChatRequest(message=_STARTUP_MESSAGE, conversation_id="startup-live", mode="startup_intake",
+                          context=Screen(page="onboarding"), request_id="fixture-turn")
+    result = chat_plan(assistant, USER, request, assistant.store.get_state(USER))
+    state = assistant.store.get_state(USER)
+    require(result.answer and result.startup_plan_updated and state.startup_plan and state.startup_plan.idea
+            and len(state.conversations[request.conversation_id].turns) == 1,
+            "창업 후속 답변과 가상 아이디어의 저장을 확인하지 못했습니다.")
+
+
 def run_live(api_key, model_id, *, memory_only=False, scope="full", retries=MAX_503_RETRIES, trace_context=False):
     scope = "memory" if memory_only else scope
     plan, limit = _plan(scope, retries)
     budget = RequestBudget(limit)
     model = CountedModel(
-        GeminiModel(api_key, model_id, timeout=20, max_503_retries=retries, before_request=budget.take),
+        GeminiModel(api_key, model_id, timeout=WEB_MODEL_TIMEOUT, request_budget=WEB_REQUEST_BUDGET,
+                    memory_budget=WEB_MEMORY_BUDGET if scope == "memory_schema" else None,
+                    max_503_retries=retries, before_request=budget.take),
         trace_context=trace_context,
     )
     if scope == "probe":
         return _run_checks(plan, (model.probe_text,), model, budget)
+    if scope in ISOLATED_CHECKS and scope != "startup_onboarding":
+        return _run_checks(plan, (lambda: _check_structure(model, scope),), model, budget,
+                           discover_alternatives=False)
 
     from .contracts import MemoryEdit
     from .memory import MemoryDiagnostic
@@ -359,6 +421,9 @@ def run_live(api_key, model_id, *, memory_only=False, scope="full", retries=MAX_
         assistant = AssistantService(
             MockCareerData({USER: USER}), JsonAssistantStore(Path(temp)), model,
         )
+        if scope == "startup_onboarding":
+            return _run_checks(plan, (lambda: _check_startup_onboarding(assistant),), model, budget,
+                               discover_alternatives=False)
         if scope == "recall":
             assistant.add_memory(USER, MemoryEdit(kind="certification", value="SQLD"))
             return _run_checks(plan, (lambda: _recall_stored_memory(assistant),), model, budget)
@@ -383,11 +448,15 @@ def main(argv=None):
     scope.add_argument("--probe", dest="scope", action="store_const", const="probe", help="짧은 일반 텍스트 생성을 점검합니다.")
     scope.add_argument("--recall-only", dest="scope", action="store_const", const="recall",
                        help="가상 기억을 저장한 뒤 개인화 답변만 점검합니다.")
+    for name, label in ISOLATED_CHECKS.items():
+        scope.add_argument("--" + name.replace("_", "-"), dest="scope", action="store_const", const=name, help=label)
     parser.set_defaults(scope="full")
     parser.add_argument("--retries", type=int, choices=range(MAX_503_RETRIES + 1), default=MAX_503_RETRIES,
                         help="HTTP 503일 때 요청당 추가 재시도 횟수 (기본 2)")
     parser.add_argument("--trace-context", action="store_true", help="가상 대화의 맥락과 답변 비교 여부만 표시합니다.")
-    parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini 모델 ID, 기본값 {DEFAULT_MODEL}")
+    parser.add_argument("--trace-timing", action="store_true", help="요청 단계별 시간과 비식별 오류 진단을 표시합니다.")
+    parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL,
+                        help=f"Gemini 모델 ID (GEMINI_MODEL 미설정 시 {DEFAULT_MODEL})")
     options = parser.parse_args(argv)
     if not re.fullmatch(r"gemini-[A-Za-z0-9.-]+", options.model):
         parser.error("Gemini 모델 ID 형식을 확인해 주세요.")
@@ -407,17 +476,12 @@ def main(argv=None):
             print(f"- {label} · 정상 생성 {calls}회")
         print(f"정상 시 생성 {sum(calls for _, calls in plan)}회. "
               f"총 요청 상한 {budget}회 (503 재시도·대체 모델 조회 포함).")
-        delays = ", ".join(f"{2 ** index}초" for index in range(options.retries))
-        print(f"HTTP 503에 한해 생성 요청당 추가 최대 {options.retries}회."
+        retries = 0 if options.scope == "memory_schema" else options.retries
+        delays = ", ".join(f"{2 ** index}초" for index in range(retries))
+        print(f"HTTP 503에 한해 생성 요청당 추가 최대 {retries}회."
               + (f" 대기 순서 {delays}." if delays else ""))
-        if options.model == DEFAULT_MODEL:
-            print("표준 요금 예시(USD) · 무료 한도 내 $0. 유료는 100만 토큰당 입력 $0.30, 출력·추론 $2.50.")
-            if options.scope == "memory":
-                print("총 입력 2,000토큰과 출력·추론 1,000토큰을 가정하면 약 $0.0031.")
-            elif options.scope == "full":
-                print("총 입력 8,000토큰과 출력·추론 4,000토큰을 가정하면 약 $0.0124.")
-        else:
-            print("지정한 모델 및 프로젝트 요금제가 적용됩니다.")
+        print(f"생성 호출당 {WEB_MEMORY_BUDGET if options.scope == 'memory_schema' else WEB_MODEL_TIMEOUT}초, "
+              f"시나리오당 Gemini 예산 {WEB_REQUEST_BUDGET}초.")
         print("요금표 https://aistudio.google.com/docs/pricing", flush=True)
     if not (options.live or metadata):
         print("실행 계획만 확인했습니다. Gemini 호출 0회.")
@@ -430,6 +494,8 @@ def main(argv=None):
     if not api_key or not api_key.strip():
         print("GEMINI_API_KEY가 비어 있어 Gemini 호출 0회로 종료합니다.", file=sys.stderr)
         return 2
+    if options.trace_timing:
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
         if metadata:
             return run_model_check(api_key, options.model, list_models=options.list_models)

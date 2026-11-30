@@ -1,0 +1,465 @@
+{
+  "survey": {
+    "profile": {
+      "careerInterest": "employment",
+      "status": "재학",
+      "grade": 4,
+      "departmentId": "social-welfare"
+    },
+    "history": [
+      [
+        "employment",
+        "복지기관 프로그램 평가 업무랑 행사 운영 취업 중에서 고민이야.",
+        "어떤 작업을 할 때 흥미를 느꼈나요?"
+      ],
+      [
+        "employment",
+        "실습에서 만족도 설문 응답 12개를 익명으로 표에 정리했어. 원본 표는 있고 보고서를 쓴 적은 없어. 행사 진행보다 응답을 읽는 게 좋았어.",
+        "그 표에서 이미 정리한 부분을 참고할 수 있겠어요."
+      ],
+      [
+        "employment",
+        "원래 토요일 오후를 비울 수 있다고 했는데 이번엔 딱 50분만 가능해.",
+        "이번 토요일에는 50분이군요."
+      ]
+    ],
+    "question": "이걸 가지고 어느 쪽 준비부터 시작해 보면 좋을까?"
+  },
+  "poster": {
+    "profile": {
+      "careerInterest": "employment",
+      "status": "재학",
+      "grade": 4,
+      "departmentId": "media-tech"
+    },
+    "history": [
+      [
+        "employment",
+        "취업 준비로 콘텐츠 디자인과 촬영을 놓고 고민하고 있어.",
+        "어떤 걸 직접 해 봤는지 생각해 볼까요?"
+      ],
+      [
+        "employment",
+        "동아리 공연 포스터 초안이랑 최종 시안 파일이 남아 있어. 글자가 안 보인다는 의견을 듣고 제목만 바꾼 거야. 촬영은 구경만 했어.",
+        "수정한 과정이 있는 파일이군요."
+      ],
+      [
+        "employment",
+        "이번 주는 저녁마다 할 수 있을 줄 알았는데 금요일 점심 30분만 돼.",
+        "금요일 점심에만 가능하군요."
+      ]
+    ],
+    "question": "그 짧은 시간엔 뭘 해 두는 게 나을까?"
+  },
+  "long": {
+    "profile": {
+      "careerInterest": "employment",
+      "status": "재학",
+      "grade": 4,
+      "departmentId": "media-tech"
+    },
+    "history": [
+      [
+        "startup",
+        "예전에는 공연 창업도 구상했어.",
+        "어떤 단계인지 살펴볼 수 있어요."
+      ],
+      [
+        "employment",
+        "지금은 콘텐츠 디자인과 촬영 중에서 취업 방향을 정하려 해. 포스터 초안과 수정본이 있어. 작은 글씨를 고쳐서 판독성을 높였어.",
+        "두 파일을 놓고 이야기할 수 있겠어요."
+      ],
+      [
+        "employment",
+        "촬영은 장비를 빌려본 적도 없어.",
+        "그렇군요."
+      ],
+      [
+        "employment",
+        "원래는 저녁에 두 시간씩 생각했어.",
+        "예상 시간을 말씀해 주셨네요."
+      ],
+      [
+        "employment",
+        "촬영용 장비를 먼저 사야 할까?",
+        "어떤 일을 할지 정한 다음에 결정해도 돼요."
+      ],
+      [
+        "employment",
+        "여럿이 일할 때 설명하는 것도 좋아해.",
+        "그런 선호도 고려할 수 있어요."
+      ],
+      [
+        "employment",
+        "방금 근무표를 받았어. 이제 이번 주는 수요일에 40분만 가능해.",
+        "시간이 달라졌군요."
+      ],
+      [
+        "employment",
+        "지원서 마감은 당장 이번 주는 아니야.",
+        "알겠어요."
+      ],
+      [
+        "employment",
+        "새로 뭔가 만들 생각을 하니까 막막하네.",
+        "지금 갖고 있는 것부터 생각해 봐요."
+      ]
+    ],
+    "question": "둘 중 내 경험을 써먹을 수 있는 쪽으로 가려면 이번엔 뭐부터 해볼까?",
+    "plan": {
+      "idea": "공연 예약 서비스",
+      "goal": "수요 조사"
+    }
+  },
+  "program": {
+    "profile": {
+      "departmentId": "social-welfare",
+      "grade": 2,
+      "status": "재학",
+      "jobId": "sw-social",
+      "careerInterest": "employment",
+      "skills": {
+        "SW-SOCIAL": "self"
+      }
+    },
+    "history": [
+      [
+        "skill",
+        "부트캠프를 알아보고 있어.",
+        "선택한 노드에 대해 더 물어보셔도 돼요."
+      ]
+    ],
+    "question": "그럼 선발 방식이랑 끝나고 꼭 해야 하는 게 정해져 있어?",
+    "screen": {
+      "page": "tree",
+      "jobId": "sw-social",
+      "visibleNodeName": "2026학년도 동계 직무 부트캠프",
+      "programId": "ACT-cuk-bootcamp-277842"
+    }
+  },
+  "skill": {
+    "profile": {
+      "departmentId": "social-welfare",
+      "grade": 2,
+      "status": "재학",
+      "jobId": "sw-social",
+      "careerInterest": "employment",
+      "skills": {
+        "SW-SOCIAL": "self"
+      }
+    },
+    "history": [
+      [
+        "skill",
+        "사회적경제 직무 노드를 보고 있어.",
+        "선택한 노드에 대해 더 물어보셔도 돼요."
+      ]
+    ],
+    "question": "이 역량을 완료로 체크했는데 그럼 공식 인증을 받은 거야?",
+    "screen": {
+      "page": "tree",
+      "jobId": "sw-social",
+      "visibleNodeName": "사회적경제",
+      "skillId": "SW-SOCIAL"
+    }
+  },
+  "translation": {
+    "profile": {
+      "departmentId": "kor-lit",
+      "careerInterest": "employment",
+      "grade": 3,
+      "status": "재학"
+    },
+    "plan": {
+      "idea": "독서 동행 창업"
+    },
+    "history": [
+      [
+        "startup",
+        "독서모임 창업을 구상했어.",
+        "이유가 궁금하네요."
+      ],
+      [
+        "employment",
+        "지금은 취업이 우선이야. 번역이랑 출판 홍보 중에서 고민인데, 수업에서 내가 번역한 단편 한 쪽과 선생님이 어순 때문에 고쳐준 부분이 남아 있어.",
+        "수업 자료가 남아 있군요."
+      ],
+      [
+        "employment",
+        "홍보 게시물을 만들어본 적은 없어.",
+        "그렇군요."
+      ],
+      [
+        "employment",
+        "책을 읽는 건 계속 좋아해.",
+        "그 관심을 이어갈 수 있겠어요."
+      ],
+      [
+        "employment",
+        "처음엔 이번 주 저녁마다 두 시간씩 생각했어.",
+        "일정이 있군요."
+      ],
+      [
+        "employment",
+        "책상에 앉아 혼자 작업해도 괜찮아.",
+        "어떤 작업이 맞는지도 살펴볼 수 있어요."
+      ],
+      [
+        "employment",
+        "그런데 수요일 저녁 25분밖에 못 쓸 것 같아.",
+        "수요일 저녁 25분으로 바뀌었군요."
+      ],
+      [
+        "employment",
+        "일단 큰돈이 드는 건 미루고 싶어.",
+        "시간과 비용을 고려해 볼게요."
+      ],
+      [
+        "employment",
+        "새로 준비하려니 좀 막막해.",
+        "이전에 한 것을 떠올려 볼 수 있어요."
+      ]
+    ],
+    "question": "내가 했던 걸 생각하면 어느 쪽에 먼저 시간을 쓰면 좋을까?"
+  },
+  "pilot": {
+    "profile": {
+      "departmentId": "media-tech",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "plan": {
+      "idea": "동아리 공연 포스터에서 공연 일정과 장소를 옮겨 적는 도구",
+      "customer": "학내 공연 동아리 담당자",
+      "artifacts": "샘플 포스터 여섯 장과 직접 옮긴 일정표. 프로그램은 아직 없음.",
+      "goal": "열흘 뒤 동아리 한 곳에 작업 시간을 줄일 수 있는지 보여 주기"
+    },
+    "history": [
+      [
+        "startup",
+        "공연 포스터를 일정표에 옮기는 창업 아이템이야. 동아리 한 곳에서 시험해 보겠대.",
+        "시험할 곳이 있군요."
+      ],
+      [
+        "startup",
+        "일단 포스터 여섯 장을 직접 옮긴 표만 있어. 글자 인식이나 서버는 만들어본 적 없어.",
+        "비교해 볼 표가 있군요."
+      ],
+      [
+        "startup",
+        "열흘 뒤에 보여줘야 하고 이번 주말은 세 시간 정도 돼.",
+        "가능한 시간이 짧군요."
+      ]
+    ],
+    "question": "인식 모델부터 학습시켜야 할까, 다른 방식으로도 먼저 확인할 수 있을까?"
+  },
+  "pilot2": {
+    "profile": {
+      "departmentId": "social-welfare",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "plan": {
+      "idea": "복지관 공지에서 신청 기한을 정리하는 알림 서비스",
+      "customer": "복지관 프로그램 담당자",
+      "artifacts": "담당자가 준 공개 공지 다섯 장. 코드와 시연 화면 없음.",
+      "goal": "다음 주 한 기관에서 신청 기한 누락이 줄어드는지 점검"
+    },
+    "history": [
+      [
+        "startup",
+        "복지관 공지를 모아 마감을 놓치지 않게 하는 창업 아이템이야.",
+        "누구와 시험해 보려 하나요?"
+      ],
+      [
+        "startup",
+        "담당자가 공개 공지 다섯 장을 줬고 다음 주에 다시 보기로 했어. 코딩은 처음이야.",
+        "확인할 원문과 다음 만남이 있군요."
+      ],
+      [
+        "startup",
+        "일요일에 두 시간만 쓸 수 있어. 그때까지 시연할 화면이 없어도 될까 싶어.",
+        "두 시간 정도 준비할 수 있군요."
+      ]
+    ],
+    "question": "앱을 먼저 만들어야 할까, 담당자한테 어떤 식으로 보여주는 게 나을까?"
+  },
+  "pivotBefore": {
+    "profile": {
+      "departmentId": "kor-lit",
+      "grade": 4,
+      "status": "재학",
+      "careerInterest": "employment",
+      "jobId": "kor-ad"
+    },
+    "history": [
+      [
+        "employment",
+        "취업 준비로 전시 홍보와 전시 해설 중에 고민해. 학과 전시에 쓴 홍보 문안 두 개도 있고, 관람객에게 읽어준 1분 설명 대본도 남아 있어.",
+        "두 일 모두 해 봤고 작업물도 남아 있군요."
+      ],
+      [
+        "employment",
+        "지금은 전시 홍보부터 준비하기로 했어. 토요일에 두 시간을 비워 뒀어.",
+        "홍보 준비에 두 시간을 쓸 수 있다고 하셨군요."
+      ]
+    ],
+    "question": "이번 주에는 어떤 작업물부터 어떻게 손보면 될까?"
+  },
+  "pivotAfter": {
+    "profile": {
+      "departmentId": "kor-lit",
+      "grade": 4,
+      "status": "재학",
+      "careerInterest": "employment",
+      "jobId": "kor-ad"
+    },
+    "history": [
+      [
+        "employment",
+        "취업 준비로 전시 홍보와 전시 해설 중에 고민해. 학과 전시에 쓴 홍보 문안 두 개도 있고, 관람객에게 읽어준 1분 설명 대본도 남아 있어.",
+        "두 일 모두 해 봤고 작업물도 남아 있군요."
+      ],
+      [
+        "employment",
+        "지금은 전시 홍보부터 준비하기로 했어. 토요일에 두 시간을 비워 뒀어.",
+        "홍보 준비에 두 시간을 쓸 수 있다고 하셨군요."
+      ],
+      [
+        "employment",
+        "그런데 관람객에게 작품을 설명한 날이 계속 기억나. 이번에는 홍보가 아니라 전시 해설 쪽에 지원해 보고 싶어. 토요일도 근무가 잡혀서 점심 20분만 가능해.",
+        "지원할 방향과 쓸 수 있는 시간이 모두 바뀌었군요."
+      ],
+      [
+        "employment",
+        "지원 마감은 다음 달이라 당장 제출할 필요는 없어.",
+        "이번 주에 완성해서 제출할 필요는 없겠네요."
+      ]
+    ],
+    "question": "이번 주에는 어떤 작업물부터 어떻게 손보면 될까?"
+  },
+  "questPilot": {
+    "profile": {
+      "departmentId": "media-tech",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "history": [
+      [
+        "startup",
+        "지금 가진 건 순서 변경표 예시 세 줄이랑 화면 목업뿐이야. 이번 주엔 2시간 쓸 수 있어.",
+        "지금 가진 자료를 말씀해 주셨네요."
+      ],
+      [
+        "startup",
+        "열흘 뒤 스태프 1명과 테스트해서 알림 자동화를 개발할지 결정하고 싶어.",
+        "첫 시험에서 무엇을 배울지가 중요하겠어요."
+      ]
+    ],
+    "plan": {
+      "idea": "공연 스태프의 리허설 순서 변경 알림 도구",
+      "customer": "학생 공연 스태프",
+      "artifacts": "가상 변경표 3건과 직접 만든 화면 목업 한 장. 전송 기능은 없음.",
+      "goal": "열흘 뒤 스태프 1명과 테스트해서 알림 자동화를 개발할지 결정하고 싶어."
+    },
+    "screen": {
+      "page": "onboarding"
+    },
+    "mode": "startup_intake",
+    "question": "내 상황에 맞는 창업 준비 과제를 만들어 줘. 첫 과제를 끝내면 다음에 뭘 결정할 수 있을지도 알고 싶어."
+  },
+  "questRepair": {
+    "profile": {
+      "departmentId": "social-welfare",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "plan": {
+      "idea": "공용 보조기기 반납 때 고장 내용을 남기는 기록지",
+      "customer": "보조기기 대여실 담당자",
+      "artifacts": "종이 반납 양식 한 장과 개인정보를 지운 과거 고장 메모 네 건",
+      "goal": "다음 주 담당자와 기록 양식을 바꿀지 결정"
+    },
+    "history": [
+      [
+        "startup",
+        "종이 반납 양식이랑 익명 고장 메모 네 건만 있어. 아직 앱은 없어.",
+        "지금 쓰는 반납 양식이 있군요."
+      ],
+      [
+        "startup",
+        "내일 40분만 혼자 준비할 수 있어. 다음 주에 담당자 한 명과 지금 양식을 바꿀 만한지 볼 거야.",
+        "내일 준비하고 다음 주에 판단하려는 거군요."
+      ]
+    ],
+    "screen": {
+      "page": "onboarding"
+    },
+    "mode": "startup_intake",
+    "question": "개인 퀘스트를 짜 줘. 내일 첫 번째 걸 마쳤을 때 뭘 보고 다음 일을 고르면 돼?"
+  },
+  "checkout": {
+    "profile": {
+      "departmentId": "media-tech",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "plan": {
+      "idea": "동아리 장비 반납 때 빌린 물건과 돌아온 물건을 대조하는 도구",
+      "artifacts": "장비 번호 파일 두 개에서 누락 번호를 표시하는 로컬 스크립트와 익명 테스트 파일",
+      "customer": "장비실 근로학생",
+      "goal": "내일 장비실에서 누락 확인이 쉬워지는지 1회 시연"
+    },
+    "history": [
+      [
+        "startup",
+        "장비실 반납 대조 도구를 만들고 있어. 두 파일을 읽고 빠진 장비 번호를 찍는 것까지 돼.",
+        "이미 비교해 볼 수 있군요."
+      ],
+      [
+        "startup",
+        "사진 판독은 없어. 근로학생한테 내일 보여줄 건데 오늘은 수업 끝나고 45분만 쓸 수 있어.",
+        "45분 동안 시연을 준비하려는 거군요."
+      ]
+    ],
+    "question": "사진 인식까지 먼저 구현할까, 지금 되는 걸로 시험해 봐도 될까?"
+  },
+  "classSwitch": {
+    "profile": {
+      "departmentId": "media-tech",
+      "grade": 3,
+      "status": "재학",
+      "careerInterest": "startup",
+      "jobId": "founder"
+    },
+    "plan": {
+      "idea": "동아리 장비 반납 때 빌린 물건과 돌아온 물건을 대조하는 도구",
+      "artifacts": "장비 번호 파일 두 개에서 누락 번호를 표시하는 로컬 스크립트와 익명 테스트 파일",
+      "customer": "장비실 근로학생",
+      "goal": "내일 장비실에서 누락 확인이 쉬워지는지 1회 시연"
+    },
+    "history": [
+      [
+        "startup",
+        "장비실 반납 대조 도구를 만들고 있어. 두 파일을 읽고 빠진 장비 번호를 찍는 것까지 돼.",
+        "이미 비교해 볼 수 있군요."
+      ],
+      [
+        "startup",
+        "사진 판독은 없어. 근로학생한테 내일 보여줄 건데 오늘은 수업 끝나고 45분만 쓸 수 있어.",
+        "45분 동안 시연을 준비하려는 거군요."
+      ]
+    ],
+    "question": "다른 얘긴데, 이번 교양 수업은 소설 한 편을 소개하는 조별 발표야. 발표 자료부터 만들까, 팀원들하고 내용을 먼저 정할까?"
+  }
+}

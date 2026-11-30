@@ -53,6 +53,8 @@ export function fmt(isoStr: string, withTime = true) {
 }
 
 // ───────── 규칙 엔진 (3값: 충족 / 미충족 / 확인 필요)
+const STARTUP_STAGE_MIN_YEARS: Partial<Record<string, number>> = { "1": 0, "3": 1, "7": 3, "10": 7 };
+
 export function evaluateCondition(c: Condition, p: Profile): ConditionResult {
   const dept = getDepartment(p.departmentId);
   const r = (verdict: Verdict, reason: string): ConditionResult => ({ condition: c, verdict, reason });
@@ -102,7 +104,11 @@ export function evaluateCondition(c: Condition, p: Profile): ConditionResult {
         return c.stages!.includes("예비창업자") ? r("pass", "예비창업자도 신청할 수 있어요") : r("fail", "이미 창업한 기업 대상이에요(예비창업자 제외)");
       const limit = Math.max(0, ...c.stages!.map((x) => Number(x.match(/^(\d+)년미만$/)?.[1] ?? 0)));
       if (!limit) return r("fail", "예비창업자 대상이에요(이미 창업한 기업 제외)");
-      return Number(stage) <= limit ? r("pass", `창업 ${stage}년 미만 — 공고는 ${limit}년 미만까지`) : r("fail", `공고는 창업 ${limit}년 미만까지, 내 기업은 그보다 오래됐어요`);
+      const lower = STARTUP_STAGE_MIN_YEARS[stage];
+      if (lower === undefined) return r("check", "등록된 창업 단계를 확인하세요");
+      if (Number(stage) <= limit) return r("pass", `창업 ${stage}년 미만 · 공고 기준 ${limit}년 미만`);
+      if (lower >= limit) return r("fail", `공고의 창업 ${limit}년 미만 기준과 달라요`);
+      return r("check", `공고는 창업 ${limit}년 미만이 대상이에요. 정확한 업력을 확인하세요`);
     }
     case "age": {
       const year = p.startup?.birthYear;

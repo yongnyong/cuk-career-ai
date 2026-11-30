@@ -7,13 +7,32 @@ registerHooks({ resolve(specifier, context, nextResolve) {
   if (context.parentURL?.endsWith('.ts') && specifier.startsWith('.') && !specifier.endsWith('.ts')) return nextResolve(specifier + '.ts', context);
   return nextResolve(specifier, context);
 } });
-const { buildCareerPath, recommend, isOpen, dday } = await import('../src/lib/engine.ts');
+const { buildCareerPath, evaluateCondition, recommend, isOpen, dday } = await import('../src/lib/engine.ts');
 const { careerInterestOf } = await import('../src/lib/interest.ts');
 const { questItems } = await import('../src/lib/quest.ts');
 const { PERSONAS, restoreDemoProfile } = await import('../src/lib/data/personas.ts');
 const data = JSON.parse(readFileSync(new URL('../src/lib/data/startupCatalog.json', import.meta.url)));
 const profile = { careerInterest: 'startup', departmentId: 'ai', jobId: 'founder', grade: 3, status: '재학', interests: [], skills: {} };
 const now = new Date('2026-11-21T12:00:00+09:00');
+
+test('startup stage ranges keep ambiguous limits open for review', () => {
+  const condition = { key: 'startup', label: '창업 2년 미만', stages: ['2년미만'], src: 'body' };
+  const verdict = (stage) => evaluateCondition(condition, { ...profile, startup: { stage } }).verdict;
+  assert.equal(verdict('pre'), 'fail');
+  assert.equal(verdict('1'), 'pass');
+  assert.equal(verdict('3'), 'check');
+  assert.equal(verdict('7'), 'fail');
+});
+
+test('an exact startup deadline closes at the announced KST time', () => {
+  const notice = { ...data.opportunities[0], startup: { status: 'within_announced_period' },
+    opensAt: '2026-11-27T10:00:00+09:00', deadlineStatus: 'announced',
+    versions: [{ deadline: '2026-11-27T14:00:00+09:00' }] };
+  assert.equal(isOpen(notice, new Date('2026-11-27T00:59:59Z')), false);
+  assert.equal(isOpen(notice, new Date('2026-11-27T01:00:00Z')), true);
+  assert.equal(isOpen(notice, new Date('2026-11-27T04:59:59Z')), true);
+  assert.equal(isOpen(notice, new Date('2026-11-27T05:00:00Z')), false);
+});
 
 test('startup uses all 22 sourced preparation nodes with freely accessible document relationships', () => {
   const result = buildCareerPath(profile, data.opportunities, now, [], data);

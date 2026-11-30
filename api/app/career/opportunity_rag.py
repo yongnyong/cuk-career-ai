@@ -1,8 +1,10 @@
-"""Generate an extractive explanation using only verified retrieved source IDs."""
+"""Explain notices and ground preparation advice in the latest source sections."""
+import re
+
 from .embeddings import EmbeddingUnavailable
 
 
-def explain(search, model, query, posting_ids):
+def explain(search, model, query, posting_ids, *, include_evidence_ids=False):
     from ..assistant.errors import ModelUnavailable
     from ..assistant.model import generate_for
     from ..assistant.privacy import redact
@@ -37,7 +39,7 @@ def explain(search, model, query, posting_ids):
                     checks = item.get("checkEvidenceIds")
                     if isinstance(relevant, list) and isinstance(checks, list):
                         owned = {key for key, section in by_id.items() if section.posting_id == item["postingId"]}
-                        relevant = [key for key in relevant if isinstance(key, str) and key in owned][:2]
+                        relevant = list(dict.fromkeys(key for key in relevant if isinstance(key, str) and key in owned))[:2]
                         checks = [key for key in checks if isinstance(key, str) and key in owned
                                   and not by_id[key].section_id.startswith("title:")][:1]
                         if relevant or checks:
@@ -54,7 +56,8 @@ def explain(search, model, query, posting_ids):
         relevant, checks = selected.get(pid, (default, []))
 
         def citations(ids):
-            return [by_id[key].citation() for key in dict.fromkeys(key for key in ids if isinstance(key, str))
+            return [{**by_id[key].citation(), **({"evidenceId": key} if include_evidence_ids else {})}
+                    for key in dict.fromkeys(key for key in ids if isinstance(key, str))
                     if key in valid and key in by_id and by_id[key].posting_id == pid]
 
         related = citations(relevant)
@@ -66,14 +69,86 @@ def explain(search, model, query, posting_ids):
     return dict(query=query, mode=mode, items=items)
 
 
-def format_explanation(result):
+def analyze(search, model, query, opportunities, facts, explanation):
+    """Ask for judgment once, then verify the references before displaying the advice."""
+    from ..assistant.errors import ModelUnavailable
+    from ..assistant.model import generate_for
+    from ..assistant.privacy import catalog_text, redact, shareable
+    from ..assistant.prompts import TEXT, enum_array, object_schema
+    from ..assistant.skill_context import mentioned
+
+    notices = {item.id: item for item in opportunities}
+    evidence = {source["evidenceId"]: source for item in explanation["items"] for group in ("checks", "related")
+                for source in item[group] if source["basis"] == "source"
+                and source["version"] == notices[item["postingId"]].version and len(source["quote"].strip()) >= 12}
+    if {source["postingId"] for source in evidence.values()} != set(notices):
+        return ""
+
+    quotes = "\n".join(source["quote"] for source in evidence.values())
+    relevant_facts = [
+        {"kind": fact.kind, "value": redact(fact.value), "source": fact.source, "progress": fact.progress}
+        for fact in facts if shareable(fact) and (
+            fact.kind in ("department", "grade", "status") and fact.source in ("official", "system")
+            or fact.kind in ("skill", "certification", "job", "internship", "project", "interest")
+            and mentioned(fact.value, quotes)
+        )
+    ][:8]
+    data = {
+        "message": redact(query),
+        "applicant": relevant_facts,
+        "opportunities": [item.model_dump(mode="json", include={
+            "id", "title", "open", "conditions", "documents", "preferences", "version",
+        }) for item in opportunities],
+        "evidence": [{**source, "quote": catalog_text(source["quote"])} for source in evidence.values()],
+    }
+    try:
+        generated = generate_for(
+            model, "opportunity_analysis",
+            "지원자의 질문을 바탕으로 공고별 준비 전략과 우선순위를 한국어로 설명하세요. "
+            "여러 공고를 비교할 때는 판단 기준과 각 공고의 원문 근거를 사용하세요. "
+            "지원 자격과 서류는 서버 판정을 기준으로 삼고, 확인 필요인 항목은 확인할 방법을 제안하세요. "
+            "확인되지 않은 역량, 필수 서류, 날짜, 우대 혜택이나 선발 가능성을 만들어 내지 마세요. "
+            "실제로 참고한 원문 evidenceIds와 조언 answer를 반환하세요. 링크는 서버가 연결합니다.",
+            data, object_schema(answer=TEXT, evidenceIds=enum_array(evidence)),
+        )
+    except ModelUnavailable:
+        return ""
+    if not isinstance(generated, dict):
+        return ""
+    answer, cited = generated.get("answer"), generated.get("evidenceIds")
+    if not (isinstance(answer, str) and 0 < len(answer.strip()) <= 1600
+            and not re.search(r"https?://|www\.", answer, re.I)
+            and isinstance(cited, list) and 0 < len(cited) <= len(evidence)
+            and all(isinstance(key, str) and key in evidence for key in cited)):
+        return ""
+
+    current, _ = search.refresh()
+    current_ids = {section.id for section in current}
+    if not set(cited).issubset(current_ids) or {evidence[key]["postingId"] for key in cited} != set(notices):
+        return ""
+    titles = dict.fromkeys(notices[evidence[key]["postingId"]].title for key in cited)
+    return f"**지원 준비 의견**\n{redact(answer.strip())}\n\n참고한 공고 원문 · {' / '.join(titles)}"
+
+
+def format_explanation(result, *, omit_urls=()):
     lines = []
     for item in result["items"]:
-        for source in item["related"]:
-            label = "공고 제목" if source["basis"] == "metadata" else "공고 원문"
-            lines.append(f"{label} ‘{source['quote']}’\n공고 버전 {source['version']} · {source['sourceUrl']}")
-        for source in item["checks"]:
-            lines.append(f"확인할 원문 ‘{source['quote']}’\n{source['sourceUrl']}")
+        seen = set()
+        sources = {}
+        for group in ("checks", "related"):
+            for source in item[group]:
+                key = source["sourceUrl"], source["quote"]
+                if key in seen:
+                    continue
+                seen.add(key)
+                label = "확인할 원문" if group == "checks" else "공고 제목" if source["basis"] == "metadata" else "공고 원문"
+                quote = source["quote"]
+                suffix = "…" if len(quote) > 280 else ""
+                lines.append(f"{label} ‘{quote[:280]}’{suffix}")
+                sources.setdefault(source["version"], set()).add(source["sourceUrl"])
+        for version, urls in sources.items():
+            links = sorted(urls.difference(omit_urls))
+            lines.append(f"공고 버전 {version}" + (" · " + " · ".join(links) if links else ""))
     return "\n\n".join(lines)
 
 

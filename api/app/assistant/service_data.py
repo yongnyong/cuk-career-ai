@@ -8,11 +8,13 @@
 """
 import json
 import re
+import sqlite3
 import time
 from collections import OrderedDict
 from collections.abc import Callable
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from typing import Any
@@ -29,6 +31,7 @@ from .skill_context import CatalogSkillData
 
 KST = timezone(timedelta(hours=9))
 CATALOG = json.loads((Path(__file__).resolve().parent.parent / "career/web_catalog.json").read_text(encoding="utf-8"))
+_EVIDENCE_FILE = Path(__file__).resolve().parent.parent / "career/evidence.json"
 DEPT = {d["id"]: d["name"] for d in CATALOG["departments"]}
 FIELD_DEPTS: dict[str, list[str]] = {}
 for _d in CATALOG["departments"]:
@@ -40,7 +43,11 @@ ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
 URL = re.compile(r"^https?://[^\s]+$")
 # 이번 요청에서 웹 규칙 엔진이 이 학생에게 고른 공고 ID(직무·역량·전공 기준). 있으면 비서는 이 안에서만 공고를 고른다
 FOCUS: ContextVar[tuple[str, ...] | None] = ContextVar("assistant_focus", default=None)
-RETRIEVAL_QUERY: ContextVar[str] = ContextVar("assistant_retrieval_query", default="")
+
+
+@lru_cache(maxsize=1)
+def _career_evidence():
+    return json.loads(_EVIDENCE_FILE.read_text(encoding="utf-8")) if _EVIDENCE_FILE.is_file() else {}
 
 
 def _fact_id(text: str) -> str:
@@ -48,8 +55,8 @@ def _fact_id(text: str) -> str:
 
 
 def profile_facts(p: dict | None) -> Profile:
-    """웹 프로필 → 비서의 등록 정보. 서비스에 직접 등록한 값이라 출처는 system, 스스로 표시한 노드는 user_claim."""
-    if not p:
+    """Convert profile entries and self-reported skill progress for the assistant."""
+    if not isinstance(p, dict) or not p:
         return Profile()
     facts: list[Fact] = []
 
@@ -58,38 +65,78 @@ def profile_facts(p: dict | None) -> Profile:
         if text:
             facts.append(Fact(id=_fact_id(fid), kind=kind, value=text, source=source))
 
-    add("profile-department", "department", DEPT.get(p.get("departmentId", "")))
-    if isinstance(p.get("grade"), int) and 1 <= p["grade"] <= 9:
+    department = p.get("departmentId")
+    add("profile-department", "department", DEPT.get(department) if isinstance(department, str) else None)
+    if type(p.get("grade")) is int and 1 <= p["grade"] <= 9:
         add("profile-grade", "grade", p["grade"])
     if p.get("status") in ("재학", "휴학", "졸업예정"):
         add("profile-status", "status", p["status"])
-    job = JOB.get(p.get("jobId", ""))
+    job_id = p.get("jobId")
+    job = JOB.get(job_id) if isinstance(job_id, str) else None
+    startup = p.get("startup")
+    stage = STAGE.get(str(startup.get("stage", ""))) if isinstance(startup, dict) else None
     if p.get("careerInterest") == "startup":
-        stage = STAGE.get(str((p.get("startup") or {}).get("stage", "")))
+        add("profile-startup-stage", "startup_stage", stage)
         add("profile-goal", "goal", " · ".join(x for x in ("창업", stage, job) if x))
     else:
         add("profile-goal", "goal", f"취업 · {job}" if job else "취업")
-    for sid, state in (p.get("skills") or {}).items():
+    interests = p.get("interests")
+    for jid in interests if isinstance(interests, list) else []:
+        if isinstance(jid, str) and jid in JOB:
+            add(f"profile-interest-{jid}", "interest", JOB[jid])
+    skills = p.get("skills")
+    for sid, state in skills.items() if isinstance(skills, dict) else []:
         if state in ("self", "verified") and sid in SKILL:
             add(f"profile-skill-{sid}", "skill", SKILL[sid], "system" if state == "verified" else "user_claim")
+    weekly = p.get("weeklyHours")
+    if type(weekly) is int and 1 <= weekly <= 20:
+        add("profile-study-time", "study_time", f"주 {weekly}시간")
     return Profile(facts=facts[:60])
 
 
 def _condition(c: dict) -> Condition:
-    label = (str(c.get("label") or "").strip() or "조건")[:240]
+    label = str(c.get("label") or "").strip() or "조건"
+    if len(label) > 240:
+        label = label[:225] + "… (전체 조건은 원문 확인)"
     key = c.get("key")
     if key == "status" and c.get("status"):
         return Condition(kind="status", label=label, values=c["status"][:20])
     if key == "grade" and c.get("grades"):
         return Condition(kind="grade", label=label, values=[str(g) for g in c["grades"]][:20])
-    if key == "major" and c.get("majors"):
-        names = [n for f in c["majors"] for n in FIELD_DEPTS.get(f, [])]
+    if key in {"major", "department"} and c.get("scope") != "posting" and not c.get("related"):
+        names = [n for f in c.get("majors", []) for n in FIELD_DEPTS.get(f, [])]
+        names.extend(DEPT[d] for d in c.get("departmentIds", []) if d in DEPT)
         if 0 < len(names) <= 20:
             return Condition(kind="department", label=label, values=names)
     if key == "skill" and c.get("skill") in SKILL and not c.get("min"):
         return Condition(kind="skill", label=label, values=[SKILL[c["skill"]]])
-    # 학력·창업 단계·연령·지역·점수 조건은 비서가 판정하지 않고 '확인 필요'로 둔다(웹 규칙 엔진이 판정)
+    if key == "startup" and c.get("stages"):
+        return Condition(kind="startup_stage", label=label, values=c["stages"])
     return Condition(kind="other", label=label)
+
+
+def _startup_target(conditions):
+    # Only an unambiguous applicant clause can establish a stage without structured metadata.
+    targets = [c.label.split(":", 1)[-1].strip() for c in conditions if
+               re.match(r"(?:신청|지원)\s*(?:대상|자격)\s*:", c.label) or
+               c.kind == "other" and ":" not in c.label and re.search(r"전용|만\s*(?:지원|신청|참여)\s*가능", c.label)]
+    if len(targets) != 1:
+        return
+    target = targets[0]
+    if re.search(r"또는|혹은|및|포함|우대|제외|예외|아닌|않은|[()/,]", target):
+        return
+    target = re.sub(r"(?:만\s*)?(?:신청|지원|참여)\s*가능[.。]?$", "", target).strip()
+    if re.fullmatch(r"예비\s*창업자(?:만|\s*전용)?", target):
+        values = ["예비창업자"]
+    elif re.fullmatch(r"초기\s*창업(?:자|기업)(?:만|\s*전용)?", target):
+        values = ["초기창업자"]
+    elif "예비" not in target and re.fullmatch(
+        r".{0,100}(?:창업기업|기창업자|등록\s*사업자|법인사업자|사업자\s*등록을\s*완료한\s*기업)(?:만|\s*전용)?", target
+    ):
+        values = ["기창업자"]
+    else:
+        return
+    conditions.append(Condition(kind="startup_stage", label="신청대상에 명시된 창업 단계 · " + values[0], values=values))
 
 
 def to_opportunity(o: dict) -> Opportunity | None:
@@ -99,13 +146,46 @@ def to_opportunity(o: dict) -> Opportunity | None:
         v = (o.get("versions") or [{}])[-1]
         if o.get("deadlineStatus") == "unknown" or not v.get("deadline"):
             return None
-        deadline = datetime.fromisoformat(str(v["deadline"]).replace("Z", "+00:00"))
-        if deadline.tzinfo is None:
-            deadline = deadline.replace(tzinfo=KST)
-        if o.get("deadlineStatus") == "date_only":
+        def stamp(value):
+            dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            return dt if dt.tzinfo else dt.replace(tzinfo=KST)
+        deadline = stamp(v["deadline"])
+        opens = stamp(o["opensAt"]) if o.get("opensAt") else None
+        date_only = o.get("deadlineStatus") == "date_only" or len(str(v["deadline"])) == 10
+        if date_only:
             deadline = deadline.astimezone(KST).replace(hour=23, minute=59, second=59, microsecond=999999)
         body = "\n".join(f"{s.get('title', '')}: {s.get('text', '')}" for s in o.get("sections") or [])
-        url = o.get("applyUrl") or (o.get("source") or {}).get("url") or ""
+        url = (o.get("source") or {}).get("url") or o.get("applyUrl") or ""
+        startup = o.get("startup") or {}
+        if startup and date_only:
+            # Older published copies retained the application period in the original body.
+            from ..startup_extract import application_period
+            end_day = str(v["deadline"])[:10]
+            original_body = next((section.get("text", "") for section in o.get("sections") or []
+                                  if section.get("id") == "startup-body"), "")
+            if original_body:
+                _, original_open, original_end, _ = application_period(original_body, int(end_day[:4]))
+                if original_end and original_end[:10] == end_day:
+                    if "T" in original_end:
+                        deadline, date_only = stamp(original_end), False
+                    if original_open and (opens is None or original_open[:10] == opens.date().isoformat()):
+                        opens = stamp(original_open)
+        required = o.get("required") or []
+        if startup.get("eligibility") and not any(c.get("key") == "startup" for c in required):
+            from ..startup_catalog import eligibility_conditions
+            required = [*required, *(c for c in eligibility_conditions(startup["eligibility"]) if c not in required)]
+        conditions = [_condition(c) for c in required[:30]]
+        if startup and len(conditions) < 30 and not any(c.kind == "startup_stage" for c in conditions):
+            _startup_target(conditions)
+        warnings = list(startup.get("reviewNotes") or [])
+        conditional_documents = dict.fromkeys(
+            r["document_type"] for r in startup.get("requirements", [])
+            if r.get("stage") == "application" and r.get("necessity") == "conditional" and r.get("document_type")
+        )
+        if conditional_documents:
+            warnings.append("해당 시 제출 · " + ", ".join(conditional_documents) + " (제출 조건은 원문 확인)")
+        if len(required) > 30:
+            warnings.append("나머지 세부 지원 조건은 원문에서 확인해 주세요.")
         return Opportunity(
             id=o["id"],
             type="startup" if o.get("type") == "창업지원" else "employment",
@@ -113,13 +193,17 @@ def to_opportunity(o: dict) -> Opportunity | None:
             organization=(str(o.get("org") or "").strip() or "기관 미상")[:240],
             description=(body.strip() or str(o.get("title") or o["id"]))[:2000],
             deadline=deadline,
-            conditions=[_condition(c) for c in (o.get("required") or [])[:30]],
+            opens_at=opens, date_only=date_only,
+            closed=startup.get("status") == "closed", warnings=warnings,
+            conditions=conditions,
             documents=[str(x)[:240] for x in (o.get("documents") or []) if str(x).strip()][:30],
+            preferences=list(dict.fromkeys(SKILL[sid] for sid in (o.get("preferred") or [])
+                                           if isinstance(sid, str) and sid in SKILL))[:20],
             mock=bool(o.get("isVirtual")),
             source_url=url if URL.match(url) and len(url) <= 2000 else None,
             version=v["version"] if isinstance(v.get("version"), int) and v["version"] >= 1 else None,
         )
-    except (ValidationError, ValueError, TypeError, KeyError):
+    except (ValidationError, ValueError, TypeError, KeyError, AttributeError):
         return None
 
 
@@ -127,8 +211,10 @@ class ServiceCareerData:
     def __init__(self, career_session: Callable, Posting, profile_of: Callable[[str], dict | None], ttl: float = 300):
         self.career_session, self.Posting, self.profile_of, self.ttl = career_session, Posting, profile_of, ttl
         self.skills = CatalogSkillData(CATALOG)
-        self._cache: tuple[float, dict[str, Opportunity]] = (0.0, {})
+        self._cache = (None, {})
         self._lock = Lock()
+        self._startup_nodes = (None, {}, {})
+        self._startup_lock = Lock()
 
     def public_postings(self) -> list[dict]:
         with self.career_session() as db:
@@ -136,8 +222,9 @@ class ServiceCareerData:
         from ..startup_catalog import catalog
         from ..startup_db import DEFAULT_DB, connect
         if Path(DEFAULT_DB).is_file():
-            with connect(DEFAULT_DB) as db:
-                rows.extend(catalog(db)["opportunities"])
+            with connect(DEFAULT_DB, readonly=True) as db:
+                # At equal version/fetch time current_postings keeps the first record.
+                rows = catalog(db)["opportunities"] + rows
         from ..career.opportunity_search import current_postings
         return current_postings(rows)
 
@@ -146,18 +233,30 @@ class ServiceCareerData:
 
     def _all(self) -> dict[str, Opportunity]:
         with self._lock:
-            at, items = self._cache
-            if time.monotonic() - at > self.ttl:
-                rows = self.public_postings()
+            cached, items = self._cache
+            search = getattr(self, "search", None)
+            version = search.version() if search and search.version else None
+            stale = cached != version if version is not None else not cached or time.monotonic() - cached > self.ttl
+            if stale:
+                rows = self._posting_rows().values()
                 items = {o.id: o for o in (to_opportunity(r) for r in rows if r) if o}
-                self._cache = (time.monotonic(), items)
+                self._cache = (version if version is not None else time.monotonic(), items)
             return items
 
     def get_opportunity(self, opportunity_id: str) -> Opportunity | None:
-        row = next((row for row in self.public_postings() if row["id"] == opportunity_id), None)
+        row = self._posting_rows().get(opportunity_id)
         return to_opportunity(row) if row else None
 
+    def _posting_rows(self):
+        if search := getattr(self, "search", None):
+            return search.refresh()[1]
+        return {row["id"]: row for row in self.public_postings()}
+
     def get_startup_posting(self, opportunity_id: str) -> dict | None:
+        if getattr(self, "search", None):
+            row = self._posting_rows().get(opportunity_id)
+            if row and row.get("startup"):
+                return row
         with self.career_session() as db:
             row = db.get(self.Posting, opportunity_id)
             if row and row.data and row.data.get("startup"):
@@ -167,15 +266,48 @@ class ServiceCareerData:
         from ..startup_catalog import catalog
         from ..startup_db import DEFAULT_DB, connect
         if Path(DEFAULT_DB).is_file():
-            with connect(DEFAULT_DB) as db:
+            with connect(DEFAULT_DB, readonly=True) as db:
                 return next((item for item in catalog(db)["opportunities"] if item["id"] == opportunity_id), None)
         return None
+
+    def get_startup_node(self, user_id: str, node_id: str) -> dict | None:
+        from ..startup_db import DEFAULT_DB, connect
+        from ..startup_nodes import load_graph
+        try:
+            path = Path(DEFAULT_DB)
+            version = path, path.stat().st_mtime_ns
+            with self._startup_lock:
+                cached, nodes, edges = self._startup_nodes
+                if version != cached:
+                    with connect(path, readonly=True) as db:
+                        graph = load_graph(db)
+                    nodes = {node["id"]: node for node in graph["nodes"] if node["kind"] in {"artifact", "preparation"}}
+                    edges = [(edge["parent_id"], edge["child_id"]) for edge in graph["edges"]
+                             if edge["parent_id"] in nodes and edge["child_id"] in nodes]
+                    self._startup_nodes = version, nodes, edges
+        except (OSError, sqlite3.DatabaseError):
+            return None
+        if not (node := nodes.get(node_id)):
+            return None
+
+        def title(item):
+            return item["title"].replace("발표자료·피치덱 제작", "아이템 소개 발표자료 제작")
+
+        profile = self.profile_of(user_id)
+        value = profile.get("skills") if isinstance(profile, dict) else None
+        skills = value if isinstance(value, dict) else {}
+        state = skills.get(node_id, skills.get(node.get("related_skill_id")))
+        return {
+            "title": title(node), "completion": node["completion"], "completed": state in ("self", "verified"),
+            "relatedFrom": list(dict.fromkeys(title(nodes[parent]) for parent, child in edges if child == node_id)),
+            "relatedTo": list(dict.fromkeys(title(nodes[child]) for parent, child in edges if parent == node_id)),
+        }
 
     def list_opportunities(self) -> list[Opportunity]:
         focus = FOCUS.get()
         if focus is not None:
-            items = {item.id: item for item in (to_opportunity(row) for row in self.public_postings()) if item}
-            return [items[pid] for pid in focus if pid in items]
+            rows = self._posting_rows()
+            return [item for pid in dict.fromkeys(focus) if pid in rows and (item := to_opportunity(rows[pid]))]
         return [item.model_copy(deep=True) for item in self._all().values()]
 
     def focused_ids(self):
@@ -186,6 +318,42 @@ class ServiceCareerData:
 
     def get_skill_tree(self, job_id):
         return self.skills.get_skill_tree(job_id)
+
+    def opportunity_topics(self, departments: list[str]) -> list[str]:
+        department_ids = {key for key, name in DEPT.items() if name in departments}
+        evidence = _career_evidence().get("departments", {})
+        return [*(term for name in departments for term in evidence.get(name, ())),
+                *(job["name"] for job in CATALOG["jobs"] if department_ids.intersection(job.get("departments", ())))]
+
+    def get_program_node(self, user_id: str, node_id: str) -> dict | None:
+        from .privacy import catalog_text
+
+        skill = next((item for item in CATALOG["skills"] if item["id"] == node_id and item.get("officialUrl")), None)
+        if not skill or not node_id.startswith("ACT-") or not _EVIDENCE_FILE.is_file():
+            return None
+        record = next((row for row in _career_evidence().get("activities", ())
+                       if row.get("id") == node_id.removeprefix("ACT-")
+                       and row.get("source_url") == skill["officialUrl"]), None)
+        if not record:
+            return None
+        return {
+            "id": node_id, "title": catalog_text(skill["name"]), "kind": catalog_text(record["kind"]),
+            "description": catalog_text(record.get("evidence_summary") or ""),
+            "audience": catalog_text(record.get("audience") or ""),
+            "requirements": catalog_text(record.get("prereq_text") or ""),
+            "outcome": catalog_text(record.get("outcome") or ""),
+            "sourceUrl": skill["officialUrl"], "deadlineDate": record.get("closes_on"),
+            "completion": self.skill_completion(user_id).get(node_id, "unrecorded"),
+            "graphRelationships": "unverified",
+        }
+
+    def skill_completion(self, user_id: str) -> dict[str, str]:
+        profile = self.profile_of(user_id) or {}
+        skills = profile.get("skills")
+        if not isinstance(skills, dict):
+            return {}
+        return {key: ("verified" if value == "verified" else "self_reported")
+                for key, value in skills.items() if key in SKILL and value in ("self", "verified")}
 
     def list_career_roles(self):
         return self.skills.list_career_roles()

@@ -264,7 +264,8 @@ function TreeView() {
   const { tree: allTree, recommendedQuest, treeProgress } = s.careerPath!;
   const mode = careerInterestOf(p);
   const [selectedDomain, setDomain] = useState<TreeDomain>("specialist");
-  const domain = mode === "startup" && !allTree.some(n => n.route?.domain === "specialist") ? "common" : selectedDomain;
+  const hasStartupTasks = mode === "startup" && allTree.some(n => n.route?.domain === "specialist");
+  const domain = mode === "startup" && !hasStartupTasks ? "common" : selectedDomain;
   const tree = useMemo(() => allTree.filter(n => routeFor(n).domain === domain), [allTree, domain]);
   const openNode = (id: string) => {
     const node = allTree.find(n => n.skill === id);
@@ -278,8 +279,12 @@ function TreeView() {
   const [sel, setSel] = useState<string | null>(null);
   const selNode = allTree.find((n) => n.skill === sel);
   const outcome = selNode && questOutcome(selNode);
-  // 비서 카탈로그에는 직무 기본 노드만 있다. 공고·활동에서 더해진 노드는 이름만 넘긴다
-  const askNode = selNode ? { name: selNode.name, ...(selNode.skill.startsWith("SUP-") ? { startupNodeId: selNode.skill } : {}), ...(jobById(p.jobId)?.nodes.some((n) => n.skill === selNode.skill) ? { skillId: selNode.skill } : {}) } : null;
+  const askNode = selNode ? {
+    name: selNode.name,
+    ...((selNode.startup || selNode.skill.startsWith("SUP-")) && { startupNodeId: selNode.skill }),
+    ...(jobById(p.jobId)?.nodes.some((n) => n.skill === selNode.skill) && { skillId: selNode.skill }),
+    ...(selNode.skill.startsWith("ACT-") && { programId: selNode.skill }),
+  } : null;
   useAssistantNode(askNode);
   const selectedQuest = recommendedQuest?.skillId === sel ? recommendedQuest : null;
   const routedQuest = selectedQuest?.signals[0]?.preparation ? selectedQuest : undefined;
@@ -411,6 +416,17 @@ function TreeView() {
             <span className="flex items-center gap-2 text-xs text-ink/60">전체 {tree.length}개 · 지금 도전 {readyCount}개 <GrowthReplayButton className="btn-ghost !px-2 !py-1 text-xs" /></span>
           </div>
           <div className="space-y-2 border-b border-line px-3 py-2">
+            {hasStartupTasks && (
+              <div role="group" aria-label="창업 과제 구분" className="flex gap-2">
+                {(["common", "specialist"] as const).map(d => (
+                  <button key={d} type="button" aria-pressed={domain === d}
+                    className={`${domain === d ? "btn-primary" : "btn-ghost"} !py-1 text-xs`}
+                    onClick={() => { setDomain(d); setSel(null); setFocusPath([]); }}>
+                    {d === "common" ? "공통 준비" : "우리 팀 맞춤"}
+                  </button>
+                ))}
+              </div>
+            )}
             {focusLayout ? <>
               <nav className="flex flex-wrap items-center gap-1 text-xs" aria-label="자세히 보기 경로">
                 <button className="btn-ghost !px-2 !py-1 text-xs" onClick={() => setFocusPath([])}>전체 트리</button>
