@@ -1,0 +1,8 @@
+[
+  {"id":"ai-direct","kind":"employment","query":"머신러닝 모델 개발과 평가를 하는 AI 신입 직무","relevant":["hist-96caed3498d5f937582c","hist-2a63ae72455b745fad0a"]},
+  {"id":"ai-paraphrase","kind":"employment","query":"인공지능 제품을 개발하는 엔지니어","relevant":["hist-96caed3498d5f937582c"]},
+  {"id":"psych-direct","kind":"employment","query":"심리검사와 내담자 상담 업무","relevant":["hist-d56806e893c918defc13"]},
+  {"id":"psych-paraphrase","kind":"employment","query":"연애 문제를 겪는 사람들의 심리 상담","relevant":["hist-d56806e893c918defc13"]},
+  {"id":"startup-direct","kind":"startup","query":"시제품 제작비를 지원받을 수 있는 창업 공고","relevant":["startup-biz-PBLN_000000000119021"]},
+  {"id":"startup-paraphrase","kind":"startup","query":"제조 창업 아이템을 실제 제품으로 만들 비용 지원","relevant":["startup-biz-PBLN_000000000119021"]}
+]

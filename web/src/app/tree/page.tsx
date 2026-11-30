@@ -401,7 +401,7 @@ function TreeView() {
           </Link>
         )}
       </StatusWindow>
-      {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.application?.project_id ?? s.startupPlan?.idea ?? "new"}`} />}
+      {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.project_id ?? "new"}`} />}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className={`relative flex ${view !== "steps" || focusLayout ? "h-[760px]" : "h-auto"} min-w-0 flex-col overflow-hidden rounded-lg border-2 border-edge bg-panel`}>

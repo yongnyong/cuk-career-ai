@@ -60,6 +60,15 @@ def test_changed_profile_and_missing_material_are_visible_without_invented_metri
             ApplicationRequest(revision=0, action="save", **payload)
 
 
+def test_idea_only_draft_does_not_emit_blank_customer_claim():
+    plan = StartupPlan(idea="대학생 진로 서비스")
+    plan = apply_request(plan, ApplicationRequest(revision=0, action="generate"))
+    assert plan.application.fields['overview'].value == '대학생 진로 서비스'
+    assert plan.application.fields['problem'].status == 'missing'
+    empty = apply_request(StartupPlan(), ApplicationRequest(revision=0, action="generate"))
+    assert empty.application.fields['overview'].status == 'missing'
+
+
 def test_route_revision_conflict_and_owner_state():
     from types import SimpleNamespace
     from app.assistant.router import make_router

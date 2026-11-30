@@ -147,13 +147,14 @@ export interface OpportunityEvidence {
   basis?: "metadata" | "source";
 }
 export interface OpportunitySearchResult {
-  query: string; mode: "keyword" | "hybrid" | "keyword_fallback"; indexVersion: string;
+  query: string; mode: "keyword" | "semantic" | "hybrid" | "keyword_fallback"; indexVersion: string;
   total: number; nextOffset: number | null;
   hits: { postingId: string; version: number; score: number; evidence: OpportunityEvidence[] }[];
 }
 export interface OpportunityExplanation {
   query: string; mode: string;
-  items: { postingId: string; related: OpportunityEvidence[]; checks: OpportunityEvidence[] }[];
+  items: { postingId: string; related: OpportunityEvidence[]; checks: OpportunityEvidence[];
+    status?: "supported" | "insufficient" | "stale"; reason?: string | null }[];
 }
 
 export type Verdict = "pass" | "fail" | "check";
@@ -262,6 +263,8 @@ export interface ChatAnswer {
 }
 
 export interface StartupPlan {
+  project_id?: string;
+  goal_id?: string;
   application?: {
     template_id: "cuk-global-2026"; source_url: string; project_id: string; goal_id: string; feedback: string;
     fields: Partial<Record<"name" | "overview" | "problem", {

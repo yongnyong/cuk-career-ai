@@ -1,0 +1,2108 @@
+[
+  {
+    "case": "ai-01",
+    "posting_id": "hist-1aedbad7fcde9fb5ce31",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 0,
+    "title": "Java 개발자 신입/경력 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50413585"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-9c1d3cbeafefebb0e83e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 2,
+    "title": "[ASM/외국계반도체]신입 Software 개발자  다수 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50422198"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-d0e7f5169046f19d8296",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 4,
+    "title": "[코스닥상장사] (주)브이씨  Front-End 개발자 채용(신입)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50424860"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-ef872a712d0d81d87f1c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 6,
+    "title": "안드로이드 개발자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50245830"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-16f8a59e4c2fd2dfcab8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 8,
+    "title": "클라이언트(flutter) 개발자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50375872"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-supp-gangnamunni-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 11,
+    "title": "강남언니 AI Research Engineer · Agent Evaluation 인턴",
+    "source_urls": [
+      "https://tailf.teamgrit.co/p/4995/"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 15,
+    "title": "2027 NAVER 동계 인턴십 Product · AI 에이전트 평가 과제",
+    "source_urls": [
+      "https://recruit.navercorp.com/rcrt/view.do?annoId=30005630&lang=en"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-99302a3f382a59fdbd1d",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 18,
+    "title": "생성형 모델 Research Engineer (Post-training) (신입/경력)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50430267"
+    ]
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-6feb111596dbcf9f1c6b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 23,
+    "title": "[신입] 정시퇴근/자유로운 연차사용, 평가분석팀 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50432151"
+    ]
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-9b9baddfd38db3750f37",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 33,
+    "title": "법원관련 업무 및 전산입력 업무 담당자 모집 [신입]",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50413368"
+    ]
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-a4fdac9ae03fc94dab81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 34,
+    "title": "[서울사업본부]  CS담당자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50217136"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 40,
+    "title": "2027 NAVER 동계 인턴십 Product · AI 에이전트 평가 과제",
+    "source_urls": [
+      "https://recruit.navercorp.com/rcrt/view.do?annoId=30005630&lang=en"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-gangnamunni-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 41,
+    "title": "강남언니 AI Research Engineer · Agent Evaluation 인턴",
+    "source_urls": [
+      "https://tailf.teamgrit.co/p/4995/"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 45,
+    "title": "[NC AI X 미래융합교육원] 커스텀 LLMㆍRAG 기반 AI 어플리케이션 개발자 과정",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50385305"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-166dd5a82b9cbdca689a",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 46,
+    "title": "LLM Research Engineer (Post-training) (신입/경력)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50430232"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-31c630b9af996b4c4b17",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 47,
+    "title": "LLM Research Engineer (Pre-training) (신입/경력)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50429677"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-601fd80cc3a8ab304669",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 48,
+    "title": "푸드플래닛 (신제품 개발·품질 / 생산운영 / 구매 / 품질(항균)) 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50421244"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-wins-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 49,
+    "title": "윈스테크넷 상반기 인턴 · AI 평가·검증",
+    "source_urls": [
+      "https://jobs.pathsdog.com/jobs/5054-%EC%9C%88%EC%8A%A4%ED%85%8C%ED%81%AC%EB%84%B7-2027%EB%85%84-%EC%83%81%EB%B0%98%EA%B8%B0-%EC%9D%B8%ED%84%B4-ai%ED%8F%89%EA%B0%80-%EA%B2%80%EC%A6%9D-ax%EA%B0%9C%EB%B0%9C"
+    ]
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-fe5ae55467409d6c5f66",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 50,
+    "title": "[AI Research Div.] Postdoctoral Researcher - LLMs (계약직)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50432933"
+    ]
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 53,
+    "title": "[켄뷰코리아] HCP Marketing Assistant 채용",
+    "source_urls": [
+      "https://career.catholic.ac.kr/Recruit/RecruitView.aspx?rcdx=C16W8Zgy8VyIumuirBqyPXa6ciQ6SvYJdQr04ebXGE2&modalChk=Y"
+    ]
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 55,
+    "title": "[NC AI X 미래융합교육원] 커스텀 LLMㆍRAG 기반 AI 어플리케이션 개발자 과정",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50385305"
+    ]
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-2391a3976adefc505d6c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 56,
+    "title": "식품안전정보원 2026년 제3차 기간제 직원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50364950"
+    ]
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-07519cd104aa5c22b6cb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 58,
+    "title": "주차관제 시스템 마케팅",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50099835"
+    ]
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-3a555a978193c15f8b61",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 71,
+    "title": "정부과제 담당자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50357465"
+    ]
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-63f45e4c2a74de6d12ea",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 76,
+    "title": "이차전지 머신비전 SW 소프트웨어 개발자(C++/MFC) 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50412632"
+    ]
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-2ac9608ed2da5df1dbf4",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 77,
+    "title": "(주)그림 머신비전 검사장비 기구설계 담당자 채용[신입/경력]",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50418609"
+    ]
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-39481efa4fcb9cc60795",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 78,
+    "title": "[연구개발본부] 보안 위협 분석 및 AI 기반 탐지 기술 연구·개발 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50423628"
+    ]
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-5019ebff71a9319654a8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 79,
+    "title": "이미지 콘텐츠 디자이너 - 신입",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50282230"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-07519cd104aa5c22b6cb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 93,
+    "title": "주차관제 시스템 마케팅",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50099835"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-1a588ce5ee1c91619bdf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 97,
+    "title": "(주)트리온컴퍼니 자동화물류 시스템 엔지니어 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50364912"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-388b5c8e031bb4cf0e81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 98,
+    "title": "기술엔지니어 (자동차 동력계 시스템 설치)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50348749"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-4ac2cbcc72ef975c1c17",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 99,
+    "title": "시스템 기획 및 운영 담당자 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50375306"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-a667f31c64b7787030a4",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 100,
+    "title": "[무브인터렉티브] 시스템 엔지니어 신입/경력 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50400189"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-d41b905cfa5f32a19f8b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 101,
+    "title": "소변 화학 분석 시스템 담당 주니어 연구원",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50359900"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 103,
+    "title": "2027 NAVER 동계 인턴십 Product · AI 에이전트 평가 과제",
+    "source_urls": [
+      "https://recruit.navercorp.com/rcrt/view.do?annoId=30005630&lang=en"
+    ]
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 111,
+    "title": "[NC AI X 미래융합교육원] 커스텀 LLMㆍRAG 기반 AI 어플리케이션 개발자 과정",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50385305"
+    ]
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-9fd7ed248470741a14ce",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 114,
+    "title": "홀 서빙 매니저 신입 정직원",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50254217"
+    ]
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-3462bb9de149e1ca0d0e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 116,
+    "title": "로봇설치(서빙/물류) 및 유지보수 (서울)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50275329"
+    ]
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-ee70bb10d7658da319f6",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 119,
+    "title": "[홀서버,양식,서빙]붓처스컷 광화문점 홀파트 직원 채용(신입,경력)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50286756"
+    ]
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-e9474e5357091dffaa16",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 129,
+    "title": "Salesforce 마케팅 자동화 솔루션 운영",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50331794"
+    ]
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-00e0a554bb07e287b4b5",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 134,
+    "title": "[군산사업부문] 수시채용 (사업지원팀/계약직)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50391369"
+    ]
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-32c391fed61f021db90e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 139,
+    "title": "가스분석기 LAB엔지니어",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50382586"
+    ]
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-9a9adab607316c4eecc7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 140,
+    "title": "가스분석기 CS엔지니어",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50387813"
+    ]
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-6d662913725e8469c96e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 152,
+    "title": "[홈페이지 지원] [복지우수기업] 부서별 채용 공고 / 수시면접&채용시 마감",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50383107"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 154,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-0e82c3d28de83181199a",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 160,
+    "title": "[정규직/주간] 탑립동 라인ENG 관리 정규직사원모집 (전기관련 전공자)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50406080"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-0faaf7582281be186f62",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 161,
+    "title": "인사총무 및 비서 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50402108"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-30c1e8757b55ff704da9",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 162,
+    "title": "전선유통업 영업외 물류/배송 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50423228"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-558331f5553208d2fc2c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 163,
+    "title": "일본 지역 해외영업 담당자 채용 (반도체 IC 및 전자부품)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50399947"
+    ]
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-b8459c085c29fb4eaf51",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 174,
+    "title": "부설연구소(기계) 제품설계 연구원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50403363"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 198,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 199,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414207"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 200,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414300"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 201,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 202,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3245c487aa01296a0d73",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 204,
+    "title": "고객센터 기술 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414188"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-be9b19d6822b986ff37b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 205,
+    "title": "[수원성빈센트병원] 예약 상담사 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50424131"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-68f17532e13db13cfe29",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 207,
+    "title": "[부평역]농협은행 인바운드 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50412449"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-8420b8686fdcb85bf204",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 210,
+    "title": "[업비트] 12월 가상자산거래소 CS팀 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50421688"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-ade3cbd7e46117f3cc6e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 215,
+    "title": "린나이코리아(주) 장애인 채용 (기간제) - 상담사",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50395931"
+    ]
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3895b15aa2502bb5d7cc",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 216,
+    "title": "[290만이상/난이도下] 케이카캐피탈 초기미납금액 관련 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50426732"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 217,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414207"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 218,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414300"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 219,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 221,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 223,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 226,
+    "title": "[켄뷰코리아] HCP Marketing Assistant 채용",
+    "source_urls": [
+      "https://career.catholic.ac.kr/Recruit/RecruitView.aspx?rcdx=C16W8Zgy8VyIumuirBqyPXa6ciQ6SvYJdQr04ebXGE2&modalChk=Y"
+    ]
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-174482e7739aa62dd758",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 233,
+    "title": "[플레이오]Account Manager(국내)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50288013"
+    ]
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 238,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 239,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 240,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-99982728232b438e031e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 245,
+    "title": "[자율복장] 연애상담 자신있는 분 사무직 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50416406"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 250,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 251,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-7a16d5ecfb88f38a7f07",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 255,
+    "title": "[삼성화재애니카손사] 엑셀 업무 보조",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50418517"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-seoul-daycare-202609",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 256,
+    "title": "2026 보조·연장전담교사 모집",
+    "source_urls": [
+      "https://www.seoul.go.kr/news/news_employ.do?nttNo=465147"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 257,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-a4fdac9ae03fc94dab81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 259,
+    "title": "[서울사업본부]  CS담당자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50217136"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-8302f13f0b543203c227",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 262,
+    "title": "고등 입시 서비스 데이터 분석 및 개발 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414213"
+    ]
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-aeff831a3ae107665fa8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 263,
+    "title": "CX팀 플랫폼  CS담당자",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50217111"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-companion-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 268,
+    "title": "서울시청소년상담복지센터 시간제청소년동반자 공개채용",
+    "source_urls": [
+      "https://www.teen1318.or.kr/bbs_shop/read.htm?board_code=board7&idx=1744175"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-b0d4132456399ca7676c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 269,
+    "title": "청소년지도자 채용 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50421937"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-eunpyeong-counsel-202609",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 270,
+    "title": "은평구청소년상담복지센터 전문상담사 채용",
+    "source_urls": [
+      "https://www.ep1318.or.kr/bbs/board.php?bo_table=notice&wr_id=266"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-cyber-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 271,
+    "title": "서울시청소년상담복지센터 사이버상담원 공개채용",
+    "source_urls": [
+      "https://www.teen1318.or.kr/bbs_shop/read.htm?board_code=board7&idx=1744734"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-1388-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 273,
+    "title": "서울시청소년상담복지센터 1388 전화상담원 공개채용",
+    "source_urls": [
+      "https://www.teen1318.or.kr/bbs_shop/read.htm?board_code=board7&idx=1744714"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-3245c487aa01296a0d73",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 274,
+    "title": "고객센터 기술 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414188"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-be9b19d6822b986ff37b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 275,
+    "title": "[수원성빈센트병원] 예약 상담사 모집",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50424131"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-68f17532e13db13cfe29",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 277,
+    "title": "[부평역]농협은행 인바운드 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50412449"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 280,
+    "title": "2026-12 유아특수교사·상담전문요원",
+    "source_urls": [
+      "https://chungbuk.childcare.go.kr/ccef/community/common/DownloadBoardFile.jsp?ATCHMNFLSEQ=3&BBSGB=47&BID=214279"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 286,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-80f9304c738518f857cd",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 288,
+    "title": "[KT구로/직무선택] 세일즈 or 해지방어 정규직 상담사 채용/인센최고",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50394893"
+    ]
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-3895b15aa2502bb5d7cc",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 289,
+    "title": "[290만이상/난이도下] 케이카캐피탈 초기미납금액 관련 상담사 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50426732"
+    ]
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-948697f8de9d3eb8b8c7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 292,
+    "title": "[토스] UX Researcher",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50431180"
+    ]
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 293,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-87014a32396637c1b18e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 294,
+    "title": "[토스] Global UX Researcher",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50431213"
+    ]
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-508d0c11c9024c2f3381",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 302,
+    "title": "[토스] User Interview Assistant",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50399079"
+    ]
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-3030ebb28bef43947137",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 303,
+    "title": "IP 콘텐츠 마케터(YouTube PD)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50337038"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 305,
+    "title": "2026-12 유아특수교사·상담전문요원",
+    "source_urls": [
+      "https://chungbuk.childcare.go.kr/ccef/community/common/DownloadBoardFile.jsp?ATCHMNFLSEQ=3&BBSGB=47&BID=214279"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 308,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414207"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 309,
+    "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50414300"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 310,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 312,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-c254670e0e917e9aff44",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 314,
+    "title": "[삼광의료재단] 임상병리사(조직병리) 계약직 수시채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50420865"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-asan-nurse-2027extra",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 320,
+    "title": "2027 신입 간호사 추가채용",
+    "source_urls": [
+      "https://grad.joongbu.ac.kr/board.es?act=view&bid=0025&list_no=358858&mid=a10504050000"
+    ]
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 324,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 328,
+    "title": "한국리서치 UX부문 인턴 연구원 채용",
+    "source_urls": [
+      "https://job.seoultech.ac.kr/employment/general?do=view&idx=3467"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 329,
+    "title": "이음심리상담연구소 인턴 모집",
+    "source_urls": [
+      "https://psychology.chungbuk.ac.kr/post/1690"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 330,
+    "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 333,
+    "title": "2026-12 유아특수교사·상담전문요원",
+    "source_urls": [
+      "https://chungbuk.childcare.go.kr/ccef/community/common/DownloadBoardFile.jsp?ATCHMNFLSEQ=3&BBSGB=47&BID=214279"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-eunpyeong-counsel-202609",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 336,
+    "title": "은평구청소년상담복지센터 전문상담사 채용",
+    "source_urls": [
+      "https://www.ep1318.or.kr/bbs/board.php?bo_table=notice&wr_id=266"
+    ]
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-seoul-1388-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 338,
+    "title": "서울시청소년상담복지센터 1388 전화상담원 공개채용",
+    "source_urls": [
+      "https://www.teen1318.or.kr/bbs_shop/read.htm?board_code=board7&idx=1744714"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-36d7032d616d2c65d55e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 343,
+    "title": "의료기기 영업관리",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50287197"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-2ad87fb2f48025966c30",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 344,
+    "title": "[Headspa7] 홈쇼핑(신입) / 이커머스 온라인(신입/경력) 각 분야 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50246702"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-eb2afac63447ad1feabb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 345,
+    "title": "㈜휴스틸 신입 및 경력사원 수시채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50370159"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-093ae3ab6b2e3fd58451",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 346,
+    "title": "[에셋플러스자산운용] 2026년도 하반기 리서치 직무 신입 직원 및 마케팅ㆍ준법감시 직무 경력직원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50361049"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-1b173610892029478df7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 348,
+    "title": "식품원료 기술영업",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50353111"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-8c72d718e3cce398ce9e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 349,
+    "title": "[조광페인트(주)/음성] IT 직무 신입 및 경력사원 채용",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50424590"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-83cb364570f09f0c04f6",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 353,
+    "title": "인바운드 상담원 모집 신입/경력",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50372297"
+    ]
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-bfe8bb33df6755df6b0e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 360,
+    "title": "[아정당] 임원 비서 (부산)",
+    "source_urls": [
+      "https://www.jobkorea.co.kr/Recruit/GI_Read/50412166"
+    ]
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 396,
+    "title": "2026년 하반기 K-Global 창업멘토링 지원사업 참여 멘티(28기) 모집 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000760264&fileSn=0",
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123273"
+    ]
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-176286",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 407,
+    "title": "민간기업 분야 우수인재 특별귀화 추천 신청 모집 공고 (Announcement on the Call for Applications for Recommendation for Special Naturalization of Outstanding Private-Sector Talent)",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176286"
+    ]
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 422,
+    "title": "2026년 경기도 동부권역 창업가 모집 공고(지역 가치 창업가 육성 지원사업)",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000756645&fileSn=0"
+    ]
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 431,
+    "title": "2026년 경기도 동부권역 창업가 모집 공고(지역 가치 창업가 육성 지원사업)",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000756644&fileSn=0",
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000756645&fileSn=0",
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122308"
+    ]
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179773",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 434,
+    "title": "공공임대주택 상가 활용 청년창업공간 입주기업 모집 공고",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179773"
+    ]
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179869",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 438,
+    "title": "[창업] 창업가를 위한 온라인 마케팅&브랜딩 정복하기",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179869"
+    ]
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 465,
+    "title": "[인천] 2026년 시제품 제작터 지원 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123352"
+    ]
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179875",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 466,
+    "title": "2026년 3차 서울 AI 허브 신규 입주기업 모집",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179875"
+    ]
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179886",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 475,
+    "title": "서울디자인런 2026 - 돈 없이도 줄 세우는 브랜드의 비밀",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179886"
+    ]
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-cuk-277825",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 476,
+    "title": "[모집] 2026 CUK AI Startup Challenge 「AI 융합 창업경진대회」 참가자 모집 안내",
+    "source_urls": [
+      "https://business.catholic.ac.kr/business/community/notice.do?mode=view&articleNo=277825"
+    ]
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179851",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 477,
+    "title": "[강동구 청년해냄센터] 입주기업 모집",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179851"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-175783",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 484,
+    "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175783"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179866",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 485,
+    "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179803",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 486,
+    "title": "「2026 벤처브릿지 오픈이노베이션」 1회차(AI, 미래 모빌리티) 참가 기업 모집의 건_모집 기한 연장",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179803"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000119021",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 487,
+    "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119021"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179835",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 488,
+    "title": "예비, 초기 창업자가 반드시 알아야 할 스타트업 마케팅 방법론 - 제11차 DDM 벤처스타트업 아카데미",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179835"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 489,
+    "title": "2026년 경기도 동부권역 창업가 모집 공고(지역 가치 창업가 육성 지원사업)",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000756645&fileSn=0",
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122308"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 490,
+    "title": "2026년 하반기 K-Global 창업멘토링 지원사업 참여 멘티(28기) 모집 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000760264&fileSn=0",
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123273"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-cuk-276113",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 491,
+    "title": "★★ 2026년 가톨릭대학교 창업보육센터 입주기업 모집 공고 ★★",
+    "source_urls": [
+      "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=276113"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 492,
+    "title": "2026년 예술분야 예비창업 프로그램 참여자 모집 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000124885",
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000766757&fileSn=0"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-177328",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 495,
+    "title": "2026년 스타트업 원스톱 지원센터 참여기업 모집공고",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177328"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-176076",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 496,
+    "title": "2026년 팁스(TIPS) 창업기업 지원계획 수정 공고",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176076"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 498,
+    "title": "성남창업센터(킨스타워) 신규 입주기업 추가 모집공고",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179885"
+    ]
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 499,
+    "title": "[인천] 2026년 시제품 제작터 지원 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000123352"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179803",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 501,
+    "title": "「2026 벤처브릿지 오픈이노베이션」 1회차(AI, 미래 모빌리티) 참가 기업 모집의 건_모집 기한 연장",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179803"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-cuk-276113",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 503,
+    "title": "★★ 2026년 가톨릭대학교 창업보육센터 입주기업 모집 공고 ★★",
+    "source_urls": [
+      "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=276113"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179873",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 504,
+    "title": "2026 서울창업허브 공덕 12월 허브아워 - 투자, 유통, 브랜드",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179873"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000119859",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 507,
+    "title": "2026년 2차 예비창업패키지 예비창업자 모집 수정 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000748111&fileSn=1"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 509,
+    "title": "2026년 예술분야 예비창업 프로그램 참여자 모집 공고",
+    "source_urls": [
+      "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000766757&fileSn=0"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179851",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 512,
+    "title": "[강동구 청년해냄센터] 입주기업 모집",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179851"
+    ]
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-176938",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 513,
+    "title": "2026년 스타트업 법률지원사업 참여기업 모집공고(수정)",
+    "source_urls": [
+      "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176938"
+    ]
+  }
+]

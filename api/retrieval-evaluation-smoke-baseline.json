@@ -1,0 +1,545 @@
+{
+  "note": "Six smoke queries, partially judged relevance; not exhaustive precision or production acceptance.",
+  "coverage": {
+    "embedded": 13474,
+    "total": 13474
+  },
+  "results": [
+    {
+      "case": "ai-direct",
+      "mode": "keyword",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.922,
+      "hits": [
+        {
+          "id": "hist-8630ff5408caf161603d",
+          "title": "㈜선일다이파스 2027년 정기 공채사원 모집"
+        },
+        {
+          "id": "hist-9e9e05dfbdb4545e3bdb",
+          "title": "ATOONin 임원 실무비서"
+        },
+        {
+          "id": "hist-6feb111596dbcf9f1c6b",
+          "title": "[신입] 정시퇴근/자유로운 연차사용, 평가분석팀 채용"
+        },
+        {
+          "id": "hist-2ad87fb2f48025966c30",
+          "title": "[Headspa7] 홈쇼핑(신입) / 이커머스 온라인(신입/경력) 각 분야 채용"
+        },
+        {
+          "id": "hist-15de64f674606ac7c58f",
+          "title": "강남지점 차량평가사 신입 채용[케이카 K Car]"
+        }
+      ]
+    },
+    {
+      "case": "ai-direct",
+      "mode": "semantic",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 17.797,
+      "hits": [
+        {
+          "id": "hist-43442aea339292f294db",
+          "title": "AI 연구 개발 엔지니어 (신입 무관)"
+        },
+        {
+          "id": "hist-supp-gangnamunni-eval-202611",
+          "title": "강남언니 AI Research Engineer · Agent Evaluation 인턴"
+        },
+        {
+          "id": "hist-supp-naver-product-202611",
+          "title": "2027 NAVER 동계 인턴십 Product · AI 에이전트 평가 과제"
+        },
+        {
+          "id": "hist-b88cb0d1bf106aaa7664",
+          "title": "[판교IT 상장사] AI 개발 (병특, 전문연구요원 석사)"
+        },
+        {
+          "id": "hist-85ab00f527b56b360128",
+          "title": "AI Engineer (체험형 인턴)"
+        }
+      ]
+    },
+    {
+      "case": "ai-direct",
+      "mode": "hybrid",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.5,
+      "hits": [
+        {
+          "id": "hist-supp-naver-product-202611",
+          "title": "2027 NAVER 동계 인턴십 Product · AI 에이전트 평가 과제"
+        },
+        {
+          "id": "hist-supp-gangnamunni-eval-202611",
+          "title": "강남언니 AI Research Engineer · Agent Evaluation 인턴"
+        },
+        {
+          "id": "hist-f97c79096e87aae44441",
+          "title": "[NICE피앤아이] 2026년 4분기 공개채용(신입/경력)"
+        },
+        {
+          "id": "hist-supp-wins-eval-202611",
+          "title": "윈스테크넷 상반기 인턴 · AI 평가·검증"
+        },
+        {
+          "id": "hist-6feb111596dbcf9f1c6b",
+          "title": "[신입] 정시퇴근/자유로운 연차사용, 평가분석팀 채용"
+        }
+      ]
+    },
+    {
+      "case": "ai-paraphrase",
+      "mode": "keyword",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.578,
+      "hits": [
+        {
+          "id": "hist-86ace4a67b3363d2d76a",
+          "title": "제품 A/S 엔지니어 (물류지원)"
+        },
+        {
+          "id": "hist-20324cb4122ca1875b4b",
+          "title": "[엠아이큐브솔루션] AI 엔지니어 채용"
+        },
+        {
+          "id": "hist-f7f283db247b770b855f",
+          "title": "Physical AI 엔지니어"
+        },
+        {
+          "id": "hist-b63f153c83fedbf9f95b",
+          "title": "[매쓰프로] 멀티모달 AI 엔지니어 채용"
+        },
+        {
+          "id": "hist-1fbcd458b99b07d05261",
+          "title": "Edge AI 최적화 엔지니어(모빌리티)"
+        }
+      ]
+    },
+    {
+      "case": "ai-paraphrase",
+      "mode": "semantic",
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "seconds": 0.656,
+      "hits": [
+        {
+          "id": "hist-96caed3498d5f937582c",
+          "title": "AI Product Engineer"
+        },
+        {
+          "id": "hist-43442aea339292f294db",
+          "title": "AI 연구 개발 엔지니어 (신입 무관)"
+        },
+        {
+          "id": "hist-da46c69502e546fae117",
+          "title": "생성형 AI/World Model 엔지니어"
+        },
+        {
+          "id": "hist-e19bbf532033ea0c88a3",
+          "title": "AI 사업부 신입/경력 엔지니어"
+        },
+        {
+          "id": "hist-f7f283db247b770b855f",
+          "title": "Physical AI 엔지니어"
+        }
+      ]
+    },
+    {
+      "case": "ai-paraphrase",
+      "mode": "hybrid",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.641,
+      "hits": [
+        {
+          "id": "hist-f7f283db247b770b855f",
+          "title": "Physical AI 엔지니어"
+        },
+        {
+          "id": "hist-da46c69502e546fae117",
+          "title": "생성형 AI/World Model 엔지니어"
+        },
+        {
+          "id": "hist-43442aea339292f294db",
+          "title": "AI 연구 개발 엔지니어 (신입 무관)"
+        },
+        {
+          "id": "hist-e19bbf532033ea0c88a3",
+          "title": "AI 사업부 신입/경력 엔지니어"
+        },
+        {
+          "id": "hist-5bce83c010a8bd58746e",
+          "title": "[재택근무] Agentic Coding 개발자 및 AI 엔지니어 채용"
+        }
+      ]
+    },
+    {
+      "case": "psych-direct",
+      "mode": "keyword",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.625,
+      "hits": [
+        {
+          "id": "hist-0fe558086d13e447699c",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용"
+        },
+        {
+          "id": "hist-3e35792d7251c54b416e",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)"
+        },
+        {
+          "id": "hist-supp-hrc-ux-202608",
+          "title": "한국리서치 UX부문 인턴 연구원 채용"
+        },
+        {
+          "id": "hist-supp-pbcg-202611",
+          "title": "이음심리상담연구소 인턴 모집"
+        },
+        {
+          "id": "hist-9fb13857c06f0c0562d0",
+          "title": "CX/CS 매니저"
+        }
+      ]
+    },
+    {
+      "case": "psych-direct",
+      "mode": "semantic",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "seconds": 0.64,
+      "hits": [
+        {
+          "id": "hist-95fe85d845488aac2936",
+          "title": "연애컨설턴트 신입/경력"
+        },
+        {
+          "id": "hist-d56806e893c918defc13",
+          "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)"
+        },
+        {
+          "id": "hist-9fb13857c06f0c0562d0",
+          "title": "CX/CS 매니저"
+        },
+        {
+          "id": "hist-supp-pbcg-202611",
+          "title": "이음심리상담연구소 인턴 모집"
+        },
+        {
+          "id": "hist-8420b8686fdcb85bf204",
+          "title": "[업비트] 12월 가상자산거래소 CS팀 모집"
+        }
+      ]
+    },
+    {
+      "case": "psych-direct",
+      "mode": "hybrid",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "seconds": 0.625,
+      "hits": [
+        {
+          "id": "hist-0fe558086d13e447699c",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용"
+        },
+        {
+          "id": "hist-3e35792d7251c54b416e",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)"
+        },
+        {
+          "id": "hist-d56806e893c918defc13",
+          "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)"
+        },
+        {
+          "id": "hist-9fb13857c06f0c0562d0",
+          "title": "CX/CS 매니저"
+        },
+        {
+          "id": "hist-supp-pbcg-202611",
+          "title": "이음심리상담연구소 인턴 모집"
+        }
+      ]
+    },
+    {
+      "case": "psych-paraphrase",
+      "mode": "keyword",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.438,
+      "hits": [
+        {
+          "id": "hist-d840345d57755366ccef",
+          "title": "연애 코디네이터(CX)"
+        },
+        {
+          "id": "hist-0fe558086d13e447699c",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용"
+        },
+        {
+          "id": "hist-3e35792d7251c54b416e",
+          "title": "마케팅/여론조사 사업본부 인턴 연구원 채용(UX 부문)"
+        },
+        {
+          "id": "hist-supp-hrc-ux-202608",
+          "title": "한국리서치 UX부문 인턴 연구원 채용"
+        },
+        {
+          "id": "hist-supp-pbcg-202611",
+          "title": "이음심리상담연구소 인턴 모집"
+        }
+      ]
+    },
+    {
+      "case": "psych-paraphrase",
+      "mode": "semantic",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "seconds": 0.844,
+      "hits": [
+        {
+          "id": "hist-95fe85d845488aac2936",
+          "title": "연애컨설턴트 신입/경력"
+        },
+        {
+          "id": "hist-d56806e893c918defc13",
+          "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)"
+        },
+        {
+          "id": "hist-d840345d57755366ccef",
+          "title": "연애 코디네이터(CX)"
+        },
+        {
+          "id": "hist-99982728232b438e031e",
+          "title": "[자율복장] 연애상담 자신있는 분 사무직 채용"
+        },
+        {
+          "id": "hist-9fb13857c06f0c0562d0",
+          "title": "CX/CS 매니저"
+        }
+      ]
+    },
+    {
+      "case": "psych-paraphrase",
+      "mode": "hybrid",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "seconds": 0.437,
+      "hits": [
+        {
+          "id": "hist-d840345d57755366ccef",
+          "title": "연애 코디네이터(CX)"
+        },
+        {
+          "id": "hist-d56806e893c918defc13",
+          "title": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)"
+        },
+        {
+          "id": "hist-9fb13857c06f0c0562d0",
+          "title": "CX/CS 매니저"
+        },
+        {
+          "id": "hist-supp-pbcg-202611",
+          "title": "이음심리상담연구소 인턴 모집"
+        },
+        {
+          "id": "hist-95fe85d845488aac2936",
+          "title": "연애컨설턴트 신입/경력"
+        }
+      ]
+    },
+    {
+      "case": "startup-direct",
+      "mode": "keyword",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "seconds": 0.578,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000123352",
+          "title": "[인천] 2026년 시제품 제작터 지원 공고"
+        },
+        {
+          "id": "startup-kstartup-179839",
+          "title": "2027년 상반기 경기도여성창업보육센터 입주기업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000119021",
+          "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고"
+        },
+        {
+          "id": "startup-cuk-276869",
+          "title": "「2026 CUK AI Startup Challenge – AI 융합 해커톤」 참가자 모집"
+        }
+      ]
+    },
+    {
+      "case": "startup-direct",
+      "mode": "semantic",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "seconds": 0.875,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000123352",
+          "title": "[인천] 2026년 시제품 제작터 지원 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000119021",
+          "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고"
+        },
+        {
+          "id": "startup-kstartup-179839",
+          "title": "2027년 상반기 경기도여성창업보육센터 입주기업 모집 공고"
+        },
+        {
+          "id": "startup-kstartup-177328",
+          "title": "2026년 스타트업 원스톱 지원센터 참여기업 모집공고"
+        }
+      ]
+    },
+    {
+      "case": "startup-direct",
+      "mode": "hybrid",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "seconds": 0.422,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000123352",
+          "title": "[인천] 2026년 시제품 제작터 지원 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000119021",
+          "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고"
+        },
+        {
+          "id": "startup-kstartup-179839",
+          "title": "2027년 상반기 경기도여성창업보육센터 입주기업 모집 공고"
+        },
+        {
+          "id": "startup-kstartup-177328",
+          "title": "2026년 스타트업 원스톱 지원센터 참여기업 모집공고"
+        }
+      ]
+    },
+    {
+      "case": "startup-paraphrase",
+      "mode": "keyword",
+      "hit_at_5": false,
+      "reciprocal_rank": 0,
+      "seconds": 0.563,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-kstartup-179851",
+          "title": "[강동구 청년해냄센터] 입주기업 모집"
+        },
+        {
+          "id": "startup-cuk-275912",
+          "title": "[CUK창업지원단] 2026학년도 창업동아리 모집 안내"
+        },
+        {
+          "id": "startup-kstartup-179856",
+          "title": "서부 경기문화창조허브 공간입주 18기 입주기업 모집"
+        },
+        {
+          "id": "startup-cuk-270315",
+          "title": "[창업지원팀] 2026학년도 창업동아리 모집 안내"
+        }
+      ]
+    },
+    {
+      "case": "startup-paraphrase",
+      "mode": "semantic",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "seconds": 0.656,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000123352",
+          "title": "[인천] 2026년 시제품 제작터 지원 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000119021",
+          "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000121634",
+          "title": "[경기] 용인시 2026년 창업 멘토링(1:1) 희망기업 모집 공고"
+        },
+        {
+          "id": "startup-kstartup-179886",
+          "title": "서울디자인런 2026 - 돈 없이도 줄 세우는 브랜드의 비밀"
+        }
+      ]
+    },
+    {
+      "case": "startup-paraphrase",
+      "mode": "hybrid",
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "seconds": 0.578,
+      "hits": [
+        {
+          "id": "startup-biz-PBLN_000000000120276",
+          "title": "[서울] 2026년 서울기후테크산업지원센터 시제품 제작지원 사업 모집 공고"
+        },
+        {
+          "id": "startup-biz-PBLN_000000000119021",
+          "title": "[경기] 2026 ICT 제조창업 시제품 제작 및 제품화 지원 모집공고"
+        },
+        {
+          "id": "startup-kstartup-179856",
+          "title": "서부 경기문화창조허브 공간입주 18기 입주기업 모집"
+        },
+        {
+          "id": "startup-cuk-270315",
+          "title": "[창업지원팀] 2026학년도 창업동아리 모집 안내"
+        },
+        {
+          "id": "startup-kstartup-179886",
+          "title": "서울디자인런 2026 - 돈 없이도 줄 세우는 브랜드의 비밀"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "keyword": {
+      "hit_at_5": 0.16666666666666666,
+      "mrr_at_5": 0.041666666666666664
+    },
+    "semantic": {
+      "hit_at_5": 0.8333333333333334,
+      "mrr_at_5": 0.47222222222222227
+    },
+    "hybrid": {
+      "hit_at_5": 0.6666666666666666,
+      "mrr_at_5": 0.27777777777777773
+    }
+  }
+}

@@ -63,8 +63,10 @@ def apply_request(plan, request):
             if key == "name":
                 value = plan.idea
             elif key == "overview":
-                value = f"{plan.idea}의 대상 고객은 {plan.customer}입니다."
-                if plan.artifacts and plan.artifacts not in ("없음", "없어요", "아직 없음"):
+                value = plan.idea.strip()
+                if value and plan.customer.strip():
+                    value += f"의 대상 고객은 {plan.customer}입니다."
+                if value and plan.artifacts and plan.artifacts not in ("없음", "없어요", "아직 없음"):
                     value += f" 팀이 등록한 현재 보유 결과물은 ‘{plan.artifacts}’입니다."
             else:
                 value = ("팀이 기록한 고객 피드백은 다음과 같습니다.\n" + application.feedback

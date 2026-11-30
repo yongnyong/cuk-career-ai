@@ -8,6 +8,22 @@ from app.assistant.service_data import MemoryAssistantStore
 from app.assistant.startup_plan import StartupPlan, update_plan
 
 
+def test_idea_only_user_can_request_partial_draft_through_api():
+    store = MemoryAssistantStore()
+    state = store.get_state('idea-only')
+    state.startup_plan = update_plan(StartupPlan(), {'idea': '대학생 진로 서비스'})
+    store.save_state('idea-only', state)
+    app = FastAPI()
+    app.include_router(make_router(lambda: SimpleNamespace(id='idea-only'), SimpleNamespace(store=store)))
+    with TestClient(app) as client:
+        before = client.get('/api/assistant/startup-plan').json()
+        result = client.post('/api/assistant/startup-application', json={'revision': before['revision'], 'action': 'generate'})
+        assert result.status_code == 200
+        fields = result.json()['plan']['application']['fields']
+        assert fields['overview']['value'] == '대학생 진로 서비스'
+        assert fields['problem']['status'] == 'missing'
+
+
 def test_two_teams_draft_feedback_manual_edit_goal_change_and_isolation():
     store = MemoryAssistantStore()
     identity = SimpleNamespace(id="alice")

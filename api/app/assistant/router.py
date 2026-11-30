@@ -66,6 +66,8 @@ class OpportunitySearchRequest(Contract):
 class OpportunityExplanationRequest(Contract):
     query: str = Field(max_length=600)
     posting_ids: list[Identifier] = Field(min_length=1, max_length=3)
+    index_version: str | None = Field(default=None, max_length=128)
+    focus: str = Field(default="", max_length=240)
 
 
 class _RateLimit:
@@ -134,7 +136,8 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         search = getattr(getattr(service, "data", None), "search", None)
         if search is None:
             raise HTTPException(503, "공고 근거를 읽지 못했어요.")
-        return explain(search, service.model, body.query, body.posting_ids)
+        return explain(search, service.model, body.query, body.posting_ids,
+                       index_version=body.index_version, focus=body.focus)
 
     from .startup_plan import PlanPatch, StartupPlan, select_opportunity, update_plan
     from .startup_application import ApplicationRequest, apply_request, application_view
@@ -152,8 +155,8 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         if state.revision != body.revision:
             raise Conflict("다른 창에서 변경됐어요. 최신 계획을 읽고 다시 적용해 주세요.")
         plan = state.startup_plan
-        if not plan or not plan.idea or not plan.customer or not plan.project_id:
-            raise HTTPException(422, "팀의 아이디어와 대상 고객을 먼저 등록해 주세요.")
+        if not plan or not plan.idea or not plan.project_id:
+            raise HTTPException(422, "팀의 아이디어를 먼저 등록해 주세요.")
         try:
             plan = apply_request(plan.model_copy(deep=True), body)
         except ValueError as error:

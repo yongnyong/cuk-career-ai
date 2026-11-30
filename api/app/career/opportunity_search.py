@@ -230,7 +230,9 @@ class OpportunitySearch:
             self.seen = seen
             return list(self.sections), dict(self.postings)
 
-    def index_embeddings(self, batch_size=24):
+    def index_embeddings(self, batch_size=24, *, limit=None, progress=None):
+        if batch_size < 1 or (limit is not None and limit < 1):
+            raise ValueError("batch_size and limit must be positive")
         if not self.embeddings:
             raise EmbeddingUnavailable("GEMINI_API_KEY와 임베딩 모델을 설정하세요.")
         sections, _ = self.refresh()
@@ -239,9 +241,23 @@ class OpportunitySearch:
                         if row.embedding_model == self.embeddings.model
                         and row.embedding_dimensions == self.embeddings.dimensions and row.embedding}
         pending = [section for section in sections if section.id not in existing]
+        if hasattr(self.embeddings, "stored"):
+            existing = self.embeddings.stored({section.id for section in sections})
+            pending = [section for section in sections if section.id not in existing]
+        if limit is not None:
+            pending = pending[:limit]
+        if progress:
+            progress(0, len(pending))
         for start in range(0, len(pending), batch_size):
             batch = pending[start:start + batch_size]
             vectors = self.embeddings.embed([section.title + "\n" + section.quote for section in batch])
+            if len(vectors) != len(batch):
+                raise EmbeddingUnavailable("Embedding count mismatch")
+            if hasattr(self.embeddings, "save"):
+                self.embeddings.save([(section.id, vector) for section, vector in zip(batch, vectors)])
+                if progress:
+                    progress(min(start + batch_size, len(pending)), len(pending))
+                continue
             with self.sessions() as db, db.begin():
                 for section, vector in zip(batch, vectors):
                     row = db.get(SearchSection, section.id)
@@ -249,9 +265,14 @@ class OpportunitySearch:
                         row.embedding = vector
                         row.embedding_model = self.embeddings.model
                         row.embedding_dimensions = self.embeddings.dimensions
+            if progress:
+                progress(min(start + batch_size, len(pending)), len(pending))
         return len(pending)
 
-    def search(self, query, kind, *, offset=0, limit=100, focus=""):
+    def search(self, query, kind, *, offset=0, limit=100, focus="", retrieval=None, fusion=None):
+        retrieval = retrieval or getattr(self.embeddings, "default_retrieval", "hybrid")
+        if retrieval not in {"keyword", "semantic", "hybrid"}:
+            raise ValueError("Unknown retrieval mode")
         from ..assistant.privacy import redact
         query = redact(query).strip()[:600]
         sections, _ = self.refresh()
@@ -262,34 +283,60 @@ class OpportunitySearch:
             matching = {section.posting_id for section in sections
                         if any(word in section.quote.lower() for word in topic)}
             sections = [section for section in sections if section.posting_id in matching]
-        lexical = keyword_scores(sections, query)
+        lexical = keyword_scores(sections, query) if retrieval != "semantic" else {}
         ranks = [posting_ranks(sections, lexical)]
         semantic = {}
         mode = "keyword"
-        if self.embeddings and tokens(query):
+        if retrieval != "keyword" and self.embeddings and tokens(query):
             ids = {section.id for section in sections}
-            with self.sessions() as db:
-                vectors = [row for row in db.scalars(select(SearchSection).where(
-                    SearchSection.embedding_model == self.embeddings.model,
-                    SearchSection.embedding_dimensions == self.embeddings.dimensions)).all()
-                    if row.id in ids and row.embedding]
-            if vectors:
-                try:
-                    vector = self.embeddings.query(query)
-                    for row in vectors:
-                        if len(row.embedding) == len(vector):
-                            score = sum(a * b for a, b in zip(vector, row.embedding))
-                            if math.isfinite(score) and score >= .55:
-                                semantic[row.id] = score
-                    ranks.append(posting_ranks(sections, semantic))
-                    mode = "hybrid"
-                except EmbeddingUnavailable:
-                    mode = "keyword_fallback"
-        combined = defaultdict(float)
-        for ranking in ranks:
-            for rank, pid in enumerate(ranking, 1):
-                combined[pid] += 1 / (60 + rank)
-        ordered = sorted(combined, key=lambda pid: (-combined[pid], pid))
+            try:
+                if hasattr(self.embeddings, "scores"):
+                    semantic = self.embeddings.scores(ids, query)
+                    snapshot = getattr(self.embeddings, "matrix_snapshot", None)
+                    if snapshot is not None and not snapshot[1]:
+                        raise EmbeddingUnavailable("Empty local vector index")
+                    mode = "semantic" if retrieval == "semantic" else "hybrid"
+                else:
+                    with self.sessions() as db:
+                        vectors = [row for row in db.scalars(select(SearchSection).where(
+                            SearchSection.embedding_model == self.embeddings.model,
+                            SearchSection.embedding_dimensions == self.embeddings.dimensions)).all()
+                            if row.id in ids and row.embedding]
+                    if vectors:
+                        vector = self.embeddings.query(query)
+                        for row in vectors:
+                            if len(row.embedding) == len(vector):
+                                score = sum(a * b for a, b in zip(vector, row.embedding))
+                                if math.isfinite(score) and score >= getattr(self.embeddings, "min_similarity", .55):
+                                    semantic[row.id] = score
+                        mode = "semantic" if retrieval == "semantic" else "hybrid"
+                ranks.append(posting_ranks(sections, semantic))
+            except EmbeddingUnavailable:
+                lexical = keyword_scores(sections, query)
+                ranks = [posting_ranks(sections, lexical)]
+                semantic = {}
+                mode = "keyword_fallback"
+        from .retrieval_ranking import FusionConfig, fuse
+        if mode in {"hybrid", "semantic"}:
+            ordered, combined = fuse(ranks[0], ranks[1] if len(ranks) > 1 else [],
+                                     fusion or FusionConfig(candidate_limit=1000000))
+        else:
+            ordered, combined = fuse(ranks[0], [], FusionConfig(candidate_limit=1000000))
+        from .retrieval_ranking import explicit_credential_evidence, requested_credentials
+        exact = explicit_credential_evidence(query, sections)
+        if exact:
+            credential_ids = posting_ranks(sections, exact)
+            ordered = credential_ids + [pid for pid in ordered if pid not in set(credential_ids)]
+            # Keep returned scores consistent with the promoted order.
+            ceiling = max(combined.values(), default=0.)
+            for rank, pid in enumerate(credential_ids):
+                combined[pid] = ceiling + 1. / (rank + 1)
+            lexical.update(exact)
+        if len(requested_credentials(query)) == 1:
+            # Similarity cannot substitute SQL or a different certificate for an
+            # explicit SQLD request. No original match is a valid empty result.
+            exact_postings = {s.posting_id for s in sections if s.id in exact}
+            ordered = [pid for pid in ordered if pid in exact_postings]
         grouped = defaultdict(list)
         for section in sections:
             if section.id in lexical or section.id in semantic:
@@ -304,19 +351,20 @@ class OpportunitySearch:
         return dict(query=query, mode=mode, indexVersion=self.fingerprint, total=len(ordered),
                     nextOffset=end if end < len(ordered) else None, hits=hits)
 
-    def evidence(self, posting_ids, query):
+    def evidence(self, posting_ids, query, *, focus=""):
+        # Re-run the actual ranking path; never invent a separate keyword-only
+        # explanation for a semantic recommendation. Client IDs are only filters.
         sections, _ = self.refresh()
-        selected = [section for section in sections if section.posting_id in posting_ids]
-        scores = keyword_scores(selected, query)
-        result = []
-        for pid in posting_ids:
-            candidates = [section for section in selected if section.posting_id == pid]
-            matched = [section for section in candidates if scores.get(section.id, 0) > 0]
-            if matched:
-                candidates = matched
-            candidates.sort(key=lambda section: (-scores.get(section.id, 0), section.section_id))
-            result.extend(candidates[:3])
-        return result
+        wanted = set(posting_ids)
+        keys = set()
+        for kind in {section.kind for section in sections if section.posting_id in wanted}:
+            result = self.search(query, kind, limit=500, focus=focus)
+            for hit in result["hits"]:
+                if hit["postingId"] in wanted:
+                    keys.update((hit["postingId"], source["version"], source["sectionId"])
+                                for source in hit["evidence"])
+        return [section for section in sections
+                if (section.posting_id, section.version, section.section_id) in keys]
 
 
 def main():

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowUpRight, BellPlus, BellOff, CheckSquare, History, Square } from "lucide-react";
+import { ArrowUpRight, BellPlus, BellOff, CheckSquare, Square } from "lucide-react";
 import { RequireProfile } from "@/components/RequireProfile";
 import { ChatPanel } from "@/components/ChatPanel";
 import { ProcessView } from "@/components/ProcessView";
@@ -204,28 +204,6 @@ function Body() {
             <span className="text-xs text-slate-500">이동 버튼은 신청 완료로 기록하지 않아요{o.isVirtual && " · 가상 공고라 실제 신청처가 아니에요"}</span>
           </div>
         </div>
-
-        {o.versions.length > 1 && (
-          <div className="card p-5">
-            <h2 className="flex items-center gap-1.5 font-bold">
-              <History size={16} /> 변경 이력
-            </h2>
-            <ul className="mt-2 space-y-2 text-sm">
-              {[...o.versions].reverse().map((ver) => (
-                <li key={ver.version} className="rounded-lg bg-paper px-3 py-2">
-                  <b>버전 {ver.version}</b> <span className="text-xs text-slate-500">확인 {fmt(ver.checkedAt)}</span>
-                  {ver.changes?.map((c) => (
-                    <div key={c.field} className="mt-1">
-                      {c.field}: <span className="text-slate-400 line-through">{c.before}</span> →{" "}
-                      <span className="font-bold text-danger">{c.after}</span>
-                    </div>
-                  ))}
-                  {!ver.changes && <div className="text-xs text-slate-500">최초 등록</div>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <Link href="/opportunities" className="text-sm underline">
           ← 기회 목록

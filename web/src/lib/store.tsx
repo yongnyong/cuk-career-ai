@@ -128,7 +128,7 @@ const initial = (): State => ({
 interface Ctx extends State {
   recommendations: Recommendation[];
   preparationRecommendations: Recommendation[];
-  opportunitySearch: { query: string; status: "idle" | "loading" | "ready" | "fallback"; mode?: string };
+  opportunitySearch: { query: string; status: "idle" | "loading" | "ready" | "fallback"; mode?: string; indexVersion?: string; focus?: string };
   explainOpportunity: (id: string) => Promise<OpportunityExplanation | null>;
   ready: boolean; // 저장소 복원과 서버 세션 확인 완료 여부
   mode: "server" | "local";
@@ -350,7 +350,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const searchQuery = useMemo(() => profile ? opportunityQuery(profile, startupPlan) : "", [profile, startupPlan]);
   const searchFocus = profile && careerInterestOf(profile) === "startup" ? startupPlan?.goal ?? "" : "";
   const searchKey = useMemo(() => session && searchQuery ? JSON.stringify([session, searchQuery,
-    visible.map(o => [o.id, o.versions, o.sections])]) : "", [session, searchQuery, visible]);
+    searchFocus, visible.map(o => [o.id, o.versions, o.sections])]) : "", [session, searchQuery, searchFocus, visible]);
   const [searchSnapshot, setSearchSnapshot] = useState<{ key: string; result: OpportunitySearchResult | null }>();
   useEffect(() => {
     if (!ready || !searchKey) return;
@@ -395,12 +395,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     query: searchQuery,
     status: !searchKey ? "idle" : searchSnapshot?.key !== searchKey ? "loading" : searchResult ? "ready" : "fallback",
     mode: searchResult?.mode,
-  }), [searchQuery, searchKey, searchSnapshot, searchResult]);
+    indexVersion: searchResult?.indexVersion, focus: searchFocus,
+  }), [searchQuery, searchKey, searchSnapshot, searchResult, searchFocus]);
   const explainOpportunity = useCallback(async (id: string) => {
     const response = await call("/assistant/opportunity-explanation", "POST",
-      { query: searchQuery, postingIds: [id] }, session);
+      { query: searchQuery, postingIds: [id], indexVersion: searchResult?.indexVersion, focus: searchFocus }, session);
     return response?.ok ? response.data as OpportunityExplanation : null;
-  }, [searchQuery, session]);
+  }, [searchQuery, session, searchResult, searchFocus]);
   const signalRequest = useMemo(() => profile && careerInterestOf(profile) !== "startup" ? {
     asOf,
     profile: {

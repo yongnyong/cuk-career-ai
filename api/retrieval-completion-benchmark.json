@@ -1,0 +1,419 @@
+{
+  "scope": "isolated search function, not HTTP; employment only",
+  "startup": {
+    "status": "ready",
+    "startupSeconds": 17.441
+  },
+  "requests": 30,
+  "p50Seconds": 0.4819378999818582,
+  "p95Seconds": 0.6168932999717072,
+  "samplesSeconds": [
+    0.6168932999717072,
+    0.4203317000064999,
+    0.5334552999702282,
+    0.4231982000055723,
+    0.39919189998181537,
+    0.5735838999971747,
+    0.4328327000257559,
+    0.552044499956537,
+    0.5166882000048645,
+    0.5969820000464097,
+    0.49213099997723475,
+    0.5257104999618605,
+    0.47806309995939955,
+    0.5167619999847375,
+    0.5193314999924041,
+    0.6261582999723032,
+    0.5498481999966316,
+    0.5939080000389367,
+    0.45525920001091436,
+    0.4217637999681756,
+    0.48581270000431687,
+    0.49022879998665303,
+    0.4244974000030197,
+    0.4139028999488801,
+    0.4763919999822974,
+    0.43608000001404434,
+    0.4221467999741435,
+    0.4071274999878369,
+    0.40503640001406893,
+    0.40384980000089854
+  ],
+  "examples": [
+    {
+      "query": "SQLD 데이터 분석 목표0",
+      "mode": "semantic",
+      "hits": [
+        {
+          "postingId": "hist-98bf94b2de0005d8ed13",
+          "version": 2,
+          "score": 1.0163934426229508,
+          "evidence": [
+            {
+              "postingId": "hist-98bf94b2de0005d8ed13",
+              "version": 2,
+              "sectionId": "jk-skill-0:0",
+              "quote": "관련 자격증(물류관리사, 유통관리사, ADsP, SQLD 등) 보유하신 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50400911",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-98bf94b2de0005d8ed13",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ 신입 또는 관련 업무 경험 5년 이하 이신 분\nㆍ\n데이터 기반의 문제 해결 역량이 있으신 분\nㆍ 원활하고 유연한 커뮤니케이션이 가능하신 분\nㆍ e-commerce 기반의 물류센터에서 업무 경험이 있으신 분\nㆍ 물류 프로세스에 대한 문제점 파악 및 개선 경험이 있으신 분\nㆍ\n관련 자격증(물류관리사, 유통관리사, ADsP, SQLD 등) 보유하신 분\n합류 여정\n·  서류 검토 > 1차 인터뷰 > 직무 적합성 검사 > 2차 인터뷰 > 처우 제안 > 최종 합격\n·  지원서 제출 시 이력서(자유 양식)를 꼭 첨부해 주세요. (필수)\n·  세부 절차는 서류 합격자 분들께 개별 안내드릴 예정입니다.\n·  프로세스는 일정과 상황에 따라 사전 안내 후 일부 변경될 수 있으며, 각 전형의 결과는 개별 안내드립니다.\n혜택 및 복지\nㆍ\n임직원이 가장 소중한 고객이니까,\n컬리 적립금 지급\nㆍ\n태어난 날은 누구보다 행복해야 하니까,\n축하 적립금 지급\nㆍ\n지칠 때 위로가 되는 다과,\n간식 지원\nㆍ\n일상의 리프레시도 필요하죠,\n월 퍼플데이 제도 운영\n*법적 연차 외 별도 유급반차(0.5일) 제공\nㆍ\n컬리의 성장에 기여한 감사의 의미를 담아,\n장기근속 유급 휴가(휴가비) 지원\nㆍ\n지친 당신의 멘탈 케어를 위해,\n프라이빗 심리 상담 지원\nㆍ\n당신과의 첫인상 정말 중요하니까,\n웰컴키트 선물\nㆍ\n건강한 신체만큼 중요한 건 없으니까,\n의료비&건강검진 지원\n*단체상해보험지원\nㆍ\n기쁨은 축복하고 슬픔은 위로해요,\n경조사 지원\nㆍ\n임직원을 위한 또 다른 선물,\n다양한 제휴 혜택 운영\n*호텔, 쇼핑몰 등 다양한 임직원 제휴 혜택\nㆍ\n부모와 아이가 함께 행복하도록,\n위탁보육 지원 제도 운영\n근무지\n·\n평택 클러스터 :\n경기도 평택시 청북읍 고렴산단로 66, 컬리 평택 클러스터\n근무 상세\n·  고용형태 : 정규직\n(수습 3개월)\n·  근무시간 :10:00 ~ 19:00 // 팀 내 근무계획에 따른 주 5일 스케줄 근무(월~일 중, 5일 근무)\n기타 안내사항\n·  국가 유공자, 장애인 등 취업보호대상자는 관계 법령에 따라 우대합니다.\n·  해외여행에 결격 사유가 없어야 하며, 남성은 군필 혹은 면제자여야 합니다.\n·  지원서에 기재된 내용 중 허위 사실이 발견될 경우 채용",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50400911",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-98bf94b2de0005d8ed13",
+              "version": 2,
+              "sectionId": "jk-skill-1:0",
+              "quote": "관련 자격증(물류관리사, 유통관리사, ADsP, SQLD 등) 보유하신 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50400911",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-bea4f5d7d76c2f4b75d0",
+          "version": 2,
+          "score": 0.5163934426229508,
+          "evidence": [
+            {
+              "postingId": "hist-bea4f5d7d76c2f4b75d0",
+              "version": 2,
+              "sectionId": "jk-requirement-2:0",
+              "quote": "우대사항\n]\nㆍ\n전산·컴퓨터공학·AI 전공 우대\nㆍ\n증권·선물·채권 등 자본시장\n도메인 이해 보유자\nㆍ\n실시간 시세 처리 또는 매매·체결·결제\n시스템 개발·운영 경험자\nㆍ\nKafka, Redis, 공유메모리(IPC)\n기반 메시지·캐시 시스템 개발 경험자\nㆍ\n장애 대응 / 모니터링 / 알람 체계\n구축 경험자\nㆍ\n정보처리기사, SQLP/SQLD,\nOCP 등 관련 자격증 보유자\n서버/풀스택 개발 및 운영 (신입/경력)\n[",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50413568",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-bea4f5d7d76c2f4b75d0",
+              "version": 2,
+              "sectionId": "jk-skill-1:0",
+              "quote": "SQL 작성 가능자",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50413568",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-bea4f5d7d76c2f4b75d0",
+              "version": 2,
+              "sectionId": "jk-skill-2:0",
+              "quote": "SQL 튜닝, 프로시저 개발 경험",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50413568",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-5774b2fb99409cf1547a",
+          "version": 1,
+          "score": 0.01639344262295082,
+          "evidence": [
+            {
+              "postingId": "hist-5774b2fb99409cf1547a",
+              "version": 1,
+              "sectionId": "jk-skill-0:0",
+              "quote": "ㆍExcel, Google 스프레드시트, BI 도구, SQL 등 데이터 분석 & 관리 도구를 활용하여 데이터 간 차이와 오류 원인을 분석할 수 있는 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50311914",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-5774b2fb99409cf1547a",
+              "version": 1,
+              "sectionId": "jk-requirement-0:0",
+              "quote": "자격요건\nㆍ학력 : 학력무관\nㆍ사업 데이터 기획, 분석, 운영 또는 관련 실무 경험이 있으신 분\nㆍ여러 채널과 시스템에 흩어진 데이터를 일관된 기준으로 구조화하고 관리할 수 있는 분\nㆍExcel, Google 스프레드시트, BI 도구, SQL 등 데이터 분석 & 관리 도구를 활용하여 데이터 간 차이와 오류 원인을 분석할 수 있는 분\nㆍ유관부서와 소통하며 데이터 기준을 조율하고, 업무의 문제를 구체적인 개선 과제로 연결할 수 있는 분\nㆍAI 및 자동화 도구로 업무에 필요한 기능을 직접 구현하고 결과의 정확성을 검증할 수 있는 분\n* 지원 시 포트폴리오를 필수로 제출해 주시기 바랍니다.",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50311914",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-5774b2fb99409cf1547a",
+              "version": 1,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ뷰티 & 프래그런스 등 소비재 브랜드사의 사업 데이터 구축 또는 운영 경험\nㆍ국내외 이커머스, 오프라인, B2B 등 다양한 판매채널의 데이터 통합 및 검증체계 구축 경험\nㆍ데이터 수집&저장 구조를 직접 설계하거나, 개발 또는 시스템 담당자와 협업하여 데이터 환경을 구축한 경험\nㆍ대시보드, 이상치 알림, 자동화 도구 등을 현업에 정착시켜 업무 효율을 개선한 경험\nㆍ신제품, 프로모션, 품절 등 변수를 분석하여 수요예측 정확도 및 재고 효율 개선에 기여한 경험",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50311914",
+              "basis": "source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "심리검사 상담 목표1",
+      "mode": "semantic",
+      "hits": [
+        {
+          "postingId": "hist-d56806e893c918defc13",
+          "version": 1,
+          "score": 0.01639344262295082,
+          "evidence": [
+            {
+              "postingId": "hist-d56806e893c918defc13",
+              "version": 1,
+              "sectionId": "title:0",
+              "quote": "성장에 목마른 상담사 채용(연애심리상담)(학자금/대출이자보조)",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50243062",
+              "basis": "metadata"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-95fe85d845488aac2936",
+          "version": 1,
+          "score": 0.016129032258064516,
+          "evidence": [
+            {
+              "postingId": "hist-95fe85d845488aac2936",
+              "version": 1,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ결혼정보업, 데이팅 서비스 등 인연과 사랑을 다루는 산업에서 고객의 심리를 읽고 결단을 이끌어낸 경험이 있는 분\nㆍ고객의 심리적 장벽이 높거나 신뢰가 핵심인 상품(보험, 하이엔드 컨설팅 등)의 세일즈를 성공적으로 수행해 본 분\nㆍTM, 대면 영업 등 분야를 막론하고 압도적인 성과를 기록하며 Top Performer로서 자신의 가치를 숫자로 증명해 본 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50298230",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-95fe85d845488aac2936",
+              "version": 1,
+              "sectionId": "jk-requirement-0:0",
+              "quote": "자격요건\nㆍ학력 : 학력무관\nㆍ목표를 설정하고 결과를 만들어내는 과정에서 즐거움을 느끼시는 분\nㆍ고객의 감정에 공감하되, 일과 감정을 명확히 분리하여 평정심을 유지할 수 있는 분\nㆍ상대방의 니즈를 빠르게 캐치하고 설득력 있게 전달할 수 있는 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50298230",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-9fb13857c06f0c0562d0",
+          "version": 2,
+          "score": 0.015873015873015872,
+          "evidence": [
+            {
+              "postingId": "hist-9fb13857c06f0c0562d0",
+              "version": 2,
+              "sectionId": "jk-requirement-2:0",
+              "quote": "우대사항\nㆍ\n심리/상담 관련 전공자, 관련 자격증 보유자\nㆍ\n심리상담 서비스에 대한 이해가 있는 분\nㆍ\n행정, 운영, 경영지원 등 유관 업무 1년 이상 경력이 있는 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50423042",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-9fb13857c06f0c0562d0",
+              "version": 2,
+              "sectionId": "jk-major-0:0",
+              "quote": "심리/상담 관련 전공자, 관련 자격증 보유자",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50423042",
+              "basis": "source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "모델 서빙 AI 목표2",
+      "mode": "semantic",
+      "hits": [
+        {
+          "postingId": "hist-b88cb0d1bf106aaa7664",
+          "version": 2,
+          "score": 0.01639344262295082,
+          "evidence": [
+            {
+              "postingId": "hist-b88cb0d1bf106aaa7664",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "자격요건\n(병역특례대상 모집)\nㆍ신입, 경력\n(석사 이상 전문연구요원 병역특례 대상자)\n업무내용\n1. 유해 콘텐츠 탐지 AI 모델 개발\n- 유해 콘텐츠(스미싱, 보이스피싱, 딥페이크, 마약 등) 탐지를 위한 멀티모달(Vision/Audio/Text) 인지 모델 개발 및 상용화\n- On-Device AI 모델 개발 및 최적화(Android/Windows)\n2. LLM 기반 서비스 개발\n- 디지털 매거진 서비스 내 AI 기능(요약, 번역, OCR 등) 개발\n- RAG 추천 시스템 개발\n3. AI 모델 배포 및 MLOps 운영\n- 효율적 데이터 파이프라인 구축 및 모델 서빙 최적화",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50410799",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-b88cb0d1bf106aaa7664",
+              "version": 2,
+              "sectionId": "jk-requirement-3:0",
+              "quote": "우대사항\nAI 관련 주요 학회 논문 발표 실적 또는 오픈소스 기여 경험\n- MLOps 도구(MLflow, Docker 등) 활용 및 파이프라인 자동화 경험\n- On-Device AI 프레임워크(TFLite, ONNX 등) 활용 또는 모델 경량화 경험\n유의사항\nㆍ허위사실이 발견될 경우 채용이 취소될 수 있습니다.",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50410799",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-b88cb0d1bf106aaa7664",
+              "version": 2,
+              "sectionId": "jk-requirement-2:0",
+              "quote": "자격요건\n컴퓨터 공학, 인공지능, 데이터 사이언스 등 관련 분야 전공자(석사 학위 이상 보유자)\n- 다음 중 하나 이상에 해당하는 연구 또는 프로젝트 경험을 보유하신 분\n* Vision, NLP, Audio 중 최소 1개 이상 도메인의 딥러닝 모델 연구 및 프로젝트 경험\n* LLM Fine-tuning 및 RAG 기반 프로젝트 수행 경험\n- Python 외에 Kotlin, Java, C/C++ 중 1개 이상의 개발 언어 사용이 가능하신 분\n- 최신 AI 논문을 읽고 코드로 구현하거나 비즈니스 요구사항에 맞게 응용 가능한 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50410799",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-e19bbf532033ea0c88a3",
+          "version": 1,
+          "score": 0.016129032258064516,
+          "evidence": [
+            {
+              "postingId": "hist-e19bbf532033ea0c88a3",
+              "version": 1,
+              "sectionId": "jk-requirement-2:0",
+              "quote": "우대사항\nㆍPython 및 PyTorch를 활용한 개발 경험\nㆍOCR(Optical Character Recognition) 관련 개발 또는 프로젝트 경험\nㆍComputer Vision 또는 이미지 처리 관련 경험\nㆍAI 모델 학습·추론 및 성능 개선 경험\nㆍ개인정보 보호 관련 업무 또는 프로젝트 경험\nㆍLinux 서버 구축·운영 경험\nㆍDocker를 활용한 서비스 배포 또는 운영 경험\nㆍ1개월 이상의 IT 관련 프로젝트 참여 경험\nㆍGit 등 형상관리 도구 사용 경험\n※",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50309947",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-85ab00f527b56b360128",
+          "version": 2,
+          "score": 0.015873015873015872,
+          "evidence": [
+            {
+              "postingId": "hist-85ab00f527b56b360128",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ다양한 LLM과 이미지 생성 모델(OpenAI, Anthropic, Google, 오픈소스 모델 등)을 다뤄 보며,\n각 모델의 강점과 약점에 대한 본인만의 인사이트를 갖고 계신 분\nㆍ\nLLM/VLM 판정이나 자동 지표가 사람 평가와 얼마나 맞는지 검증해 보신 분\nㆍ\n멀티모달 모델(LLM + Vision)에 대한 이해와, 이를 활용한 에이전트(Agent), harness 설계, 개발 경험이 있으신 분\nㆍ\n논문 게재, 오픈소스 기여, 컨퍼런스 발표 등 외부에 공개된 연구 활동이 있으신 분\nㆍ\n팀 프로젝트에서 코드 리뷰를 주고받으며 협업해 보신 분\nㆍ\n웹툰, 만화 등 콘텐츠와 현지화에 대한 관심이 있으신 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50418094",
+              "basis": "source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "Python 머신러닝 목표3",
+      "mode": "semantic",
+      "hits": [
+        {
+          "postingId": "hist-e19bbf532033ea0c88a3",
+          "version": 1,
+          "score": 0.01639344262295082,
+          "evidence": [
+            {
+              "postingId": "hist-e19bbf532033ea0c88a3",
+              "version": 1,
+              "sectionId": "jk-requirement-2:0",
+              "quote": "우대사항\nㆍPython 및 PyTorch를 활용한 개발 경험\nㆍOCR(Optical Character Recognition) 관련 개발 또는 프로젝트 경험\nㆍComputer Vision 또는 이미지 처리 관련 경험\nㆍAI 모델 학습·추론 및 성능 개선 경험\nㆍ개인정보 보호 관련 업무 또는 프로젝트 경험\nㆍLinux 서버 구축·운영 경험\nㆍDocker를 활용한 서비스 배포 또는 운영 경험\nㆍ1개월 이상의 IT 관련 프로젝트 참여 경험\nㆍGit 등 형상관리 도구 사용 경험\n※",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50309947",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-e19bbf532033ea0c88a3",
+              "version": 1,
+              "sectionId": "jk-skill-1:0",
+              "quote": "ㆍPython 및 PyTorch를 활용한 개발 경험",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50309947",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-6d370a02437af3bd922a",
+          "version": 2,
+          "score": 0.016129032258064516,
+          "evidence": [
+            {
+              "postingId": "hist-6d370a02437af3bd922a",
+              "version": 2,
+              "sectionId": "jk-skill-1:0",
+              "quote": "ㆍ클라우드 / DW / OLAP / CSS / CSS3 / GCP / Pandas / Python",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50252520",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-6d370a02437af3bd922a",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ영어 능숙자 우대\nㆍGoogle Marketing Platform 경험\nㆍ국내외 웹로그 솔루션 (Google Analytics, Adobe Analytics 등) 경험\nㆍTableau / Data Studio 등 시각화 Tool 경험\nㆍHTML / SQL에 대한 이해\nㆍ엑셀, 파워포인트 능숙자\nㆍ커뮤니케이션 능숙, 강의 및 교육 경험자 우대\nㆍ디지털 마케팅에 관심이 높으신 분\n[우대 기술스택]\nㆍ클라우드 / DW / OLAP / CSS / CSS3 / GCP / Pandas / Python\nㆍ아키텍처 / ETL / SDK / Ajax / Javascript / MySQL / MSSQL / MariaDB / OracleDB / RestAPI / PostgreSQL / PL/SQL / React\nㆍ트러블 슈팅 / API / RDBMS / Android / HTML / HTML5 / NoSQL / SaaS / R\nㆍDBMS / AWS / Azure / ios / Node.js\nㆍHTTP / ECMAScript / jQuery / Kotlin / Objective-C",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50252520",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-21e31d0c2433724bec1c",
+          "version": 1,
+          "score": 0.015873015873015872,
+          "evidence": [
+            {
+              "postingId": "hist-21e31d0c2433724bec1c",
+              "version": 1,
+              "sectionId": "jk-requirement-0:0",
+              "quote": "자격요건\nㆍ학력 : 대졸이상\nㆍ경력 : 무관\nㆍPoint Cloud 또는 3D Vision 관련 연구·개발 경험이 있는 분\nㆍPython 또는 C++ 기반 개발 경험이 있는 분\nㆍ3D Geometry (카메라 모델, 좌표 변환, Projection 등)에 대한 기본적인 이해를 갖춘 분",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50293116",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-21e31d0c2433724bec1c",
+              "version": 1,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍVisual SLAM 또는 LiDAR SLAM 구현 및 실환경 적용 경험이 있으신 분\nㆍMulti-view Geometry, SfM(Structure from Motion) 연구·개발 경험이 있으신 분\nㆍObject Pose Estimation 또는 Point Cloud Registration 경험이 있으신 분\nㆍSensor Calibration (카메라-카메라, 카메라-LiDAR 등) 경험이 있으신 분\nㆍGaussian Splatting, NeRF 등 3D Rendering 기반 Reconstruction 경험이 있으신 분\nㆍOpen3D, PCL 등 Point Cloud 처리 라이브러리 활용 경험이 있으신 분\nㆍ로봇 비전 또는 Robot Vision System 개발 경험이 있으신 분 (ROS 등)\nㆍCUDA 기반 GPU 연산 최적화 경험이 있으신 분\nㆍGit 기반 코드 협업 경험이 있으신 분\nㆍ원활한 커뮤니케이션이 가능하신 분\n[",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50293116",
+              "basis": "source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "컴퓨터활용능력 목표4",
+      "mode": "semantic",
+      "hits": [
+        {
+          "postingId": "hist-e01cb6d0cefaadcb5736",
+          "version": 2,
+          "score": 0.01639344262295082,
+          "evidence": [
+            {
+              "postingId": "hist-e01cb6d0cefaadcb5736",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ컴퓨터활용능력 우수자\nㆍ엑셀고급능력자\nㆍ광고 플랫폼 사용 경험\nㆍ장기적으로 근속할 수 있는 분\n[꼭 확인해주세요]\nㆍ이력서양식: 자유양식\nㆍ제출서류: 이력서, 자기소개서",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50401901",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-e01cb6d0cefaadcb5736",
+              "version": 2,
+              "sectionId": "jk-requirement-0:0",
+              "quote": "자격요건\nㆍ학력 : 대졸이상\nㆍ빠르게 새로운 것을 배우고 활용할 수 있는 분\nㆍ텍스트로 의사 전달과 정리를 능숙히 할 수 있는 분\nㆍ원활한 커뮤니케이션 능력",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50401901",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-4f20136ce15a5f9cb991",
+          "version": 2,
+          "score": 0.016129032258064516,
+          "evidence": [
+            {
+              "postingId": "hist-4f20136ce15a5f9cb991",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\nㆍ컴퓨터활용능력 우수자 우대",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50411207",
+              "basis": "source"
+            }
+          ]
+        },
+        {
+          "postingId": "hist-7a1182f0d677ad3df7b8",
+          "version": 2,
+          "score": 0.015873015873015872,
+          "evidence": [
+            {
+              "postingId": "hist-7a1182f0d677ad3df7b8",
+              "version": 2,
+              "sectionId": "jk-requirement-1:0",
+              "quote": "우대사항\n]\nㆍ컴퓨터 활용능력 우수자\nㆍ문서작성자 우수자\nㆍ엑셀 고급능력자\n[꼭 확인해주세요]\nㆍ이력서양식: 자유양식\nㆍ제출서류: 이력서, 자기소개서",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50401889",
+              "basis": "source"
+            },
+            {
+              "postingId": "hist-7a1182f0d677ad3df7b8",
+              "version": 2,
+              "sectionId": "준비1:0",
+              "quote": "ㆍ엑셀 고급능력자",
+              "sourceUrl": "https://www.jobkorea.co.kr/Recruit/GI_Read/50401889",
+              "basis": "source"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
