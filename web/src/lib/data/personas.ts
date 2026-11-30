@@ -36,6 +36,17 @@ export const PERSONAS: { id: string; label: string; desc: string; profile: Profi
     },
   },
   {
+    // 본선 발표용: 발표자 본인 정보(자기 보고). 완료 노드는 본인이 밝힌 것만 넣었다
+    id: "demo-hoyong",
+    label: "호용",
+    desc: "인공지능학과 4학년 · AI 엔지니어",
+    profile: {
+      ...base, pseudoId: "demo-hoyong", admissionYear: 2021, departmentId: "ai", grade: 4, jobId: "ai-engineer",
+      skills: { "SK-TOEIC": "self", "SK-SQLD": "self", "SK-ADSP": "self", "CERT-BIGDATA": "self" },
+      scores: { "SK-TOEIC": "835" },
+    },
+  },
+  {
     id: "demo-seojun",
     label: "서준",
     desc: "경영학과 4학년 · 대학생 취업·창업 AI 서비스",
