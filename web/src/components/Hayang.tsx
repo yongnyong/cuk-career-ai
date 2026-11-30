@@ -147,9 +147,12 @@ export function Hayang({ owner, jobId, startup, size = "md" }: {
 }) {
   const outfit = outfitFor(jobId, startup);
   const { titles, evolution: evo } = useTitles();
+  const { treeSettled } = useStore();
   const stage = evo.stage;
   const [evolution, setEvolution] = useState<{ from: HayangStage; to: HayangStage } | null>(null);
   useEffect(() => {
+    // 공고를 다 받기 전에는 트리가 작게 계산돼 단계가 잠깐 높게 나올 수 있다. 그때는 기록도 연출도 하지 않는다
+    if (!treeSettled) return;
     // 이 브라우저에서 마지막으로 본 단계보다 올라갔으면 진화 연출. 저장소를 못 쓰면 연출만 생략한다
     const key = `hayang-stage:${owner}`;
     try {
@@ -160,7 +163,7 @@ export function Hayang({ owner, jobId, startup, size = "md" }: {
         return () => window.clearTimeout(t);
       }
     } catch { /* 저장소 없음 */ }
-  }, [owner, stage]);
+  }, [owner, stage, treeSettled]);
   const newTitle = evolution ? titles.find((t) => t.id === STAGE_TITLE_ID[evolution.to]) : undefined;
 
   return (

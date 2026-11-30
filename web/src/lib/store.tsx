@@ -132,6 +132,7 @@ interface Ctx extends State {
   opportunitySearch: { query: string; status: "idle" | "loading" | "ready" | "fallback"; mode?: string };
   explainOpportunity: (id: string) => Promise<OpportunityExplanation | null>;
   ready: boolean; // 저장소 복원과 서버 세션 확인 완료 여부
+  treeSettled: boolean; // 공고와 공고 근거를 다 받아 트리 크기가 정해졌는지(그 전의 진화 판정은 믿지 않는다)
   mode: "server" | "local";
   isAdmin: boolean;
   catalog: CatalogOverrides; // 관리자가 고친 직무·스킬
@@ -180,6 +181,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [catalog, setCatalog] = useState<CatalogOverrides>({ skills: {}, jobs: {} });
   const [catalogVersion, setCatalogVersion] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false); // 서버가 알려준 관리자 여부(저장하지 않는다)
+  const [oppsLoaded, setOppsLoaded] = useState(false); // 서버 공고 목록의 첫 응답(성공·실패)이 왔는지
   const activeSession = useRef<string | null>(null);
   const stateWrites = useRef(Promise.resolve());
   useEffect(() => { activeSession.current = state.session; }, [state.session]);
@@ -343,6 +345,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const refresh = async () => {
       const request = ++sequence;
       const r = await call("/opportunities");
+      if (active) setOppsLoaded(true);
       if (!active || request !== sequence || !r?.ok || !Array.isArray(r.data)) return;
       const signature = JSON.stringify(r.data.map((o: Opportunity) => [o.id, o.versions]));
       if (signature === lastSignature) return;
@@ -449,6 +452,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   } : null, [profile, asOf]);
   const signalKey = signalRequest ? JSON.stringify([session, catalogVersion, signalRequest]) : "";
   const [snapshot, setSnapshot] = useState<{ key: string; signals: TreeSignal[] }>();
+  const [signalDone, setSignalDone] = useState("");
   useEffect(() => {
     if (!ready || !signalRequest) return;
     let current = true;
@@ -456,6 +460,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (current && response?.ok && Array.isArray(response.data.signals)) {
         setSnapshot({ key: signalKey, signals: response.data.signals });
       }
+      if (current) setSignalDone(signalKey);
     });
     return () => { current = false; };
   }, [ready, signalKey, signalRequest]);
@@ -512,6 +517,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         return null;
       },
       ready,
+      treeSettled: oppsLoaded && (!signalRequest || signalDone === signalKey),
       mode,
       nowDate: new Date(state.now),
       signup: async (id, pw, interest) => {
@@ -681,7 +687,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       resetDemo: () => update(() => initial()),
     }),
-    [state, update, ready, mode, isAdmin, catalog, catalogVersion, visible, allVisibleOpportunities, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision, writeUserState, setStartupPlanError],
+    [state, update, ready, oppsLoaded, signalDone, signalKey, signalRequest, mode, isAdmin, catalog, catalogVersion, visible, allVisibleOpportunities, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision, writeUserState, setStartupPlanError],
   );
 
   return <StoreCtx.Provider value={api}>{children}</StoreCtx.Provider>;
