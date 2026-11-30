@@ -200,8 +200,8 @@ function Today() {
               <p className="mt-2 text-sm text-ink/60">기회 카드에서 &lsquo;지원 퀘스트 시작&rsquo;을 누르면 준비 목록이 여기에 생겨요.</p>
             )}
           </section>
-          {/* 오늘 할 일 아래 빈 자리에 챗봇 */}
-          <AssistantHero />
+          {/* 오늘 할 일 아래 빈 자리에 챗봇. 넓은 화면(2xl)에서는 오른쪽 기둥의 비서가 대신한다 */}
+          <div className="2xl:hidden"><AssistantHero /></div>
         </div>
 
         <section>

@@ -550,7 +550,8 @@ export function AssistantDock({ variant = "float" }: { variant?: "rail" | "float
   // 프로필은 브라우저 저장소에서 읽으므로, 서버 렌더와 어긋나지 않게 브라우저에서만 그린다
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   if (!mounted) return null;
-  if (path === "/" && profile) return null; // 홈에는 큰 챗봇이 있다
+  // 좁은 화면의 홈에는 본문에 큰 챗봇이 있어 떠 있는 창을 띄우지 않는다. 넓은 화면(2xl)의 오른쪽 기둥은 홈에서도 보인다
+  if (path === "/" && profile && variant !== "rail") return null;
   if (path.startsWith("/print") || /^\/(signup|login|onboarding)(\/|$)/.test(path)) return null;
   // 직접 열거나 닫기 전에는 넓은 화면에서 열어 둔다. 휴대폰과 가입·온보딩 화면에서는 입력란을 가리므로 닫아 둔다.
   const shown = open ?? (window.matchMedia("(min-width: 640px)").matches && !/^\/(signup|login|onboarding)/.test(path));
