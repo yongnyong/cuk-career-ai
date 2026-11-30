@@ -65,7 +65,7 @@ test('startup quest checklist uses the actual required application deliverables'
 
 test('employment scenarios stay employment and the new business senior uses the startup tree', () => {
   const employment = PERSONAS.filter(p => p.id !== 'demo-seojun');
-  assert.equal(employment.length, 4);
+  assert.equal(employment.length, 5);
   assert(employment.every(p => careerInterestOf(p.profile) === 'employment'));
   const founder = PERSONAS.find(p => p.id === 'demo-seojun').profile;
   assert.equal(founder.departmentId, 'business');
