@@ -37,8 +37,9 @@ export const PERSONAS: { id: string; label: string; desc: string; profile: Profi
   },
   {
     // 본선 발표용: 발표자 본인 정보(자기 보고). 자격·어학은 본인이 밝힌 것이고,
-    // 프로젝트 세 개(RAG·에이전트·수집 파이프라인)는 이 서비스(CUK Career AI)를 만든 일을 가리킨다.
+    // 프로젝트 네 개(RAG·에이전트·추천·수집 파이프라인)는 이 서비스(CUK Career AI)를 만든 일을 가리킨다.
     // 완료 수는 발표 흐름에 맞췄다: '다음 진화까지 노드 1개'로 시작해, 마지막에 내 노드 하나를 추가·완료하면 진화한다.
+    // 트리 크기는 열린 공고에 따라 달라진다(운영 2026-11-30 기준 58개). 완료 8개는 전체가 56~61개일 때 이 흐름이 성립한다.
     id: "demo-hoyong",
     label: "호용",
     desc: "인공지능학과 4학년 · AI 엔지니어",
@@ -46,7 +47,7 @@ export const PERSONAS: { id: string; label: string; desc: string; profile: Profi
       ...base, pseudoId: "demo-hoyong", admissionYear: 2021, departmentId: "ai", grade: 4, jobId: "ai-engineer",
       skills: {
         "SK-TOEIC": "self", "SK-SQLD": "self", "SK-ADSP": "self", "CERT-BIGDATA": "self",
-        "AI-PROJECT-RAG": "self", "AI-PROJECT-AGENT": "self", "AI-PROJECT-PIPELINE": "self",
+        "AI-PROJECT-RAG": "self", "AI-PROJECT-AGENT": "self", "AI-PROJECT-RECOMMEND": "self", "AI-PROJECT-PIPELINE": "self",
       },
       scores: { "SK-TOEIC": "835" },
     },

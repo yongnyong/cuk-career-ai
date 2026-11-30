@@ -35,13 +35,17 @@ test('every job gets an outfit whose image exists, department tracks follow thei
 test('the presenter demo account evolves when one more node of their own is added and completed', async () => {
   const { PERSONAS } = await import('../src/lib/data/personas.ts');
   const { buildCareerPath } = await import('../src/lib/engine.ts');
-  const { withMyNodes } = await import('../src/lib/customTree.ts');
   const profile = PERSONAS.find(p => p.id === 'demo-hoyong').profile;
   const path = buildCareerPath(profile, [], new Date('2026-12-04'), []);
   assert(path.treeProgress.pct > 0);
-  const before = evolution(path.tree);
-  assert.deepEqual([before.stage, before.toNext], [1, 1]);
-  const win = { id: 'my-win', name: '생성형 AI 경진대회 우승', kind: '경험', weight: 3, prereq: [], done: true };
-  assert.equal(evolution(withMyNodes(path.tree, [win])).stage, 2);
-  assert.equal(evolution(withMyNodes(path.tree, [{ ...win, done: false }])).stage, 1);
+  const done = path.tree.filter(n => n.state !== 'none').length;
+  assert.equal(done, 8);
+  // 운영에서는 열린 공고가 노드를 더해 트리가 58개 안팎이 된다. 그 범위에서 발표 흐름이 성립해야 한다
+  for (let total = 56; total <= 61; total++) {
+    const tree = Array.from({ length: total }, (_, i) => ({ state: i < done ? 'self' : 'none' }));
+    const before = evolution(tree);
+    assert.deepEqual([before.stage, before.toNext], [1, 1], `전체 ${total}개`);
+    assert.equal(evolution([...tree, { state: 'self' }]).stage, 2, `전체 ${total}개에 내 노드 완료`);
+    assert.equal(evolution([...tree, { state: 'none' }]).stage, 1, `전체 ${total}개에 내 노드 추가만`);
+  }
 });
