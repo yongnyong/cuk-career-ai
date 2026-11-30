@@ -157,10 +157,13 @@ class PlanNode(BaseModel):
     output: str = ""
     deliverable: str = ""
     stage: int = 2
+    section: str = ""
     evidence: list[PlanEvidence] = Field(default_factory=list)
 
 
 class StartupPlan(BaseModel):
+    generation_fingerprint: str = ""
+    generation_status: str = "not_requested"
     idea: str = ""
     customer: str = ""
     artifacts: str = ""
@@ -200,7 +203,36 @@ def _clean(text: str) -> str:
     return redact(text).strip()[:240]
 
 
-def update_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool = False) -> StartupPlan:
+def update_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool = False, model=None) -> StartupPlan:
+    from .startup_generation import fingerprint, generate_nodes
+    result = _rule_plan(plan, fields, new_project=new_project)
+    current = fingerprint(result)
+    cached = current == plan.generation_fingerprint and plan.generation_status in {"generated", "fixture"}
+    if cached:
+        # Completion changes and repeated form submissions must not regenerate the tree.
+        generated = [n.model_copy(deep=True) for n in plan.nodes if n.action.startswith("generated:")]
+    elif model is not None and result.idea:
+        candidate = result.model_copy(deep=True)
+        candidate.nodes = plan.nodes
+        generated = generate_nodes(candidate, model)
+        result.generation_status = "generated" if generated else "fallback"
+    else:
+        generated = None
+        result.generation_status = "fallback" if result.idea else "not_requested"
+    if generated:
+        ids = {n.id for n in generated}
+        # Keep grounded submission/application tasks alongside optional model suggestions.
+        grounded = [n for n in result.nodes if n.active and (n.evidence or n.action.startswith("application_") or n.action == "verify_documents")]
+        history = [n.model_copy(update={"active": False}, deep=True) for n in plan.nodes if n.completed and n.id not in ids and n.id not in {g.id for g in grounded}]
+        result.nodes = generated + grounded + history
+        result.generation_fingerprint = current
+        result.generation_status = plan.generation_status if cached else "generated"
+    else:
+        result.generation_fingerprint = ""
+    return result
+
+
+def _rule_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool = False) -> StartupPlan:
     """Recompute from merged facts. Arrival order never determines the chosen task."""
     result = plan.model_copy(deep=True)
     previous_goal = plan.goal
@@ -923,6 +955,7 @@ def chat_plan(service, user_id, request, state, *, trace: IntakeTrace | None = N
         new_project = bool(plan.idea and "idea" in fields and fields["idea"] != plan.idea
                            and (_OWN_PROJECT_CHANGE.search(message) or not fields["idea"]))
         before = plan
+        # 사실이 바뀌면 맞춤 노드(startup_generation)도 같은 모델로 다시 만든다. 실패하면 규칙 계획이 그대로 남는다
         plan = update_plan(plan, fields, new_project=new_project) if fields else plan
         if quests:
             if plan.idea or plan.goal:

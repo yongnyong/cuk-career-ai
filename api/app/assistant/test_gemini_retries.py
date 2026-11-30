@@ -242,8 +242,10 @@ def test_startup_schema_rejection_is_logged_safely_and_same_request_can_succeed(
     {"idea": None}, {"idea": "x" * 241}, {"unknown": "value"}, {"action": "unknown"}, {"action": ""},
     {"customer": "언급하지 않은 고객"},
 ])
-def test_invalid_startup_schema_does_not_save_and_manual_entry_needs_no_model(monkeypatch, tmp_path, fields):
-    calls, waits = install_transport(monkeypatch, candidate(fields))
+def test_invalid_startup_schema_does_not_save_and_manual_entry_survives_generation_failure(monkeypatch, tmp_path, fields):
+    # main과 합친 뒤: 저장할 때 맞춤 노드 생성(startup_generation)이 모델을 한 번 더 부른다.
+    # 그 호출이 쓸 수 없는 답을 내도 직접 입력한 내용은 저장돼야 한다.
+    calls, waits = install_transport(monkeypatch, candidate(fields), candidate({"nodes": []}))
     service = make_assistant(tmp_path, model.GeminiModel("fixture-key", "gemini-fixture"))
     with client_for(service) as http:
         http.cookies.set("cuk_session", "alice-session")
@@ -254,7 +256,8 @@ def test_invalid_startup_schema_does_not_save_and_manual_entry_needs_no_model(mo
             "revision": 0, "fields": {"idea": "재고 예측 서비스", "customer": "서점 운영자"},
         })
         assert saved.status_code == 200 and saved.json()["plan"]["idea"] == "재고 예측 서비스"
-    assert len(calls) == 1 and not waits and not service.store.get_state("alice").conversations
+        assert saved.json()["plan"]["generation_status"] == "fallback"
+    assert len(calls) == 2 and not waits and not service.store.get_state("alice").conversations
 
 
 def test_simultaneous_startup_replay_shares_one_generation_and_commit(monkeypatch, tmp_path):

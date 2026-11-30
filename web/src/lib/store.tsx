@@ -8,6 +8,7 @@ import { SEED_OPPORTUNITIES } from "./data/opportunities";
 import { applyOverrides, jobById, registerStartupSkills, type CatalogOverrides } from "./data/catalog";
 import startupData from "./data/startupCatalog.json";
 import { PERSONAS, restoreDemoProfile } from "./data/personas";
+import startupDemo from "./data/startupDemo.json";
 import { startupSkills } from "./startup";
 import { careerInterestOf } from "./interest";
 import { opportunityQuery, retrievedRecommendations } from "./opportunitySearch";
@@ -187,7 +188,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [ownedPlan, setOwnedPlan] = useState<{
     owner: string | null; plan: StartupPlan | null; revision: number; application_stale?: Record<string, boolean>;
   }>({ owner: null, plan: null, revision: 0 });
-  const startupPlan = ownedPlan.owner === state.session ? ownedPlan.plan : null;
+  // 서버에 저장된 계획이 없으면 시연 계정 서준은 준비해 둔 시연 계획을 쓴다
+  const startupPlan = (ownedPlan.owner === state.session ? ownedPlan.plan : null)
+    ?? (state.session === "demo-seojun" ? startupDemo as StartupPlan : null);
   const startupApplicationStale = useMemo(() => ownedPlan.owner === state.session ? ownedPlan.application_stale ?? {} : {}, [ownedPlan, state.session]);
   const refreshStartupPlan = useCallback(async () => {
     if (!state.session || activeSession.current !== state.session) return;

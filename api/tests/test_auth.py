@@ -37,6 +37,8 @@ def test_signup_interest_is_saved_before_onboarding_and_restored_on_login():
 def test_startup_signup_resumes_saved_intake_and_keeps_completed_work(monkeypatch):
     class Model:
         def generate(self, _instruction, data, _schema):
+            if "message" not in data:  # 계획 저장 때의 맞춤 노드 생성 호출. 이 시나리오에서는 규칙 계획을 쓴다
+                raise OSError("no generated nodes in this scenario")
             if data["message"].startswith("서점 재고"):
                 return {"idea": "서점 재고 예측 앱", "format": "소프트웨어", "customer": "서점주",
                         "artifacts": "시제품", "goal": "다음 주 고객 시연"}
