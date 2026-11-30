@@ -376,7 +376,7 @@ def test_memory_read_timeout_reserves_time_for_consultation(monkeypatch, tmp_pat
     service = make_assistant(tmp_path, client)
     with caplog.at_level(logging.INFO, logger=model.__name__):
         reply = service.chat("alice", ChatRequest(message="나 SQLD 자격증을 취득했어."))
-    assert 0 < timeouts[0] <= 12 and timeouts[1:] == [30]
+    assert 0 < timeouts[0] <= 12 and timeouts[1:] == [model.INTERACTIVE_TIMEOUT]
     assert "작은 데이터셋" in reply.answer and "저장할 수 없었어요" in reply.answer
     assert "저장했어요" not in reply.answer and not reply.memory_updated and service.memory("alice") == []
     assert "stage=memory phase=upstream_read" in caplog.text and "reason=socket_timeout" in caplog.text
@@ -421,3 +421,28 @@ def test_each_isolated_diagnostic_plans_and_sends_one_request(monkeypatch, capsy
     schema = json.loads(request.data)["generationConfig"]["responseSchema"]
     assert expected_schema_key in schema["properties"] and not waits
     assert "Gemini 요청 시도 1회 / 상한 1회" in capsys.readouterr().out
+
+
+def test_stalled_response_is_resent_once_without_waiting(monkeypatch):
+    calls, waits = install_transport(monkeypatch, TimeoutError("stalled"), candidate({"answer": "모의 답변"}))
+    client = model.GeminiModel("fixture-key", "gemini-fixture", timeout=30, request_budget=90)
+    assert client.generate("fixture instruction", {}, {}) == {"answer": "모의 답변"}
+    assert len(calls) == 2 and not waits
+
+
+def test_two_stalled_responses_end_as_a_timeout_and_slow_stages_keep_the_long_limit(monkeypatch):
+    limits = []
+
+    def fetch(request, timeout):
+        limits.append(timeout)
+        raise TimeoutError("stalled")
+
+    monkeypatch.setattr(model, "urlopen", fetch)
+    client = model.GeminiModel("fixture-key", "gemini-fixture", timeout=30, request_budget=90)
+    with pytest.raises(model.ModelTimeout):
+        client.generate("fixture instruction", {}, {})
+    assert limits == [model.INTERACTIVE_TIMEOUT] * 2
+    limits.clear()
+    with pytest.raises(model.ModelTimeout):
+        model.generate_for(client, "startup_nodes", "fixture instruction", {}, {})
+    assert limits == [30, 30]

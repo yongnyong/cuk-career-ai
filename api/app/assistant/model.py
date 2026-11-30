@@ -28,6 +28,10 @@ MAX_503_RETRIES = 2
 DEFAULT_REQUEST_BUDGET = 12
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 WEB_MODEL_TIMEOUT = 30
+# 대화형 호출은 보통 1~5초에 끝난다. 응답이 15초 넘게 멈추면 끊고 한 번 다시 보낸다(2026-11-30 운영에서 30초 멈춤 뒤 504).
+# 긴 JSON을 만드는 맞춤 노드 생성(startup_nodes)만 WEB_MODEL_TIMEOUT을 그대로 쓴다.
+INTERACTIVE_TIMEOUT = 15
+MAX_TIMEOUT_RETRIES = 1
 WEB_REQUEST_BUDGET = 90
 WEB_MEMORY_BUDGET = 12
 TIMEOUT_MESSAGE = "AI 응답 시간이 초과됐어요. 잠시 후 같은 질문을 다시 보내 주세요."
@@ -359,7 +363,8 @@ class GeminiModel:
             waiting = monotonic()
             sleep(wait)
             metrics.backoff_seconds += monotonic() - waiting
-        timeout = min(self.timeout, deadline - monotonic())
+        limit = self.timeout if not generate or stage == "startup_nodes" else min(self.timeout, INTERACTIVE_TIMEOUT)
+        timeout = min(limit, deadline - monotonic())
         if timeout <= 0:
             raise self._budget_timeout(stage, operation)
         if self.before_request is not None:
@@ -496,10 +501,17 @@ class GeminiModel:
             max_retries = 0
         with model_phase("request_encode"):
             body = json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        retry = 0
+        retry = timeouts = 0
         while True:
             try:
                 return self._request("generateContent", body, retry=retry, deadline=deadline)
+            except ModelTimeout as error:
+                # 응답이 멈춘 경우에만, 남은 예산이 있을 때 기다림 없이 한 번 다시 보낸다
+                if (error.reason != "socket_timeout" or max_retries == 0 or timeouts == MAX_TIMEOUT_RETRIES
+                        or deadline - monotonic() <= 1):
+                    raise
+                timeouts += 1
+                _log(stage, "phase=timeout_retry attempt=%d", timeouts)
             except ModelServiceUnavailable as error:
                 if error.upstream_status != 503 or retry == max_retries:
                     error.retries_taken = retry
