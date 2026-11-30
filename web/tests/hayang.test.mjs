@@ -31,3 +31,17 @@ test('every job gets an outfit whose image exists, department tracks follow thei
   assert.equal(outfitFor('clinical'), 'medical');
   assert.equal(outfitFor('psy-counsel', true), 'startup');
 });
+
+test('the presenter demo account evolves when one more node of their own is added and completed', async () => {
+  const { PERSONAS } = await import('../src/lib/data/personas.ts');
+  const { buildCareerPath } = await import('../src/lib/engine.ts');
+  const { withMyNodes } = await import('../src/lib/customTree.ts');
+  const profile = PERSONAS.find(p => p.id === 'demo-hoyong').profile;
+  const path = buildCareerPath(profile, [], new Date('2026-12-04'), []);
+  assert(path.treeProgress.pct > 0);
+  const before = evolution(path.tree);
+  assert.deepEqual([before.stage, before.toNext], [1, 1]);
+  const win = { id: 'my-win', name: '생성형 AI 경진대회 우승', kind: '경험', weight: 3, prereq: [], done: true };
+  assert.equal(evolution(withMyNodes(path.tree, [win])).stage, 2);
+  assert.equal(evolution(withMyNodes(path.tree, [{ ...win, done: false }])).stage, 1);
+});

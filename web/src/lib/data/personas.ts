@@ -36,13 +36,18 @@ export const PERSONAS: { id: string; label: string; desc: string; profile: Profi
     },
   },
   {
-    // 본선 발표용: 발표자 본인 정보(자기 보고). 완료 노드는 본인이 밝힌 것만 넣었다
+    // 본선 발표용: 발표자 본인 정보(자기 보고). 자격·어학은 본인이 밝힌 것이고,
+    // 프로젝트 세 개(RAG·에이전트·수집 파이프라인)는 이 서비스(CUK Career AI)를 만든 일을 가리킨다.
+    // 완료 수는 발표 흐름에 맞췄다: '다음 진화까지 노드 1개'로 시작해, 마지막에 내 노드 하나를 추가·완료하면 진화한다.
     id: "demo-hoyong",
     label: "호용",
     desc: "인공지능학과 4학년 · AI 엔지니어",
     profile: {
       ...base, pseudoId: "demo-hoyong", admissionYear: 2021, departmentId: "ai", grade: 4, jobId: "ai-engineer",
-      skills: { "SK-TOEIC": "self", "SK-SQLD": "self", "SK-ADSP": "self", "CERT-BIGDATA": "self" },
+      skills: {
+        "SK-TOEIC": "self", "SK-SQLD": "self", "SK-ADSP": "self", "CERT-BIGDATA": "self",
+        "AI-PROJECT-RAG": "self", "AI-PROJECT-AGENT": "self", "AI-PROJECT-PIPELINE": "self",
+      },
       scores: { "SK-TOEIC": "835" },
     },
   },
