@@ -396,3 +396,18 @@ body {
 .fame-confetti { animation: fame-confetti 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .fame-row, .fame-rise, .fame-confetti { animation: none; } }
 
+/* 시스템 알림 창: 검은 바탕에 푸르게 빛나는 겹테, 모서리 장식, 위쪽 문양 */
+@keyframes system-glow { 0%, 100% { box-shadow: 0 0 0 1px #0a2a55, 0 0 16px rgb(30 143 255 / 0.5), inset 0 0 22px rgb(30 143 255 / 0.22); } 50% { box-shadow: 0 0 0 1px #0a2a55, 0 0 26px rgb(60 170 255 / 0.75), inset 0 0 30px rgb(30 143 255 / 0.32); } }
+@keyframes system-open { from { transform: scaleY(0.05); opacity: 0; } to { transform: none; opacity: 1; } }
+.system-window { position: relative; padding: 34px 20px 22px; text-align: center; color: #eef7ff; background: #02040c; border: 1px solid #2f9bff;
+  animation: system-open 0.35s ease-out both, system-glow 2.6s ease-in-out 0.35s infinite; }
+.system-window::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgb(111 208 255 / 0.55); pointer-events: none; }
+.system-corner { position: absolute; width: 22px; height: 22px; margin: -3px; border-top: 3px solid #8fdcff; border-left: 3px solid #8fdcff; filter: drop-shadow(0 0 5px #2f9bff); pointer-events: none; }
+.system-corner::after { content: ""; position: absolute; left: 5px; top: 5px; width: 6px; height: 6px; background: #8fdcff; transform: rotate(45deg); }
+.system-crest { position: absolute; left: 50%; top: 12px; width: 130px; height: 2px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #8fdcff 30%, #8fdcff 70%, transparent); filter: drop-shadow(0 0 5px #2f9bff); }
+.system-crest::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border: 2px solid #8fdcff; background: #02040c; transform: translate(-50%, -50%) rotate(45deg); }
+.system-title { font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; text-shadow: 0 0 10px rgb(111 208 255 / 0.7); }
+.system-btn { min-width: 7.5rem; padding: 4px 16px; border: 1px solid #8fdcff; font-size: 0.8rem; font-weight: 700; color: #eef7ff; box-shadow: 0 0 8px rgb(30 143 255 / 0.6), inset 0 0 8px rgb(30 143 255 / 0.3); }
+.system-btn:hover, .system-btn:focus-visible { background: rgb(30 143 255 / 0.25); }
+@media (prefers-reduced-motion: reduce) { .system-window { animation: none; box-shadow: 0 0 0 1px #0a2a55, 0 0 16px rgb(30 143 255 / 0.5); } }
+
