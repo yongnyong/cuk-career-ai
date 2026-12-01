@@ -15,7 +15,9 @@ import { useStore } from "@/lib/store";
 import { countsTowardTrack, dday, type TreeNode } from "@/lib/engine";
 import type { RecommendedQuest, TreeSignal } from "@/lib/types";
 import { formatScore, jobById, meetsTarget, scaleOf, skillById } from "@/lib/data/catalog";
-import { AskNodeButton, useAssistantNode } from "@/components/Assistant";
+import { AskNodeButton, useAssistantAsk, useAssistantNode } from "@/components/Assistant";
+import { NextMoves } from "@/components/NextMoves";
+import { coachQuestion, nextMoves } from "@/lib/nextMoves";
 import { StepsRoadmap } from "@/components/StepsRoadmap";
 import { SkillWave } from "@/components/SkillWave";
 import { questProgress } from "@/lib/quest";
@@ -322,7 +324,26 @@ function TreeView() {
   const saveMine = (nodes: CustomNode[]) => s.setProfile({ ...p, myNodes: { ...p.myNodes, [p.jobId]: nodes } });
   const setMineDone = (skill: string, done: boolean) => saveMine(myNodes.map((n) => (n.id === skill ? { ...n, done } : n)));
   const isMine = (skill: string) => myNodes.some((n) => n.id === skill);
-  const markDone = (skill: string) => (isMine(skill) ? setMineDone(skill, true) : s.setSkill(skill, "self"));
+  // 방금 완료한 노드. 다음 수 추천과 비서의 한마디가 이 값에 반응한다
+  const [lastDone, setLastDone] = useState<string | null>(null);
+  const markDone = (skill: string) => {
+    if (isMine(skill)) setMineDone(skill, true);
+    else s.setSkill(skill, "self");
+    setLastDone(skill);
+  };
+  const moves = useMemo(() => nextMoves(tree, { lastDone, recommended: questSkill }), [tree, lastDone, questSkill]);
+  const moveIds = useMemo(() => new Set(moves.map((move) => move.skill)), [moves]);
+  const coach = useAssistantAsk();
+  const coached = useRef<string | null>(null);
+  useEffect(() => {
+    // 시연 계정에서만: 완료가 트리에 반영되면, 새로 고른 다음 수를 비서에게 넘겨 한마디를 받는다
+    if (!lastDone || coached.current === lastDone || mode !== "employment" || !p.pseudoId.startsWith("demo-")) return;
+    const done = tree.find((node) => node.skill === lastDone);
+    if (!done || done.state === "none") return;
+    coached.current = lastDone;
+    coach.setOpen(true);
+    coach.ask(coachQuestion(done.name, moves), "/tree");
+  }, [lastDone, tree, moves, mode, p.pseudoId, coach]);
   const cancel = (skill: string) => (isMine(skill) ? setMineDone(skill, false) : (s.setScore(skill, ""), s.setSkill(skill, "none")));
   // 내 노드 추가·수정 창: parent가 있으면 그 노드 다음에 붙인다
   const [editing, setEditing] = useState<{ parent?: string; node?: CustomNode } | null>(null);
@@ -341,7 +362,7 @@ function TreeView() {
         id: n.skill,
         type: "skill",
         position: positionOf(n.skill)!,
-        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill, weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: view === "radial" && !focusLayout },
+        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill || moveIds.has(n.skill), weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: view === "radial" && !focusLayout },
       };
     });
     if (focusLayout) {
@@ -383,7 +404,7 @@ function TreeView() {
       edge.style = { ...edge.style, opacity: sel ? (edge.source === sel || edge.target === sel ? 1 : 0.12) : 0.4 };
     }
     return { nodes, edges: kept };
-  }, [tree, layout, radial, focusLayout, view, centered, weights, p.jobId, mode, newSet, now, proofs, questSkill, sel]);
+  }, [tree, layout, radial, focusLayout, view, centered, weights, p.jobId, mode, newSet, now, proofs, questSkill, sel, moveIds]);
 
   const newOpp = s.opportunities.find((o) => newSet.has(o.id) && tree.some((n) => n.opportunities.includes(o)));
   const activeQuest = s.followed
@@ -413,6 +434,7 @@ function TreeView() {
             <Legend />
             <span className="flex items-center gap-2 text-xs text-ink/60">전체 {questNodes.length}개 · 지금 도전 {readyCount}개 <GrowthReplayButton className="btn-ghost !px-2 !py-1 text-xs" /></span>
           </div>
+          {mode === "employment" && <NextMoves moves={moves} pulse={lastDone ?? ""} onPick={openNode} />}
           <div className="space-y-2 border-b border-line px-3 py-2">
             {focusLayout ? <>
               <nav className="flex flex-wrap items-center gap-1 text-xs" aria-label="자세히 보기 경로">
