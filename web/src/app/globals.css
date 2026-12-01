@@ -356,3 +356,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .next-move, .next-spin { animation: none; }
 }
+
+/* 노드 완료 도장: 고리가 퍼지고 불꽃이 튀고 CLEAR가 찍힌다 */
+@keyframes stamp-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes stamp-spark { 0% { transform: translate(-50%, -50%) translateX(20px) scaleX(0.4); opacity: 1; } 100% { transform: translate(-50%, -50%) translateX(150px) scaleX(1); opacity: 0; } }
+@keyframes stamp-mark { 0% { transform: scale(2.6) rotate(-8deg); opacity: 0; } 22% { transform: scale(0.92) rotate(-4deg); opacity: 1; } 34% { transform: scale(1.04) rotate(-4deg); } 80% { transform: scale(1) rotate(-4deg); opacity: 1; } 100% { transform: scale(1) rotate(-4deg); opacity: 0; } }
+.stamp-ring { animation: stamp-ring 0.7s ease-out both; }
+.stamp-ring-2 { animation-delay: 0.12s; }
+.stamp-spark { transform-origin: 0 50%; animation: stamp-spark 0.6s ease-out both; }
+.stamp-mark { animation: stamp-mark 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp-ring, .stamp-spark { animation: none; opacity: 0; }
+  .stamp-mark { animation: none; }
+}

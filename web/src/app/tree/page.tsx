@@ -17,6 +17,7 @@ import type { RecommendedQuest, TreeSignal } from "@/lib/types";
 import { formatScore, jobById, meetsTarget, scaleOf, skillById } from "@/lib/data/catalog";
 import { AskNodeButton, useAssistantAsk, useAssistantNode } from "@/components/Assistant";
 import { NextMoves } from "@/components/NextMoves";
+import { StampBurst } from "@/components/StampBurst";
 import { coachQuestion, nextMoves } from "@/lib/nextMoves";
 import { StepsRoadmap } from "@/components/StepsRoadmap";
 import { SkillWave } from "@/components/SkillWave";
@@ -330,7 +331,10 @@ function TreeView() {
     if (isMine(skill)) setMineDone(skill, true);
     else s.setSkill(skill, "self");
     setLastDone(skill);
+    const name = tree.find((node) => node.skill === skill)?.name ?? "";
+    setBurst((previous) => ({ id: (previous?.id ?? 0) + 1, name }));
   };
+  const [burst, setBurst] = useState<{ id: number; name: string } | null>(null);
   const moves = useMemo(() => nextMoves(tree, { lastDone, recommended: questSkill }), [tree, lastDone, questSkill]);
   const moveIds = useMemo(() => new Set(moves.map((move) => move.skill)), [moves]);
   const coach = useAssistantAsk();
@@ -432,9 +436,10 @@ function TreeView() {
         <div className={`relative flex ${view !== "steps" || focusLayout ? "h-[760px]" : "h-auto"} min-w-0 flex-col overflow-hidden rounded-lg border-2 border-edge bg-panel`}>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
             <Legend />
-            <span className="flex items-center gap-2 text-xs text-ink/60">전체 {questNodes.length}개 · 지금 도전 {readyCount}개 <GrowthReplayButton className="btn-ghost !px-2 !py-1 text-xs" /></span>
+            <span className="flex items-center gap-2 text-xs text-ink/60">전체 {questNodes.length}개 · 지금 도전 {readyCount}개 <GrowthReplayButton className="btn-ghost !px-2 !py-1 text-xs" intro /></span>
           </div>
           {mode === "employment" && <NextMoves moves={moves} pulse={lastDone ?? ""} onPick={openNode} goal={p.targetCompany} />}
+          {burst && <StampBurst key={burst.id} name={burst.name} />}
           <div className="space-y-2 border-b border-line px-3 py-2">
             {focusLayout ? <>
               <nav className="flex flex-wrap items-center gap-1 text-xs" aria-label="자세히 보기 경로">

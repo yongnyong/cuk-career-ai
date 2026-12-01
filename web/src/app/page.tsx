@@ -122,7 +122,7 @@ function Today() {
   return (
     <div className="space-y-8">
       <StatusWindow profile={p} treeProgress={treeProgress}>
-        <GrowthReplayButton />
+        <GrowthReplayButton intro />
         <Link href="/tree" className="btn-primary">
           스킬트리 열기 <ChevronRight size={16} />
         </Link>
