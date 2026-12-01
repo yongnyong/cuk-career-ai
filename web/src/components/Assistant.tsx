@@ -34,7 +34,6 @@ const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|
 export type AssistantNode = { name: string; skillId?: string; startupNodeId?: string; programId?: string };
 
 const CONVERSATION = "main";
-const START = ["나한테 맞는 공고 있어?", "다음에 뭘 준비하면 돼?", "Python 7일 학습 계획 짜줘"];
 const KIND: Record<string, string> = {
   interest: "관심", goal: "목표", education: "학력", training: "교육", certification: "자격증", job: "근무", internship: "인턴",
   project: "프로젝트", activity: "활동", award: "수상", skill: "기술", department: "학과", grade: "학년", study_time: "공부 시간",
@@ -563,9 +562,9 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
         {node && path.startsWith("/tree") && !showMemory && (
           <p className="mb-2 truncate text-[11px] text-ink/60">지금 보는 노드: <strong>{node.name}</strong> · 이 노드 기준으로 답해요</p>
         )}
-        {!showMemory && (!startupIntake || !msgs.length) && (
+        {!showMemory && startupIntake && !msgs.length && (
           <div className="mb-2 flex flex-wrap gap-1.5">
-            {(startupIntake ? ["아직 아이디어를 정하지 못했어요"] : START).map((x) => (
+            {["아직 아이디어를 정하지 못했어요"].map((x) => (
               <button key={x} className="rounded-full border border-line px-2.5 py-1 text-xs hover:bg-paper" disabled={busy} onClick={() => send(x)}>
                 {x}
               </button>
