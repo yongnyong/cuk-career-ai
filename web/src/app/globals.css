@@ -411,3 +411,19 @@ body {
 .system-btn:hover, .system-btn:focus-visible { background: rgb(30 143 255 / 0.25); }
 @media (prefers-reduced-motion: reduce) { .system-window { animation: none; box-shadow: 0 0 0 1px #0a2a55, 0 0 16px rgb(30 143 255 / 0.5); } }
 
+/* 기회 카드: 수배서(현상금 포스터). 누렇게 바랜 종이에 굵은 활자 */
+.wanted { position: relative; padding: 12px 14px 14px; color: #2b1a0c; border: 1px solid #6b4a22; border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 40%, #f1dfb1 0%, #e2c98f 62%, #c9a968 100%);
+  box-shadow: inset 0 0 26px rgb(90 55 15 / 0.45), 0 3px 8px rgb(0 0 0 / 0.5); }
+.wanted::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.4; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.wanted-head { margin-top: 2px; text-align: center; font-family: Rockwell, "Rockwell Extra Bold", "Roboto Slab", Georgia, serif; font-size: 2.6rem; font-weight: 900; line-height: 1; letter-spacing: 0.08em; transform: scaleY(1.25); transform-origin: top; margin-bottom: 14px; }
+.wanted-photo { position: relative; display: grid; place-items: center; height: 84px; border: 3px solid #2b1a0c; overflow: hidden;
+  background: repeating-linear-gradient(135deg, #b9975a 0 6px, #ae8b4f 6px 12px); box-shadow: inset 0 0 18px rgb(43 26 12 / 0.55); }
+.wanted-face { font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-size: 2.4rem; font-weight: 900; line-height: 1; color: #2b1a0c; text-shadow: 2px 2px 0 rgb(241 223 177 / 0.6); }
+.wanted-stamp { position: absolute; right: 8px; top: 8px; transform: rotate(8deg); border: 2px solid #a3201c; padding: 1px 6px; font-size: 0.7rem; font-weight: 900; color: #a3201c; background: rgb(241 223 177 / 0.7); }
+.wanted-rule { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: Rockwell, Georgia, "Noto Serif KR", Batang, serif; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.18em; }
+.wanted-rule::before, .wanted-rule::after { content: ""; flex: 1; height: 2px; background: #2b1a0c; }
+.wanted-name { margin-top: 4px; text-align: center; font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-size: 1.1rem; font-weight: 900; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wanted-bounty { flex-shrink: 0; font-family: Rockwell, Georgia, "Noto Serif KR", Batang, serif; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.04em; }
+
