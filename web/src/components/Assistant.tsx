@@ -508,10 +508,10 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
             )}
             {msgs.map((m, i) =>
               m.role === "user" ? (
-                <p key={i} className="chat-bubble wrap-anywhere">{m.text}</p>
+                <p key={i} className="chat-line wrap-anywhere"><span className="chat-who chat-who-me">[나] {profile?.pseudoId ?? "손님"}:</span>{m.text}</p>
               ) : (
-                <div key={i} className={`chat-system ${m.held ? "chat-system-held" : ""}`}>
-                  <span className="chat-system-tag" aria-hidden>SYSTEM</span>
+                <div key={i} className={`chat-line chat-line-sys ${m.held ? "chat-line-held" : ""}`}>
+                  <span className="chat-who chat-who-sys">[시스템] 하양이 비서:</span>
                   {answerBlocks(m.text)}
                   {m.held && i === msgs.length - 1 && retry && <button type="button" className="btn-ghost mt-2" disabled={busy} onClick={retry}>다시 시도</button>}
                   {!!m.needsConfirmation?.length && (
@@ -542,7 +542,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
                 </div>
               ),
             )}
-            {busy && <p className="chat-system chat-system-busy w-fit">처리 중…</p>}
+            {busy && <p className="chat-line chat-line-busy"><span className="chat-who chat-who-sys">[시스템]</span>하양이 비서가 입력 중…</p>}
           </>
         )}
       </div>
@@ -633,10 +633,11 @@ export function AssistantDock({ variant = "float" }: { variant?: "rail" | "float
   const shown = open ?? (window.matchMedia("(min-width: 640px)").matches && !/^\/(signup|login|onboarding)/.test(path));
   const rail = variant === "rail";
   return (
-    <div className={rail ? "sticky top-20 print:hidden" : "fixed bottom-20 right-4 z-40 sm:bottom-6 print:hidden"}>
+    <div className={rail ? "sticky top-20 print:hidden" : `fixed right-0 z-40 print:hidden ${shown ? "bottom-0" : "bottom-20 right-4 sm:bottom-6"}`}>
       {shown ? (
-        <div className={`window flex flex-col overflow-hidden ${rail ? "h-[calc(100vh-6.5rem)] w-full" : "h-[min(34rem,calc(100vh-8rem))] w-[min(24rem,calc(100vw-2rem))]"}`}>
-          <div className="flex items-center gap-2 border-b-2 border-edge bg-navy px-3 py-2 text-white">
+        <div className={`chat-overlay flex flex-col overflow-hidden ${rail ? "h-[calc(100vh-6.5rem)] w-full" : "h-[min(40rem,calc(100vh-4.5rem))] w-[min(24rem,100vw)]"}`}>
+          {/* 게임 화면 위에 겹쳐 뜨는 채팅창처럼 반투명하게, 화면 오른쪽 끝에 붙인다 */}
+          <div className="flex items-center gap-2 border-b border-white/15 bg-black/35 px-3 py-1.5 text-white">
             <Bot size={16} />
             <span className="flex-1 text-sm font-bold">CUK Career AI</span>
             <button onClick={() => setOpen(false)} aria-label="챗봇 닫기">
