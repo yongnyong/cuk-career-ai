@@ -387,3 +387,12 @@ body {
 .retro-chip { border-radius: 3px; padding: 2px 4px; color: #fff; font-weight: 700; line-height: 1; box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.3); }
 .retro-plate { border: 3px solid #2b2540; border-radius: 12px 4px 12px 4px; background: #fbf6e6; color: #241c2e; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12), 0 2px 0 rgb(0 0 0 / 0.5); }
 
+/* 명예의 전당: 순위표 줄이 차례로 들어오고, 시상대가 솟아오른다 */
+@keyframes fame-row { from { transform: translateX(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fame-rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fame-confetti { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(8px) rotate(135deg); } }
+.fame-row { animation: fame-row 0.35s ease-out both; }
+.fame-rise { animation: fame-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fame-confetti { animation: fame-confetti 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fame-row, .fame-rise, .fame-confetti { animation: none; } }
+

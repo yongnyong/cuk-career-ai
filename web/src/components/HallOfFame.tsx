@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Crown, ExternalLink, Star } from "lucide-react";
-import { fameFor, fameTree, mentorScore, type FameEntry } from "@/lib/data/hallOfFame";
+import { fameFor, fameTree, mentorScore } from "@/lib/data/hallOfFame";
 import { skillById } from "@/lib/data/catalog";
 import { getDepartment } from "@/lib/data/departments";
 import { toTreeNodes } from "@/lib/customTree";
@@ -21,44 +21,72 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
   const byId = new Map(entry.nodes.map((n) => [n.id, n]));
   const score = mentorScore(entry, profile.skills);
   const isMentor = profile.mentorId === entry.id;
+  // 순위는 인물의 우열이 아니라 '내가 그 길을 얼마나 따라잡았나'(따라잡기 점수) 순이다. 내 트리와 이어지는 단계가 없는 인물은 순위 없이 뒤에 둔다
+  const ranked = shown.map((e) => ({ e, s: mentorScore(e, profile.skills) }))
+    .sort((x, y) => Number(y.s.linked > 0) - Number(x.s.linked > 0) || y.s.score - x.s.score);
+  const podium = ranked.filter((x) => x.s.linked > 0).slice(0, 3);
+  const PODIUM = [{ at: 1, height: "h-16", tone: "from-[#cfd6e6] to-[#8f9bb5]" }, { at: 0, height: "h-24", tone: "from-gold to-[#f08a5d]" }, { at: 2, height: "h-11", tone: "from-[#e0a36b] to-[#a8683a]" }];
 
   return (
     <section className="card p-5">
       <h2 className="flex items-center gap-1.5 font-bold"><Crown size={16} className="text-gold" /> 명예의 전당 <span className="text-sm font-normal text-ink/60">따라 걷고 싶은 길을 멘토로 지정해 보세요</span></h2>
-      <div className="mt-4 grid gap-4 lg:grid-cols-[260px_1fr]">
-        <ul className="space-y-2">
-          {shown.map((e: FameEntry) => {
-            const s = mentorScore(e, profile.skills);
-            return (
-              <li key={e.id}>
-                {e === others.find((o) => shown.includes(o)) && <p className="mb-2 mt-3 text-xs text-ink/60">다른 학과</p>}
-                <button onClick={() => setOpenId(e.id)} className={`flex w-full items-center gap-3 rounded-md border p-3 text-left ${e.id === entry.id ? "border-go bg-go/10" : "border-line hover:border-go"}`}>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold to-[#f08a5d] font-display text-lg text-on-gold">{e.name[0]}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-1 font-bold">{e.name}
-                      {profile.mentorId === e.id && <span className="text-[10px] text-gold">내 멘토</span>}
-                    </span>
-                    <span className="block truncate text-xs text-ink/60">{e.role}</span>
-                    <span className="mt-0.5 flex flex-wrap gap-1 text-[10px]">
-                      <span className="rounded border border-line px-1">{e.field}</span>
-                      {e.departments.includes(profile.departmentId) && <span className="rounded bg-go/20 px-1 text-go">{dept} 추천</span>}
-                    </span>
-                  </span>
-                  {s.linked > 0 && <span className="text-right text-xs"><b className="block text-base text-gold">{s.score}</b>점</span>}
-                </button>
-              </li>
-            );
-          })}
-          {others.length > 0 && (
-            <li>
-              <button className="btn-ghost w-full !py-1 text-xs" onClick={() => setShowOthers((v) => !v)}>
+      <div className="mt-4">
+        <div className="grid overflow-hidden rounded-lg border-2 border-edge lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          {/* 순위표 */}
+          <div className="bg-gradient-to-b from-[#1b2a6b]/90 to-[#111a44]/90 p-3">
+            <p className="mb-2 flex items-center justify-between gap-2 rounded-md bg-[#0b1233]/70 px-3 py-1.5 text-sm font-bold">
+              <span>내 따라잡기 순위</span>
+              <span className="text-[11px] font-normal text-ink/60">내 트리와 겹치는 단계를 얼마나 했는지</span>
+            </p>
+            <ol className="space-y-1">
+              {ranked.map(({ e, s: sc }, index) => {
+                const rank = sc.linked > 0 ? index + 1 : null;
+                return (
+                  <li key={e.id}>
+                    <button onClick={() => setOpenId(e.id)} aria-pressed={e.id === entry.id}
+                      className={`fame-row flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left ${e.id === entry.id ? "bg-go/30 ring-2 ring-go" : "bg-white/5 hover:bg-white/10"}`} style={{ animationDelay: `${index * 0.05}s` }}>
+                      <span className={`w-6 shrink-0 text-center font-display text-lg ${rank === 1 ? "text-gold" : rank && rank <= 3 ? "text-white" : "text-ink/50"}`}>{rank ?? "-"}</span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-gradient-to-br from-gold to-[#f08a5d] font-display text-sm text-on-gold">{e.name[0]}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-1 truncate text-sm font-bold">{e.name}
+                          {profile.mentorId === e.id && <span className="shrink-0 rounded bg-gold px-1 text-[9px] text-on-gold">내 멘토</span>}
+                          {e.departments.includes(profile.departmentId) && <span className="shrink-0 rounded bg-go/30 px-1 text-[9px] font-normal text-go">{dept}</span>}
+                        </span>
+                        <span className="block truncate text-[11px] text-ink/60">{e.field} · {e.role}</span>
+                      </span>
+                      <span className="shrink-0 text-right font-display text-base text-gold">{sc.linked > 0 ? <>{sc.score}<span className="text-[10px] text-ink/60">점</span></> : <span className="text-[10px] font-normal text-ink/50">겹치는 단계 없음</span>}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            {others.length > 0 && (
+              <button className="btn-ghost mt-2 w-full !py-1 text-xs" onClick={() => setShowOthers((v) => !v)}>
                 {showOthers ? "내 학과 인물만 보기" : `다른 학과 인물도 보기 (${others.length})`}
               </button>
-            </li>
-          )}
-        </ul>
+            )}
+          </div>
+          {/* 시상대: 따라잡기 점수 1~3위 */}
+          <div className="relative flex min-h-56 items-end justify-center gap-2 overflow-hidden bg-gradient-to-b from-[#2a2f6b] via-[#3a3390] to-[#1b1d4a] px-3 pt-6" aria-label="따라잡기 점수 시상대">
+            {[["8%", "12%", "#f7c63d"], ["22%", "30%", "#2fd39a"], ["70%", "10%", "#ff7ab6"], ["86%", "26%", "#46a6ff"], ["52%", "6%", "#f7c63d"], ["38%", "18%", "#ff7ab6"]].map(([left, top, color]) =>
+              <span key={left} className="fame-confetti absolute size-2 rotate-45" style={{ left, top, background: color }} />)}
+            {podium.length === 0 && <p className="self-center pb-6 text-sm text-ink/70">내 트리와 겹치는 단계를 완료하면 시상대에 올라와요.</p>}
+            {PODIUM.filter((slot) => podium[slot.at]).map((slot) => {
+              const { e, s: sc } = podium[slot.at];
+              return (
+                <button key={e.id} onClick={() => setOpenId(e.id)} className="fame-rise flex w-[30%] max-w-36 flex-col items-center" style={{ animationDelay: `${0.15 * (2 - slot.at)}s` }}>
+                  {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
+                  <span className={`grid place-items-center rounded-full border-[3px] border-white bg-gradient-to-br from-gold to-[#f08a5d] font-display text-on-gold shadow-[0_4px_0_rgb(0_0_0/0.35)] ${slot.at === 0 ? "size-16 text-3xl" : "size-12 text-xl"}`}>{e.name[0]}</span>
+                  <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
+                  <span className="font-display text-xs text-gold">{sc.score}점</span>
+                  <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <div className="space-y-3">
+        <div className="mt-4 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h3 className="text-lg font-bold">{entry.name} <span className="text-sm font-normal text-ink/60">{entry.role}</span></h3>
