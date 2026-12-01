@@ -444,3 +444,11 @@ body {
 .chat-line-busy .chat-who-sys { color: #ffe14d; }
 @media (prefers-reduced-motion: reduce) { .chat-line, .chat-line-busy { animation: none; } }
 
+/* 트리 생성 연출의 카드 등장: 뒤에서 빛줄기가 돌고, 카드가 옆으로 뒤집히며 튀어나온다 */
+@keyframes card-flip { 0% { transform: perspective(700px) rotateY(95deg) scale(0.5); filter: brightness(3); } 55% { transform: perspective(700px) rotateY(-12deg) scale(1.08); filter: brightness(1.4); } 100% { transform: perspective(700px) rotateY(0) scale(1); filter: none; } }
+@keyframes card-rays { to { transform: rotate(360deg); } }
+.card-flip { position: relative; margin: 90px 70px; animation: card-flip 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; filter: drop-shadow(0 0 24px rgb(247 198 61 / 0.8)); }
+.card-rays { background: repeating-conic-gradient(from 0deg, rgb(247 198 61 / 0.38) 0deg 9deg, transparent 9deg 22deg);
+  mask-image: radial-gradient(circle, #000 12%, transparent 68%); -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 68%); animation: card-rays 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .card-flip, .card-rays { animation: none; } }
+

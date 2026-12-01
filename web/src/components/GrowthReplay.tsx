@@ -12,6 +12,7 @@ import { BIG_BEAT, creationScript, replayScript, replayState } from "@/lib/growt
 import type { TreeNode } from "@/lib/engine";
 import { HayangFigure, useTitles } from "@/components/Hayang";
 import { HOME_PROOFS } from "@/lib/hayang";
+import { NodeBox } from "@/components/quest-ui";
 
 const RADIUS = { 1: 11, 2: 15, 3: 21 } as const;
 
@@ -57,7 +58,7 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
   // 천천히 찍히는 동안에는 노드를 화면 가운데에 크게 하나씩 보여 주고, 빨라지면 아래 한 줄로만 넘긴다
   const step = state.current.type === "node" || state.current.type === "spawn" ? state.current : null;
   const big = step && step.ms >= BIG_BEAT ? step : null;
-  const bigDone = !big || big.type === "node" || big.done;
+  const revealNode = big ? tree.find((n) => n.skill === big.skill) : undefined;
   const goalTitle = jobById(p.jobId)?.name ?? "목표 직무";
 
   return createPortal(
@@ -118,9 +119,14 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
         {evolving && <p className="grow-banner absolute inset-x-0 top-6 text-center font-display text-2xl text-gold">하양이 진화! {stageTitle(evolving.to, outfit)}</p>}
         {big && (
           <div key={big.skill} className="spawn-card pointer-events-none absolute inset-0 grid place-items-center" style={{ animationDuration: `${big.ms}ms` }}>
-            <div className="flex max-w-[90%] flex-col items-center gap-3 rounded-2xl bg-paper/80 px-8 py-6 text-center">
-              <span className={`grid size-28 place-items-center rounded-full border-4 text-5xl font-bold ${bigDone ? "border-ok bg-ok/20 text-ok" : "border-go bg-go/20 text-go"}`}>{bigDone ? "✓" : "＋"}</span>
-              <p className="text-3xl font-bold leading-tight sm:text-4xl">{big.name}</p>
+            {/* 카드 뽑기처럼: 빛줄기가 도는 가운데 스킬 카드가 뒤집히며 크게 나타난다 */}
+            <div className="relative grid place-items-center">
+              <span className="card-rays absolute size-[30rem] max-w-[95vw] rounded-full" />
+              {revealNode
+                ? <div className="card-flip" style={{ animationDuration: `${Math.min(big.ms, 600)}ms` }}>
+                    <div className="scale-[2.1]"><NodeBox node={revealNode} now={s.nowDate} weight={weights.get(revealNode.skill)?.tier ?? 2} compact /></div>
+                  </div>
+                : <p className="relative text-3xl font-bold leading-tight sm:text-4xl">{big.name}</p>}
             </div>
           </div>
         )}
