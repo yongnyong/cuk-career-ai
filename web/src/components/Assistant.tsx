@@ -18,7 +18,7 @@ type Attachment = { id: string; filename: string };
 export type AssistantMsg = { role: "user" | "bot"; text: string; opportunities?: OppRef[]; memoryUpdated?: boolean; needsConfirmation?: string[]; held?: boolean; document?: DocumentRef | null };
 type Fact = { id: string; kind: string; value: string; source: string; progress?: string | null };
 type ChatResult = { answer: string; memoryUpdated?: boolean; needsConfirmation?: string[]; opportunities?: OppRef[]; startupPlanUpdated?: boolean; document?: DocumentRef | null };
-type PendingChat = { owner: string | null; body: string; act?: string };
+type PendingChat = { owner: string | null; body: string; act?: string; pseudoId?: string };
 // 비서가 제안하고 서버 규칙이 확정한 화면 동작. 실행과 저장은 여기(브라우저)에서 한다
 type AgentAction =
   | { type: "add_node"; name: string; kind: SkillKind }
@@ -195,10 +195,13 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       .catch(() => { if (activeOwner.current === owner) setMem({ owner, facts: [] }); });
   }, [call, owner]);
 
-  // 말로 시킨 동작: 서버가 확정한 것만 화면에 반영한다. 동작이 없으면 null(평소 대화로 넘어간다)
+  // 말로 시킨 동작: 서버가 확정한 동작 목록만 받아 온다. 동작이 없으면 null(평소 대화로 넘어간다)
   const tree = s.careerPath?.tree;
   const { profile, setProfile, setSkill } = s;
-  const act = useCallback(async (message: string): Promise<AssistantMsg | null> => {
+  // 응답을 기다리는 사이 계정이나 프로필이 바뀔 수 있으므로, 반영할 때는 그 시점의 프로필을 다시 읽는다
+  const liveProfile = useRef(profile);
+  useEffect(() => { liveProfile.current = profile; }, [profile]);
+  const act = useCallback(async (message: string): Promise<{ reply: string; actions: AgentAction[] } | null> => {
     if (!profile || !tree) return null;
     try {
       const r = await call("/act", { method: "POST", signal: AbortSignal.timeout(20_000), body: JSON.stringify({
@@ -207,26 +210,32 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       }) });
       const d = r.ok ? await r.json() : null;
       const actions: AgentAction[] = Array.isArray(d?.actions) ? d.actions : [];
-      if (!actions.length) return null;
-      let next = profile;
-      const completed: string[] = [];
-      for (const a of actions) {
-        const mine = next.myNodes?.[next.jobId] ?? [];
-        if (a.type === "add_node") {
-          if (mine.length < LIMITS.nodes) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: [...mine, { ...newNode(a.name), kind: a.kind, weight: 3 }] } };
-        } else if (a.type === "complete_node") {
-          if (mine.some((n) => n.id === a.id)) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: mine.map((n) => (n.id === a.id ? { ...n, done: true } : n)) } };
-          else completed.push(a.id);
-        } else if (a.type === "set_target_company") next = { ...next, targetCompany: a.company };
-        else if (a.type === "clear_target_company") next = { ...next, targetCompany: undefined };
-      }
-      if (next !== profile) setProfile(next);
-      completed.forEach((id) => setSkill(id, "self"));
-      return { role: "bot", text: typeof d.reply === "string" && d.reply ? d.reply : "화면에 반영했어요." };
+      return actions.length ? { reply: typeof d.reply === "string" && d.reply ? d.reply : "화면에 반영했어요.", actions } : null;
     } catch {
       return null;
     }
-  }, [call, profile, setProfile, setSkill, tree]);
+  }, [call, profile, tree]);
+
+  // 확정된 동작을 지금 화면의 프로필에 반영한다. 요청을 보낸 계정의 프로필이 아니면 아무것도 하지 않는다
+  const applyActions = useCallback((actions: AgentAction[], pseudoId: string) => {
+    const current = liveProfile.current;
+    if (!current || current.pseudoId !== pseudoId) return false;
+    let next: Profile = current;
+    const completed: string[] = [];
+    for (const a of actions) {
+      const mine = next.myNodes?.[next.jobId] ?? [];
+      if (a.type === "add_node") {
+        if (mine.length < LIMITS.nodes) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: [...mine, { ...newNode(a.name), kind: a.kind, weight: 3 }] } };
+      } else if (a.type === "complete_node") {
+        if (mine.some((n) => n.id === a.id)) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: mine.map((n) => (n.id === a.id ? { ...n, done: true } : n)) } };
+        else completed.push(a.id);
+      } else if (a.type === "set_target_company") next = { ...next, targetCompany: a.company };
+      else if (a.type === "clear_target_company") next = { ...next, targetCompany: undefined };
+    }
+    if (next !== current) setProfile(next);
+    completed.forEach((id) => setSkill(id, "self"));
+    return true;
+  }, [setProfile, setSkill]);
 
   const send = useCallback(
     async (request: PendingChat) => {
@@ -234,11 +243,11 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       lock.current = request;
       setPending(request);
       setFailed(null);
-      if (request.act) {
+      if (request.act && request.pseudoId) {
         const done = await act(request.act);
-        if (lock.current !== request) return;
-        if (done) {
-          setMsgs((m) => [...m, done]);
+        if (lock.current !== request || activeOwner.current !== request.owner) return;
+        if (done && applyActions(done.actions, request.pseudoId)) {
+          setMsgs((m) => [...m, { role: "bot", text: done.reply }]);
           lock.current = null;
           setPending(null);
           return;
@@ -261,7 +270,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       lock.current = null;
       setPending(null);
     },
-    [setMsgs, call, owner, refreshStartupPlan, memory, loadMemory, act],
+    [setMsgs, call, owner, refreshStartupPlan, memory, loadMemory, act, applyActions],
   );
 
   const ask = useCallback((q: string, path: string, options?: { startupIntake?: boolean; node?: AssistantNode }) => {
@@ -270,7 +279,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     setMsgs((m) => [...m, { role: "user", text: message }]);
     const requestId = `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
     const acting = !options?.startupIntake && !options?.node && ACTION_HINT.test(message) ? message : undefined;
-    void send({ owner, act: acting, body: JSON.stringify({
+    void send({ owner, act: acting, pseudoId: s.profile?.pseudoId, body: JSON.stringify({
       message, conversationId: CONVERSATION, requestId, context: {
         ...screen(path, s.profile, options?.node ?? node),
         ...(!options?.startupIntake && attachment && { documentId: attachment.id }),

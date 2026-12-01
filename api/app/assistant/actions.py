@@ -22,6 +22,8 @@ KINDS = ("역량", "자격증", "어학", "교육", "프로젝트", "경험")
 TYPES = ("add_node", "complete_node", "set_target_company", "clear_target_company")
 DEMO_ID = re.compile(r"^[a-z0-9-]{1,40}$")
 LIMIT = 20  # 계정별 분당 요청 수
+DEMO_LIMIT = 60  # 시연 계정 전체의 분당 요청 수(시연 계정 이름은 누구나 지어 보낼 수 있으므로 이름별 상한만으로는 부족하다)
+MAX_OWNERS = 2000  # 요청 기록을 들고 있는 계정 수의 상한
 MAX_ACTIONS = 2
 
 INSTRUCTION = """
@@ -53,7 +55,7 @@ SCHEMA = object_schema(
 
 class NodeRef(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    id: str = Field(min_length=1, max_length=80)
+    id: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_.:\-]+$")
     name: str = Field(min_length=1, max_length=80)
     done: bool = False
 
@@ -134,14 +136,16 @@ def summary(actions: list[dict]) -> str:
 
 
 def propose(model, request: ActRequest) -> dict:
-    data = {"message": redact(request.message), "target_company": request.targetCompany or "",
-            "nodes": [{"id": n.id, "name": n.name, "done": n.done} for n in request.nodes]}
+    # 모델에 보내기 전에 가린다. 내 노드 이름과 목표 기업은 사용자가 직접 적은 글이라 개인정보가 섞일 수 있다
+    data = {"message": redact(request.message), "target_company": redact(request.targetCompany or ""),
+            "nodes": [{"id": n.id, "name": redact(n.name), "done": n.done} for n in request.nodes]}
     return generate_for(model, "actions", INSTRUCTION, data, SCHEMA)
 
 
 def make_actions_router(model_of, session_user):
     router = APIRouter()
     recent: dict[str, deque[float]] = {}
+    demo_recent: deque[float] = deque()
     lock = Lock()
 
     def owner_of(user, demo_id: str | None) -> str:
@@ -156,15 +160,24 @@ def make_actions_router(model_of, session_user):
         owner = owner_of(user, x_demo_id)
         with lock:
             now = time.monotonic()
+            if not user:  # 시연 요청 전체에 상한을 둔다
+                while demo_recent and now - demo_recent[0] > 60:
+                    demo_recent.popleft()
+                if len(demo_recent) >= DEMO_LIMIT:
+                    raise HTTPException(429, "시연 요청이 많아요. 잠시 뒤 다시 시도해 주세요.", headers={"Retry-After": "30"})
+            if owner not in recent and len(recent) >= MAX_OWNERS:
+                for key in [k for k, v in recent.items() if not v or now - v[-1] > 60]:
+                    recent.pop(key, None)
+                if len(recent) >= MAX_OWNERS:
+                    raise HTTPException(429, "요청이 많아요. 잠시 뒤 다시 시도해 주세요.", headers={"Retry-After": "30"})
             stamps = recent.setdefault(owner, deque())
             while stamps and now - stamps[0] > 60:
                 stamps.popleft()
             if len(stamps) >= LIMIT:
                 raise HTTPException(429, "요청이 많아요. 잠시 뒤 다시 시도해 주세요.")
             stamps.append(now)
-            if len(recent) > 2000:  # 오래된 계정 기록 정리
-                for key in [k for k, v in recent.items() if not v or now - v[-1] > 60][:1000]:
-                    recent.pop(key, None)
+            if not user:
+                demo_recent.append(now)
         try:
             proposed = propose(model_of(), body)
         except (AssistantError, OSError, ValueError):

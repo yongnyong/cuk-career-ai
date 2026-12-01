@@ -95,3 +95,23 @@ def test_endpoint_returns_confirmed_actions_and_falls_back_quietly(monkeypatch):
     monkeypatch.setattr(main.assistant_service, "model", Fake(error=ModelUnavailable("x")))
     assert c.post("/api/assistant/act", json=body, headers={"x-demo-id": "demo-hoyong"}).json() == {"reply": "", "actions": []}
     assert c.post("/api/assistant/act", json={**body, "extra": 1}, headers={"x-demo-id": "demo-hoyong"}).status_code == 422
+
+
+def test_model_input_is_redacted_and_demo_requests_share_a_cap(monkeypatch):
+    fake = Fake({"reply": "", "actions": []})
+    request = actions.ActRequest(message="내 번호는 010-1234-5678이야", targetCompany="연락처 010-9999-8888",
+                                 nodes=[{"id": "my-1", "name": "멘토 010-2222-3333에게 연락", "done": False}])
+    actions.propose(fake, request)
+    sent = str(fake.seen[0])
+    assert "010-1234-5678" not in sent and "010-2222-3333" not in sent and "010-9999-8888" not in sent
+    c = TestClient(main.app)
+    bad = {"message": "추가해 줘", "nodes": [{"id": "나쁜 id <script>", "name": "x", "done": False}]}
+    assert c.post("/api/assistant/act", json=bad, headers={"x-demo-id": "demo-hoyong"}).status_code == 422
+    # 시연 계정 이름을 바꿔 가며 보내도 시연 전체 상한에 걸린다
+    monkeypatch.setattr(main.assistant_service, "model", fake)
+    monkeypatch.setattr(actions, "DEMO_LIMIT", 3)
+    fresh = TestClient(main.app)
+    main.app.router.routes[:] = [r for r in main.app.router.routes if getattr(r, "path", "") != "/api/assistant/act"]
+    main.app.include_router(actions.make_actions_router(lambda: fake, main.session_user))
+    codes = [fresh.post("/api/assistant/act", json={"message": "목표 추가", "nodes": []}, headers={"x-demo-id": f"demo-x{i}"}).status_code for i in range(5)]
+    assert codes == [200, 200, 200, 429, 429]
