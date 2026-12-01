@@ -508,9 +508,10 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
             )}
             {msgs.map((m, i) =>
               m.role === "user" ? (
-                <p key={i} className="ml-auto w-fit max-w-[85%] wrap-anywhere rounded-lg bg-navy px-3 py-2 text-sm text-white">{m.text}</p>
+                <p key={i} className="chat-bubble wrap-anywhere">{m.text}</p>
               ) : (
-                <div key={i} className={`max-w-[92%] rounded-lg border px-3 py-2 text-sm ${m.held ? "border-dashed border-line bg-paper" : "border-line bg-panel"}`}>
+                <div key={i} className={`chat-system ${m.held ? "chat-system-held" : ""}`}>
+                  <span className="chat-system-tag" aria-hidden>SYSTEM</span>
                   {answerBlocks(m.text)}
                   {m.held && i === msgs.length - 1 && retry && <button type="button" className="btn-ghost mt-2" disabled={busy} onClick={retry}>다시 시도</button>}
                   {!!m.needsConfirmation?.length && (
@@ -541,7 +542,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
                 </div>
               ),
             )}
-            {busy && <p className="text-sm text-ink/60">처리 중…</p>}
+            {busy && <p className="chat-system chat-system-busy w-fit">처리 중…</p>}
           </>
         )}
       </div>
