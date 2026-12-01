@@ -452,3 +452,11 @@ body {
   mask-image: radial-gradient(circle, #000 12%, transparent 68%); -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 68%); animation: card-rays 6s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .card-flip, .card-rays { animation: none; } }
 
+/* 알림 창: 시스템 창의 푸른 판. 머리글 위아래로 빛나는 선이 지나간다 */
+.system-blue { padding: 30px 18px 16px; background: linear-gradient(180deg, rgb(24 74 150 / 0.92), rgb(12 44 104 / 0.92) 55%, rgb(8 30 78 / 0.94)); }
+.system-notice-head { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 10px; padding: 8px 0;
+  border-top: 1px solid rgb(143 220 255 / 0.7); border-bottom: 1px solid rgb(143 220 255 / 0.7); box-shadow: 0 -6px 12px -8px #2f9bff, 0 6px 12px -8px #2f9bff;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-size: 1.35rem; font-weight: 700; text-shadow: 0 0 10px rgb(111 208 255 / 0.8); }
+.system-bang { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 2px solid #eef7ff; border-radius: 50%; font-size: 0.95rem; font-weight: 900; color: #ff8fa3; }
+.system-msg { font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-weight: 700; color: #f4faff; text-shadow: 0 0 8px rgb(111 208 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.6); }
+
