@@ -12,7 +12,7 @@ import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as Late
-from threading import Lock
+from threading import BoundedSemaphore, Lock
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -32,6 +32,7 @@ MAX_OWNERS = 2000  # 요청 기록을 들고 있는 계정 수의 상한
 MAX_ACTIONS = 2
 WAIT = 8  # 모델을 기다리는 시간(초). 넘으면 아래 규칙으로 처리한다(화면 앞에서 오래 멈추지 않게)
 _POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="act")
+_SLOTS = BoundedSemaphore(4)  # 모델에 동시에 물어보는 수. 늦은 요청이 자리를 다 차지하면 줄 세우지 않고 규칙으로 처리한다
 
 INSTRUCTION = """
 너는 대학생 진로 스킬트리 앱의 조작 도우미다. 사용자의 말 한마디를 읽고, 화면에서 실행할 동작을 제안한다.
@@ -245,9 +246,13 @@ def make_actions_router(model_of, session_user):
                 demo_recent.append(now)
         proposed, late = None, False
         try:
-            proposed = _POOL.submit(propose, model_of(), body).result(timeout=WAIT)
+            if not _SLOTS.acquire(blocking=False):
+                raise Late()  # 자리가 없다. 기다리는 줄을 만들지 않는다
+            job = _POOL.submit(propose, model_of(), body)
+            job.add_done_callback(lambda _: _SLOTS.release())  # 늦게 끝나거나 취소돼도 그때 자리를 돌려준다
+            proposed = job.result(timeout=WAIT)
         except Late:
-            late = True  # 모델이 늦는다. 기다리지 않고 규칙으로 처리한다(요청은 뒤에서 끝난다)
+            late = True  # 모델이 늦는다. 기다리지 않고 규칙으로 처리한다(이미 보낸 요청은 뒤에서 끝난다)
         except (AssistantError, OSError, ValueError):
             late = True
         if late:

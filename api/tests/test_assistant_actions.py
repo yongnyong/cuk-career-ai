@@ -177,3 +177,27 @@ def test_slow_model_does_not_hold_the_screen(monkeypatch):
     r = c.post("/api/assistant/act", json={"message": "나 삼성 입사하기", "nodes": NODES}, headers={"x-demo-id": "demo-slow"}).json()
     assert clock.monotonic() - started < 1.2
     assert r["actions"] == [{"type": "set_target_company", "company": "삼성"}] and r["source"] == "rule"
+
+
+def test_no_queue_builds_up_when_every_model_slot_is_busy(monkeypatch):
+    from threading import BoundedSemaphore
+
+    class Counting:
+        calls = 0
+
+        def generate(self, instruction, data, schema):
+            Counting.calls += 1
+            return {"reply": "", "actions": []}
+
+    full = BoundedSemaphore(1)
+    full.acquire()  # 자리가 모두 찬 상태
+    monkeypatch.setattr(actions, "_SLOTS", full)
+    monkeypatch.setattr(main.assistant_service, "model", Counting())
+    c = TestClient(main.app)
+    r = c.post("/api/assistant/act", json={"message": "나 삼성 입사하기", "nodes": NODES}, headers={"x-demo-id": "demo-full"}).json()
+    assert Counting.calls == 0 and r["source"] == "rule"
+    full.release()
+    c.post("/api/assistant/act", json={"message": "나 삼성 입사하기", "nodes": NODES}, headers={"x-demo-id": "demo-full"})
+    assert Counting.calls == 1
+    assert full.acquire(timeout=2)  # 끝난 요청이 자리를 돌려줬다
+
