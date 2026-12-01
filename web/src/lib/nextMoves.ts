@@ -30,10 +30,15 @@ export function nextMoves(tree: readonly TreeNode[], { lastDone, recommended, co
     return { node, index, score, reason: reasons[0]?.[1] ?? "지금 바로 시작할 수 있어요" };
   });
   scored.sort((a, b) => b.score - a.score || a.node.depth - b.node.depth || a.index - b.index);
-  return scored.slice(0, count).map(({ node, score, reason }) => ({ skill: node.skill, name: node.name, reason, score }));
+  // 어학 시험은 서로 대신할 수 있는 선택지라 셋 안에 하나만 넣는다
+  let language = false;
+  const picked = scored.filter(({ node }) => node.kind !== "어학" || (!language && (language = true)));
+  return picked.slice(0, count).map(({ node, score, reason }) => ({ skill: node.skill, name: node.name, reason, score }));
 }
 
 /** 완료 직후 비서에게 보내는 질문. 고른 셋을 그대로 넘겨 비서의 설명이 트리의 강조와 어긋나지 않게 한다 */
+// 목표 기업은 질문에 넣지 않는다. 넣으면 비서가 '저장된 목표와 다르다'며 기억을 고칠지 되묻는다.
+// 목표는 비서에게 한 번 말해 기억시키면(예: "목표를 삼성전자 입사로 정정해 줘") 이후 답에 반영된다.
 export function coachQuestion(doneName: string, moves: readonly NextMove[]): string {
   if (!moves.length) return `방금 ‘${doneName}’ 노드를 완료했어. 이제 뭘 하면 좋을지 짧게 알려줘.`;
   const names = moves.map((move) => `‘${move.name}’`).join(", ");

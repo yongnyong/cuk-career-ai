@@ -340,9 +340,9 @@ function TreeView() {
     if (!lastDone || coached.current === lastDone || mode !== "employment" || !p.pseudoId.startsWith("demo-")) return;
     const done = tree.find((node) => node.skill === lastDone);
     if (!done || done.state === "none") return;
-    coached.current = lastDone;
+    if (coach.busy) return; // 비서가 답하는 중이면 끝난 뒤에 보낸다
     coach.setOpen(true);
-    coach.ask(coachQuestion(done.name, moves), "/tree");
+    if (coach.ask(coachQuestion(done.name, moves), "/tree")) coached.current = lastDone;
   }, [lastDone, tree, moves, mode, p.pseudoId, coach]);
   const cancel = (skill: string) => (isMine(skill) ? setMineDone(skill, false) : (s.setScore(skill, ""), s.setSkill(skill, "none")));
   // 내 노드 추가·수정 창: parent가 있으면 그 노드 다음에 붙인다
@@ -434,7 +434,7 @@ function TreeView() {
             <Legend />
             <span className="flex items-center gap-2 text-xs text-ink/60">전체 {questNodes.length}개 · 지금 도전 {readyCount}개 <GrowthReplayButton className="btn-ghost !px-2 !py-1 text-xs" /></span>
           </div>
-          {mode === "employment" && <NextMoves moves={moves} pulse={lastDone ?? ""} onPick={openNode} />}
+          {mode === "employment" && <NextMoves moves={moves} pulse={lastDone ?? ""} onPick={openNode} goal={p.targetCompany} />}
           <div className="space-y-2 border-b border-line px-3 py-2">
             {focusLayout ? <>
               <nav className="flex flex-wrap items-center gap-1 text-xs" aria-label="자세히 보기 경로">

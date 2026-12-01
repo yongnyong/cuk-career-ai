@@ -123,7 +123,10 @@ export function StatusWindow({ profile, children, treeProgress }: {
           <p className="flex flex-wrap items-center gap-1.5 text-sm text-ink/65">
             <EquippedTitle /> {dept?.name} {profile.grade}학년 · {profile.pseudoId}
           </p>
-          <h1 className="text-xl font-bold">{careerInterestOf(profile) === 'startup' ? '창업 준비' : `취업 · ${job?.name}`}</h1>
+          <h1 className="text-xl font-bold">
+            {careerInterestOf(profile) === 'startup' ? '창업 준비' : `취업 · ${job?.name}`}
+            {profile.targetCompany && <span className="ml-2 align-middle text-sm font-bold text-gold">목표 · {profile.targetCompany} 입사</span>}
+          </h1>
           <div className="mt-2 flex items-center gap-2">
             <div className="exp flex-1" role="progressbar" aria-valuenow={prog.pct} aria-valuemin={0} aria-valuemax={100} aria-label="경험치">
               <div className="h-full bg-gradient-to-r from-go to-edge transition-all" style={{ width: `${prog.pct}%` }} />

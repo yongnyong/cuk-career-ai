@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 import type { NextMove } from "@/lib/nextMoves";
 
 /** 스킬트리 위의 '다음 수' 띠. 노드를 완료하면 잠깐 다시 고르는 모습을 보여 주고 새 추천 셋을 띄운다 */
-export function NextMoves({ moves, pulse, onPick }: { moves: NextMove[]; pulse: string; onPick: (skill: string) => void }) {
+export function NextMoves({ moves, pulse, onPick, goal }: { moves: NextMove[]; pulse: string; onPick: (skill: string) => void; goal?: string }) {
   const [settled, setSettled] = useState(pulse);
   useEffect(() => {
     const timer = window.setTimeout(() => setSettled(pulse), 700);
@@ -16,7 +16,7 @@ export function NextMoves({ moves, pulse, onPick }: { moves: NextMove[]; pulse: 
     <div className="border-b border-line bg-go/5 px-3 py-2" aria-live="polite">
       <p className="flex items-center gap-1.5 text-xs font-bold text-go">
         <Sparkles size={13} className={thinking ? "next-spin" : ""} />
-        {thinking ? "방금 찍은 노드를 반영해 다음 수를 다시 고르는 중…" : "AI 추천 · 지금 찍으면 좋은 노드"}
+        {thinking ? "방금 찍은 노드를 반영해 다음 수를 다시 고르는 중…" : `AI 추천 · ${goal ? `${goal} 입사까지 ` : ""}지금 찍으면 좋은 노드`}
       </p>
       <ol className={`mt-1.5 grid gap-1.5 sm:grid-cols-3 ${thinking ? "next-thinking" : ""}`}>
         {moves.map((move, index) => (

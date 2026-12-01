@@ -240,7 +240,8 @@ export interface Profile {
   startup?: { stage?: string; region?: string; birthYear?: number }; // 점수제·등급제 자격의 내 점수·등급(자기 보고)
   title?: string; // 장착한 칭호 id(하양이 도감에서 고름)
   myNodes?: Record<string, CustomNode[]>; // 스킬트리에 직접 추가한 노드(직무 id별, 예: 희망 기업 직무 인터뷰)
-  mentorId?: string; // 명예의 전당에서 멘토로 지정한 사람
+  mentorId?: string; // 명예의 전당에서 멘토로 지정한 사람
+  targetCompany?: string; // 가고 싶은 기업(선택). 화면 표시와 비서 질문에 쓴다
   createdAt: string;
 }
 

@@ -38,6 +38,9 @@ test('open postings and employer requirements outrank a plain track node', () =>
   assert.deepEqual(moves.map(m => m.skill), ['POSTED', 'ASKED', 'PLAIN']);
   assert.equal(moves[0].reason, '지금 열린 공고 2건이 이 준비를 봐요');
   assert.equal(moves[1].reason, '공고 1곳이 필수로 적었어요');
+  // 어학 시험은 셋 안에 하나만
+  const lang = id => node(id, { kind: '어학', opportunities: [posting(id + '1'), posting(id + '2'), posting(id + '3')] });
+  assert.deepEqual(nextMoves([lang('OPIC'), lang('JLPT'), lang('HSK'), node('PLAIN', { required: true }), node('OTHER')]).map(m => m.skill), ['OPIC', 'PLAIN', 'OTHER']);
 });
 
 test('every employment demo account gets three suggestions that react to a completion', () => {
