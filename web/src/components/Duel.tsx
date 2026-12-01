@@ -39,6 +39,44 @@ function Plate({ who, numbers }: { who: Duelist; numbers?: boolean }) {
   );
 }
 
+/** 대전 화면에서 내 쪽에 세우는 하양이 뒷모습(직접 그린 그림: 복슬복슬한 털, 양옆 뿔, 과잠 등판, 꼬리) */
+function HayangBack() {
+  const line = { stroke: "#2b2540", strokeWidth: 2.5, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 120 150" className="h-40 w-32 drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)]" role="img" aria-label="하양이 뒷모습">
+      {/* 다리와 신발 */}
+      <rect x="44" y="124" width="12" height="16" rx="5" fill="#fff" {...line} />
+      <rect x="64" y="124" width="12" height="16" rx="5" fill="#fff" {...line} />
+      <ellipse cx="50" cy="141" rx="9" ry="5" fill="#2b2540" />
+      <ellipse cx="70" cy="141" rx="9" ry="5" fill="#2b2540" />
+      {/* 과잠 소매와 등판 */}
+      <rect x="22" y="86" width="16" height="34" rx="8" fill="#f4f1ea" {...line} />
+      <rect x="82" y="86" width="16" height="34" rx="8" fill="#f4f1ea" {...line} />
+      <rect x="22" y="112" width="16" height="8" rx="3" fill="#1d2a6b" {...line} />
+      <rect x="82" y="112" width="16" height="8" rx="3" fill="#1d2a6b" {...line} />
+      <path d="M36 84 Q60 74 84 84 L86 124 Q60 132 34 124 Z" fill="#1d2a6b" {...line} />
+      <path d="M35 118 Q60 126 85 118" fill="none" stroke="#f4f1ea" strokeWidth="3" />
+      <text x="60" y="108" textAnchor="middle" fontSize="15" fontWeight="800" fill="#f4f1ea" letterSpacing="1">CUK</text>
+      {/* 꼬리 */}
+      <circle cx="60" cy="126" r="7" fill="#fff" {...line} />
+      {/* 뿔: 머리 양옆으로 말려 나온다 */}
+      {[18, 102].map((x) => <g key={x}>
+        <ellipse cx={x} cy="58" rx="13" ry="15" fill="#9a6a3a" {...line} />
+        <ellipse cx={x} cy="60" rx="6" ry="7" fill="#c9965c" stroke="#2b2540" strokeWidth="1.5" />
+      </g>)}
+      {/* 뒤통수 털: 구름처럼 겹친 원 */}
+      <g fill="#fff" {...line}>
+        {[[60, 20, 15], [38, 28, 15], [82, 28, 15], [26, 48, 15], [94, 48, 15], [34, 70, 15], [86, 70, 15], [60, 80, 15]].map(([cx, cy, r]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />)}
+      </g>
+      <circle cx="60" cy="50" r="33" fill="#fff" />
+      {/* 털 결 */}
+      <g fill="none" stroke="#cfd3e6" strokeWidth="2" strokeLinecap="round">
+        <path d="M44 40 q6 -6 12 0" /><path d="M64 34 q6 -6 12 0" /><path d="M50 58 q6 -6 12 0" /><path d="M70 54 q6 -6 12 0" /><path d="M40 66 q5 -5 10 0" />
+      </g>
+    </svg>
+  );
+}
+
 /** 레트로 게임의 대결 화면처럼: 상대는 오른쪽 위, 나는 왼쪽 아래. 버튼은 싸움 기술이 아니라 둘이 같이 할 일이다 */
 function Battle({ me, rival, result }: { me: Duelist; rival: Duelist; result: Result }) {
   const [move, setMove] = useState<number | null>(null);
@@ -54,8 +92,9 @@ function Battle({ me, rival, result }: { me: Duelist; rival: Duelist; result: Re
         </div>
         <div className="duel-in-left absolute bottom-[-9%] left-[9%] flex flex-col items-center">
           <span className="absolute bottom-[4%] h-[20%] w-[150%] rounded-[50%] bg-[#8d7df0]/60" />
-          <div className="-scale-x-100"><HayangFigure stage={evoOf(me).stage} outfit={outfitFor(me.jobId, me.startup)} size="md" /></div>
+          <div className="relative"><HayangBack /></div>
         </div>
+        <span className="duel-vs absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-5xl text-gold drop-shadow-[0_3px_0_#2b2540]" aria-hidden>VS</span>
         <div className="absolute bottom-2 right-2 flex w-full justify-end"><Plate who={me} numbers /></div>
       </div>
       <div className="retro-plate mt-2 min-h-14 px-3 py-2 text-sm" aria-live="polite">
