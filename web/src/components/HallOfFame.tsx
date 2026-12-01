@@ -21,10 +21,12 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
   const byId = new Map(entry.nodes.map((n) => [n.id, n]));
   const score = mentorScore(entry, profile.skills);
   const isMentor = profile.mentorId === entry.id;
-  // 순위는 인물의 우열이 아니라 '내가 그 길을 얼마나 따라잡았나'(따라잡기 점수) 순이다. 내 트리와 이어지는 단계가 없는 인물은 순위 없이 뒤에 둔다
+  // 순위는 인물의 우열이 아니라 '내가 그 길을 얼마나 따라잡았나'(따라잡기 점수) 순이다.
+  // 점수가 같으면(아직 0점인 경우 포함) 계정마다 정해지는 무작위 순서로 세워, 모든 인물에게 순위가 붙는다. 점수 자체는 지어내지 않는다
+  const shuffle = (id: string) => [...`${profile.pseudoId}:${id}`].reduce((hash, ch) => (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0, 7);
   const ranked = shown.map((e) => ({ e, s: mentorScore(e, profile.skills) }))
-    .sort((x, y) => Number(y.s.linked > 0) - Number(x.s.linked > 0) || y.s.score - x.s.score);
-  const podium = ranked.filter((x) => x.s.linked > 0).slice(0, 3);
+    .sort((x, y) => y.s.score - x.s.score || shuffle(x.e.id) - shuffle(y.e.id));
+  const podium = ranked.slice(0, 3);
   const PODIUM = [{ at: 1, height: "h-16", tone: "from-[#cfd6e6] to-[#8f9bb5]" }, { at: 0, height: "h-24", tone: "from-gold to-[#f08a5d]" }, { at: 2, height: "h-11", tone: "from-[#e0a36b] to-[#a8683a]" }];
 
   return (
@@ -36,16 +38,16 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
           <div className="bg-gradient-to-b from-[#1b2a6b]/90 to-[#111a44]/90 p-3">
             <p className="mb-2 flex items-center justify-between gap-2 rounded-md bg-[#0b1233]/70 px-3 py-1.5 text-sm font-bold">
               <span>내 따라잡기 순위</span>
-              <span className="text-[11px] font-normal text-ink/60">내 트리와 겹치는 단계를 얼마나 했는지</span>
+              <span className="text-[11px] font-normal text-ink/60">따라잡기 점수순 · 같은 점수는 무작위</span>
             </p>
             <ol className="space-y-1">
               {ranked.map(({ e, s: sc }, index) => {
-                const rank = sc.linked > 0 ? index + 1 : null;
+                const rank = index + 1;
                 return (
                   <li key={e.id}>
                     <button onClick={() => setOpenId(e.id)} aria-pressed={e.id === entry.id}
                       className={`fame-row flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left ${e.id === entry.id ? "bg-go/30 ring-2 ring-go" : "bg-white/5 hover:bg-white/10"}`} style={{ animationDelay: `${index * 0.05}s` }}>
-                      <span className={`w-6 shrink-0 text-center font-display text-lg ${rank === 1 ? "text-gold" : rank && rank <= 3 ? "text-white" : "text-ink/50"}`}>{rank ?? "-"}</span>
+                      <span className={`w-6 shrink-0 text-center font-display text-lg ${rank === 1 ? "text-gold" : rank <= 3 ? "text-white" : "text-ink/50"}`}>{rank}</span>
                       <span className="grid size-8 shrink-0 place-items-center rounded-md bg-gradient-to-br from-gold to-[#f08a5d] font-display text-sm text-on-gold">{e.name[0]}</span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-1 truncate text-sm font-bold">{e.name}
@@ -70,7 +72,6 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
           <div className="relative flex min-h-56 items-end justify-center gap-2 overflow-hidden bg-gradient-to-b from-[#2a2f6b] via-[#3a3390] to-[#1b1d4a] px-3 pt-6" aria-label="따라잡기 점수 시상대">
             {[["8%", "12%", "#f7c63d"], ["22%", "30%", "#2fd39a"], ["70%", "10%", "#ff7ab6"], ["86%", "26%", "#46a6ff"], ["52%", "6%", "#f7c63d"], ["38%", "18%", "#ff7ab6"]].map(([left, top, color]) =>
               <span key={left} className="fame-confetti absolute size-2 rotate-45" style={{ left, top, background: color }} />)}
-            {podium.length === 0 && <p className="self-center pb-6 text-sm text-ink/70">내 트리와 겹치는 단계를 완료하면 시상대에 올라와요.</p>}
             {PODIUM.filter((slot) => podium[slot.at]).map((slot) => {
               const { e, s: sc } = podium[slot.at];
               return (
@@ -78,7 +79,7 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
                   {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
                   <span className={`grid place-items-center rounded-full border-[3px] border-white bg-gradient-to-br from-gold to-[#f08a5d] font-display text-on-gold shadow-[0_4px_0_rgb(0_0_0/0.35)] ${slot.at === 0 ? "size-16 text-3xl" : "size-12 text-xl"}`}>{e.name[0]}</span>
                   <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
-                  <span className="font-display text-xs text-gold">{sc.score}점</span>
+                  {sc.linked > 0 && <span className="font-display text-xs text-gold">{sc.score}점</span>}
                   <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
                 </button>
               );
