@@ -72,7 +72,7 @@ function List() {
 
       {mode === "prep" && <p className="text-sm text-slate-500">앞으로 준비할 조건을 살펴보세요. 지난 공고와 접수 예정 공고, 현재 지원 조건을 확인해야 하는 공고가 포함돼요.</p>}
       {mode === "rec" && s.opportunitySearch.status === "loading" && <p role="status" className="text-sm text-slate-500">목표와 관련된 공고 원문을 찾고 있어요.</p>}
-      {mode === "rec" && s.opportunitySearch.status === "fallback" && <p role="status" className="text-sm text-slate-500">공고 검색에 연결하지 못해 기존 추천을 표시하고 있어요.</p>}
+      {mode === "rec" && s.opportunitySearch.status === "fallback" && <p role="status" className="text-sm text-slate-500">{startup ? "맞춤 검색에 연결하지 못했어요. 전체 공고에서 직접 살펴볼 수 있어요." : "공고 검색에 연결하지 못해 기존 추천을 표시하고 있어요."}</p>}
       {mode !== "all" ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {count === 0 && <p className="text-sm text-slate-500">지금 표시할 공고가 없어요. 전체 공고에서 준비 자료를 확인할 수 있어요.</p>}

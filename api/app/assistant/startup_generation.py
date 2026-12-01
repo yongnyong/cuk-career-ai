@@ -27,7 +27,9 @@ class Proposal(BaseModel):
 
 
 def context(plan):
-    return {"facts": {k: redact(getattr(plan, k)) for k in ("idea", "customer", "artifacts", "goal")},
+    return {"facts": {k: redact(getattr(plan, k)) for k in (
+                "idea", "customer", "artifacts", "goal", "format", "problem",
+                "strengths", "gaps", "differentiator", "support")},
             "project_id": plan.project_id,
             "opportunity": plan.opportunity.model_dump() if plan.opportunity else None}
 

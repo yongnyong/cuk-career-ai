@@ -21,6 +21,41 @@ from app.career.opportunity_rag import explain
 from app.career.opportunity_search import tokens
 
 
+def test_startup_item_relevance_rejects_boilerplate_even_with_high_vector_scores(index):
+    search, rows, _ = index
+    rows.extend([
+        posting("biolab", "바이오 연구실 입주기업 모집", "온라인 신청, 사무실 제공 및 상담 서비스 제공", kind="startup"),
+        posting("legal-aid", "스타트업 법률지원사업", "대상: 전체 창업기업. 법률 상담 및 계약 자문 지원", kind="startup"),
+        posting("legaltech", "리걸테크 스타트업 실증 지원", "지원대상: 법률 플랫폼을 개발하는 리걸테크 기업", kind="startup"),
+    ])
+    class HighScores:
+        default_retrieval = "semantic"
+        def scores(self, ids, query):
+            return dict.fromkeys(ids, .99)
+    search.embeddings = HighScores()
+    found = search.search("온라인 법률 커뮤니티 및 법률 상담 제공", "startup")
+    assert [hit["postingId"] for hit in found["hits"]] == ["legaltech"]
+    assert all("법률" in evidence["quote"] or "리걸테크" in evidence["quote"]
+               for hit in found["hits"] for evidence in hit["evidence"])
+    requested_aid = search.search("온라인 법률 서비스 법률 자문", "startup", focus="법률 자문 필요")
+    assert "legal-aid" in {hit["postingId"] for hit in requested_aid["hits"]}
+
+
+def test_startup_shared_ai_term_does_not_override_unrelated_specialization(index):
+    search, rows, _ = index
+    rows.extend([
+        posting("video", "AI 숏폼 워크숍", "AI 창업자를 위한 영상 제작 실습", kind="startup"),
+        posting("factory", "ICT 제조창업 제품화 지원", "대상: AI 기반 시제품을 제작하는 제조기업", kind="startup"),
+        posting("robot", "K-ROBOTICS STARTUP CUP", "대상: AI 로봇을 개발하는 창업팀", kind="startup"),
+        posting("ai-hub", "AI 스타트업 실증 지원", "대상: AI 서비스 개발 기업", kind="startup"),
+    ])
+    ids = {hit["postingId"] for hit in search.search("취업 준비 AI 서비스", "startup")["hits"]}
+    assert "ai-hub" in ids and "video" not in ids
+    assert not {"factory", "robot"} & ids
+    ids = {hit["postingId"] for hit in search.search("AI 숏폼 영상 제작 서비스", "startup")["hits"]}
+    assert "video" in ids
+
+
 def test_korean_particles_never_connect_counseling_to_restaurant_or_generic_lab(index):
     search, rows, _ = index
     rows.extend([

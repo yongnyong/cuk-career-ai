@@ -289,6 +289,11 @@ class OpportunitySearch:
                         if any(word in section.quote.lower() for word in topic)}
             sections = [section for section in sections if section.posting_id in matching]
         lexical = keyword_scores(sections, query) if retrieval != "semantic" else {}
+        if kind == "startup":
+            from .startup_relevance import relevant_sections
+            relevant = relevant_sections(sections, query, focus)
+            sections = [section for section in sections if section.id in relevant]
+            lexical = {key: value for key, value in lexical.items() if key in relevant}
         ranks = [posting_ranks(sections, lexical)]
         semantic = {}
         mode = "keyword"

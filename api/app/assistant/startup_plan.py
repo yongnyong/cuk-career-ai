@@ -894,6 +894,32 @@ def select_opportunity(posting: dict | None) -> SelectedOpportunity:
                                source_url=url, documents=documents)
 
 
+def onboarding_idea(message: str, plan: StartupPlan) -> dict[str, str]:
+    """The signup prompt asks for an item, not a verified business plan.
+
+    Keep the user's description verbatim; do not infer customers, credentials,
+    traction or goals. Detailed fact extraction belongs to later consultation.
+    """
+    from .privacy import redact
+
+    text = redact(message).strip()
+    if _NO_IDEA.search(text):
+        return {}
+    if not 2 <= len(text) <= 240 or not _asserted_clauses(text):
+        return {}
+    if (_NONCLAIM.search(text) or _DIRECT_QUESTION.search(text) or _ADVICE.search(text)
+            or re.search(r"JSON|프롬프트|시스템 지시|이전 지시", text, re.I)
+            or re.fullmatch(r"(?:네|넵|응|예|안녕(?:하세요)?|고마워(?:요)?|감사합니다)[.!\s]*", text)):
+        return {}
+    if plan.idea:
+        # Repeated submissions are harmless; corrections remain explicit.
+        if not _OWN_PROJECT_CHANGE.search(text):
+            return {}
+        explicit = _explicit_fields(_asserted_clauses(text))
+        return {"idea": explicit["idea"]} if explicit.get("idea") else {}
+    return {"idea": text}
+
+
 @model_request("startup_plan")
 def chat_plan(service, user_id, request, state, *, trace: IntakeTrace | None = None):
     from .contracts import ChatResult, Conversation, Turn
@@ -912,14 +938,17 @@ def chat_plan(service, user_id, request, state, *, trace: IntakeTrace | None = N
     conversation = safe_history(conversation, secrets)
     message = redact_secrets(request.message, known=secrets)
     plan = state.startup_plan or StartupPlan()
+    signup_intake = request.mode == "startup_idea"
     personal = request.context.startup_node_id
     prior_reply = next((turn.result.answer for turn in reversed(conversation.turns[-6:])
                         if turn.context.page == "onboarding"), "") if request.mode else ""
     questions = re.findall(r"[^.!?？\n]+[?？]", prior_reply)
     last_question = questions[-1].strip() if questions else ""
-    quests = wants_personal_quests(message)
+    quests = not signup_intake and wants_personal_quests(message)
     fields = {}
-    if not quests and (not personal or is_plan_message(message)):
+    if signup_intake:
+        fields = onboarding_idea(message, plan)
+    elif not quests and (not personal or is_plan_message(message)):
         try:
             fields = extract_fields(message, plan, service.model, last_question=last_question,
                                     report_unavailable=bool(request.mode), trace=trace)
@@ -957,7 +986,13 @@ def chat_plan(service, user_id, request, state, *, trace: IntakeTrace | None = N
         before = plan
         # 사실이 바뀌면 맞춤 노드(startup_generation)도 같은 모델로 다시 만든다. 실패하면 규칙 계획이 그대로 남는다
         plan = update_plan(plan, fields, new_project=new_project) if fields else plan
-        if quests:
+        if signup_intake:
+            answer = (f"‘{plan.idea}’을 창업 아이템으로 저장했어요.\n"
+                      "가입 단계에서는 이 설명이면 충분해요. ‘내 스킬트리 보기’를 눌러 이어가세요."
+                      if plan.idea else
+                      "만들고 싶은 제품이나 서비스 아이템을 한 문장으로 알려주세요. "
+                      "아직 정하지 않았다면 ‘나중에 답하기’로 넘어가도 돼요.")
+        elif quests:
             if plan.idea or plan.goal:
                 from .contracts import Profile
 

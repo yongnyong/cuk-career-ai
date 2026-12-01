@@ -7,7 +7,7 @@ import { employmentRelevance } from "./employmentMatch";
 
 export function opportunityQuery(profile: Profile, plan?: StartupPlan | null) {
   if (careerInterestOf(profile) === "startup") {
-    return [plan?.idea, plan?.customer, plan?.goal].filter(Boolean).join(" ").slice(0, 600);
+    return [plan?.idea, plan?.format, plan?.problem, plan?.customer, plan?.goal, plan?.support].filter(Boolean).join(" ").slice(0, 600);
   }
   const job = jobById(profile.jobId);
   const skills = job?.nodes.filter(node => node.required).map(node => skillById(node.skill))
@@ -42,7 +42,8 @@ export function retrievedRecommendations(
   mode: "recommendations" | "preparation" = "recommendations",
 ): Recommendation[] {
   const baseline = mode === "preparation" ? preparationReferences(opportunities, profile, now) : recommend(opportunities, profile, now);
-  if (!result) return baseline;
+  // A generic catalog recommendation is not an item-specific search result.
+  if (!result) return careerInterestOf(profile) === "startup" ? [] : baseline;
   const byId = new Map(opportunities.map(o => [o.id, o]));
   const original = new Map(baseline.map(r => [r.opp.id, r]));
   // Preserve rule-backed candidates, including those with sparse source text.

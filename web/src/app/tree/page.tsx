@@ -1,4 +1,5 @@
 "use client";
+import { StartupGeneration } from "@/components/StartupGeneration";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Background, Controls, Handle, MarkerType, Position, ReactFlow, type Edge, type Node, type NodeProps, type ReactFlowInstance } from "@xyflow/react";
@@ -445,6 +446,7 @@ function TreeView() {
           </Link>
         )}
       </StatusWindow>
+      {mode === "startup" && <StartupGeneration key={p.pseudoId} />}
       {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.project_id ?? "new"}`} />}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
