@@ -67,5 +67,6 @@ export async function disablePush(session: string | null): Promise<PushState> {
   return supported() ? "off" : "unsupported";
 }
 
-/** 알림이 실제로 오는지: 지금 내 조건에 맞는 공고 한 건을 내 기기로 보낸다 */
-export const previewPush = (session: string | null) => post("preview", session) as Promise<{ sent: number; gone: number; failed: number }>;
+/** 알림이 실제로 오는지: 지금 내 조건에 맞는 공고 한 건(closing이면 마감이 가장 가까운 것)을 내 기기로 보낸다 */
+export const previewPush = (session: string | null, kind: "new" | "closing" = "new") =>
+  post(`preview?kind=${kind}`, session) as Promise<{ sent: number; gone: number; failed: number }>;
