@@ -2,15 +2,16 @@
 
 전화번호나 이메일을 받지 않는다. 학생이 '알림 켜기'를 누른 기기의 구독 정보(푸시 서비스 주소와 공개키)와
 공고 판정에 쓰는 프로필 일부(학과·계열·학년·학적·목표 직무)만 저장한다.
-수집기가 새 공고를 넣으면 기기별로 맞는 공고를 골라 한 번에 한 통만 보낸다. 판정은 규칙이 하고 AI는 쓰지 않는다.
+수집기가 한 번 돌 때마다 기기별로 맞는 공고를 골라 한 통만 보낸다. 판정은 규칙이 하고 AI는 쓰지 않는다.
+한 통에 담는 것: 마감이 바뀐 공고(정정) > 마감 임박 > 새 공고. 종류가 여러 개여도 가장 급한 것을 제목으로 묶는다.
 """
 import hashlib
 import json
 import os
 import re
 import time
-from datetime import datetime
-from typing import Any
+from datetime import datetime, timedelta
+from typing import Any, Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -28,6 +29,7 @@ PUSH_HOSTS = ("fcm.googleapis.com", "updates.push.services.mozilla.com", "web.pu
 DEMO_ID = re.compile(r"^demo-[a-z]{2,12}$")
 PREVIEW_GAP = 10  # 같은 계정의 '지금 받아 보기'는 10초에 한 번
 MAX_DEVICES = 5  # 계정당 기기 수
+SOON = timedelta(hours=48)  # 마감 임박으로 알리는 범위
 
 _previewed: dict[str, float] = {}
 
@@ -71,14 +73,48 @@ def allowed_endpoint(endpoint: str) -> bool:
     return url.scheme == "https" and any(host == h or (h.startswith(".") and host.endswith(h)) for h in PUSH_HOSTS)
 
 
-def is_open(posting: dict, now: datetime) -> bool:
+def deadline_of(posting: dict, now: datetime) -> datetime | None:
     try:
         deadline = datetime.fromisoformat(posting["versions"][-1]["deadline"])
     except (KeyError, IndexError, ValueError, TypeError):
-        return False
-    if deadline.tzinfo is None:
-        deadline = deadline.replace(tzinfo=now.tzinfo)
-    return deadline > now
+        return None
+    return deadline if deadline.tzinfo else deadline.replace(tzinfo=now.tzinfo)
+
+
+def is_open(posting: dict, now: datetime) -> bool:
+    deadline = deadline_of(posting, now)
+    return bool(deadline and deadline > now)
+
+
+def closing_label(posting: dict, now: datetime) -> str:
+    """마감까지 남은 날: 오늘 마감 / 내일 마감 / D-n (달력 날짜 기준)."""
+    deadline = deadline_of(posting, now)
+    days = (deadline.astimezone(now.tzinfo).date() - now.date()).days if deadline else 0
+    return "오늘 마감" if days <= 0 else "내일 마감" if days == 1 else f"D-{days}"
+
+
+def is_closing_soon(posting: dict, now: datetime) -> bool:
+    deadline = deadline_of(posting, now)
+    return bool(deadline and now < deadline <= now + SOON)
+
+
+def correction_of(posting: dict) -> tuple[str, str] | None:
+    """가장 최근 버전이 마감 정정이면 (이전, 이후) 마감."""
+    try:
+        for change in posting["versions"][-1].get("changes") or []:
+            if change.get("field") == "마감":
+                return change["before"], change["after"]
+    except (KeyError, IndexError, TypeError):
+        pass
+    return None
+
+
+def short_time(value: str) -> str:
+    try:
+        t = datetime.fromisoformat(value)
+    except (ValueError, TypeError):
+        return str(value)[:16]
+    return f"{t.month}/{t.day} {t:%H:%M}"
 
 
 def verdict(posting: dict, profile: dict) -> str | None:
@@ -124,6 +160,28 @@ def message_for(matched: list[tuple[dict, str]]) -> dict:
     note = "명시 조건 충족" if how == "pass" else "일부 조건 확인 필요"
     return {"title": "새 맞춤 공고가 올라왔어요", "body": f"{first['title'][:60]}{more} · {note}",
             "url": f"{SITE}/opportunities/{first['id']}", "tag": "new-opportunity"}
+
+
+def digest(new: list[tuple[dict, str]], changed: list[tuple[dict, str]], closing: list[tuple[dict, str]], now: datetime) -> dict | None:
+    """이번에 알릴 것을 한 통으로 묶는다. 가장 급한 종류가 제목이 되고 나머지는 건수만 덧붙인다."""
+    more = lambda items: f" 외 {len(items) - 1}건" if len(items) > 1 else ""  # noqa: E731
+    if changed:
+        first = changed[0][0]
+        before, after = correction_of(first) or ("", "")
+        payload = {"title": "마감이 바뀐 공고가 있어요", "body": f"{first['title'][:40]}{more(changed)} · {short_time(before)} → {short_time(after)}"}
+        rest = [("새 맞춤 공고", new), ("마감 임박", closing)]
+    elif closing:
+        first = closing[0][0]
+        payload = {"title": f"마감 임박 공고 {len(closing)}건", "body": f"{closing_label(first, now)} · {first['title'][:50]}{more(closing)}"}
+        rest = [("새 맞춤 공고", new)]
+    elif new:
+        return message_for(new)
+    else:
+        return None
+    extra = ", ".join(f"{name} {len(items)}건" for name, items in rest if items)
+    if extra:
+        payload["body"] += f" · 그 밖에 {extra}"
+    return {**payload, "url": f"{SITE}/opportunities/{first['id']}", "tag": "digest"}
 
 
 def send(row, payload: dict) -> int:
@@ -217,9 +275,10 @@ def make_push(Base, SessionLocal, CareerSessionLocal, get_db, get_career_db, ses
         return {"ok": True}
 
     @router.post("/api/push/preview")
-    def preview(user=Depends(session_user), x_demo_id: str | None = Header(default=None),
+    def preview(kind: Literal["new", "closing"] = "new", user=Depends(session_user), x_demo_id: str | None = Header(default=None),
                 db: Session = Depends(get_db), career: Session = Depends(get_career_db)):
-        """내 기기로 지금 맞는 공고 한 건을 보내 본다(알림이 실제로 오는지 확인하는 용도)."""
+        """내 기기로 지금 맞는 공고 한 건을 보내 본다(알림이 실제로 오는지 확인하는 용도).
+        kind="closing"이면 내게 맞는 공고 중 마감이 가장 가까운 것을 마감 임박 형식으로 보낸다."""
         configured()
         owner = owner_of(user, x_demo_id)
         now = time.time()
@@ -231,31 +290,51 @@ def make_push(Base, SessionLocal, CareerSessionLocal, get_db, get_career_db, ses
             raise HTTPException(404, "알림을 켠 기기가 없어요.")
         today = datetime.now().astimezone()
         postings = [p for p in career.scalars(select(Posting.data).where(Posting.data.is_not(None))).all() if p and is_open(p, today)]
-        postings.sort(key=lambda p: p["versions"][-1].get("checkedAt", ""), reverse=True)
+        if kind == "closing":
+            postings.sort(key=lambda p: deadline_of(p, today))
+        else:
+            postings.sort(key=lambda p: p["versions"][-1].get("checkedAt", ""), reverse=True)
 
         def payload_for(row):
             for p in postings:
                 how = verdict(p, row.profile)
+                if how and kind == "closing":
+                    return {**digest([], [], [(p, how)], today), "title": "마감 임박 알림"}
                 if how:
                     return {**message_for([(p, how)]), "title": "맞춤 공고 알림"}
             return {"title": "알림이 켜졌어요", "body": "맞는 공고가 올라오면 이 기기로 알려 드릴게요.", "url": SITE, "tag": "hello"}
 
         return deliver(db, Device, rows, payload_for)
 
-    def notify_new(posting_ids: list[str], sender=None) -> dict:
-        """수집기가 새로 넣은 공고를 기기별로 판정해 맞는 것이 있으면 한 통 보낸다."""
-        if not (VAPID_PUBLIC and VAPID_PRIVATE) or not posting_ids:
+    def notify_run(new_ids: list[str], changed_ids: list[str], closing: bool, sender=None) -> dict:
+        """수집 한 번이 끝난 뒤 기기별로 한 통. new_ids: 새로 들어온 공고, changed_ids: 마감이 정정된 공고,
+        closing: 마감 임박(48시간 안)도 함께 알릴지(하루 한 번, 아침 수집에서만 켠다)."""
+        if not (VAPID_PUBLIC and VAPID_PRIVATE) or not (new_ids or changed_ids or closing):
             return {"sent": 0, "gone": 0, "failed": 0}
         with SessionLocal() as db, CareerSessionLocal() as career:
             today = datetime.now().astimezone()
-            fresh = [p for p in career.scalars(select(Posting.data).where(Posting.id.in_(posting_ids))).all() if p and is_open(p, today)]
+            wanted = set(new_ids) | set(changed_ids)
+            query = select(Posting.data).where(Posting.data.is_not(None))
+            if not closing:
+                query = query.where(Posting.id.in_(wanted))
+            postings = [p for p in career.scalars(query).all() if p and is_open(p, today)]
+            fresh = [p for p in postings if p["id"] in set(new_ids)]
+            corrected = [p for p in postings if p["id"] in set(changed_ids) and correction_of(p)]
+            soon = sorted((p for p in postings if is_closing_soon(p, today)), key=lambda p: deadline_of(p, today)) if closing else []
             rows = db.scalars(select(Device)).all()
 
             def payload_for(row):
-                matched = [(p, how) for p in fresh if (how := verdict(p, row.profile))]
-                matched.sort(key=lambda m: m[1] != "pass")
-                return message_for(matched) if matched else None
+                def mine(items, by_verdict=False):
+                    matched = [(p, how) for p in items if (how := verdict(p, row.profile))]
+                    if by_verdict:
+                        matched.sort(key=lambda m: m[1] != "pass")
+                    return matched
+                return digest(mine(fresh, True), mine(corrected), mine(soon), today)
 
             return deliver(db, Device, rows, payload_for, sender)
 
-    return router, Device, notify_new
+    def notify_new(posting_ids: list[str], sender=None) -> dict:
+        """새로 들어온 공고만 알린다."""
+        return notify_run(posting_ids, [], False, sender)
+
+    return router, Device, notify_new, notify_run

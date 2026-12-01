@@ -603,6 +603,7 @@ def run_work24() -> None:
 
 
 NEW_IDS: list[str] = []  # 이번 실행에서 새로 들어온 공고. 끝나고 푸시 알림 판정에 쓴다
+CHANGED_IDS: list[str] = []  # 이번 실행에서 마감이 정정된 공고
 
 
 def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, stats: dict) -> None:
@@ -610,7 +611,10 @@ def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, s
 
     row = db.get(Posting, pid)
     if row:
+        before = len(row.data["versions"]) if row.data else 0
         row.data = with_history(row.data, data) if data else None
+        if data and before and len(row.data["versions"]) > before:
+            CHANGED_IDS.append(pid)  # with_history는 마감이 바뀔 때만 버전을 올린다
         row.raw_hash, row.checked_at = digest, int(now.timestamp())
         flag_modified(row, "data")
         stats["updated"] += 1
@@ -720,10 +724,12 @@ if __name__ == "__main__":
 
         run_tidy()
     print("compliance", json.dumps(COMPLIANCE, ensure_ascii=False))
-    if NEW_IDS and os.environ.get("VAPID_PRIVATE_KEY"):
+    morning = 6 <= datetime.now(KST).hour < 12  # 마감 임박은 하루 한 번, 아침 수집에서만 알린다
+    if (NEW_IDS or CHANGED_IDS or morning) and os.environ.get("VAPID_PRIVATE_KEY"):
         try:  # 알림 실패가 수집 결과를 망치지 않게 한다
-            from .main import notify_new
+            from .main import notify_run
 
-            print("push", json.dumps(notify_new(NEW_IDS), ensure_ascii=False))
+            result = notify_run(NEW_IDS, CHANGED_IDS, morning)
+            print("push", json.dumps({"new": len(NEW_IDS), "changed": len(CHANGED_IDS), "closing": morning, **result}, ensure_ascii=False))
         except Exception as e:
             print(f"[푸시 실패] {type(e).__name__}", file=sys.stderr)

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { BellOff, BellRing, Send } from "lucide-react";
+import { BellOff, BellRing, Clock, Send } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { disablePush, enablePush, previewPush, pushState, type PushState } from "@/lib/push";
 
@@ -62,6 +62,12 @@ export function PushCard() {
               })}>
                 <Send size={12} /> 지금 맞춤 공고 받아 보기
               </button>
+              <button className="btn !py-1 text-xs" disabled={busy} onClick={() => run(async () => {
+                const r = await previewPush(s.session, "closing");
+                return r.sent ? `마감 임박 알림을 보냈어요(${r.sent}대).` : "보낼 기기를 찾지 못했어요. 알림을 다시 켜 주세요.";
+              })}>
+                <Clock size={12} /> 마감 임박 받아 보기
+              </button>
               <button className="btn-ghost !py-1 text-xs" disabled={busy} onClick={() => run(async () => { setState(await disablePush(s.session)); return "껐어요."; })}>
                 <BellOff size={12} /> 끄기
               </button>
@@ -70,7 +76,7 @@ export function PushCard() {
         </div>
       </div>
       <p className="text-xs text-slate-500">
-        전화번호를 받지 않아요. 이 기기의 알림 주소와 학과·학년·학적·목표 직무만 저장하고, 새 공고가 들어오면 조건을 규칙으로 판정해 맞는 것만 보내요.
+        전화번호를 받지 않아요. 이 기기의 알림 주소와 학과·학년·학적·목표 직무만 저장하고, 새 공고·마감 정정·마감 임박을 조건에 맞는 것만 골라 한 통으로 묶어 보내요.
         홈 화면에 추가하거나 앱으로 설치하면 화면을 닫아도 알림이 와요.
       </p>
       {note && <p className="text-xs text-accent" role="status">{note}</p>}

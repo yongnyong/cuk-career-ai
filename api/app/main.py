@@ -317,8 +317,8 @@ app.include_router(make_process_router(get_db, get_career_db, current_user, lamb
 
 from .push import make_push  # noqa: E402
 
-# 핸드폰·브라우저 푸시 알림. 기기 구독 정보만 저장하고, 수집기가 새 공고를 넣으면 notify_new가 맞는 기기에 보낸다
-push_router, PushDevice, notify_new = make_push(Base, SessionLocal, CareerSessionLocal, get_db, get_career_db, session_user, Posting)
+# 핸드폰·브라우저 푸시 알림. 기기 구독 정보만 저장하고, 수집이 끝나면 notify_run이 새 공고·마감 정정·마감 임박을 기기별로 한 통에 묶어 보낸다
+push_router, PushDevice, notify_new, notify_run = make_push(Base, SessionLocal, CareerSessionLocal, get_db, get_career_db, session_user, Posting)
 Base.metadata.create_all(engine)
 app.include_router(push_router)
 
