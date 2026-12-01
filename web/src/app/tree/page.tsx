@@ -29,9 +29,9 @@ import { GrowthReplayButton } from "@/components/GrowthReplay";
 import { MyNodeForm } from "@/components/MyNodeForm";
 import { nodeIdeas, removeNode } from "@/lib/customTree";
 import type { CustomNode } from "@/lib/types";
-import { currentSemester, layoutFocus, layoutRadial, nodeWeights, RADIAL_RX, RADIAL_RY, type Advantage, type WeightTier } from "@/lib/treeRadial";
+import { currentSemester, descendantRings, layoutFocus, layoutRadial, nodeWeights, overviewTree, RADIAL_RX, RADIAL_RY, stageParents, type Advantage, type WeightTier } from "@/lib/treeRadial";
 
-type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean; recommended: boolean; weight: WeightTier; radial: boolean; compact: boolean };
+type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean; recommended: boolean; weight: WeightTier; radial: boolean; compact: boolean; more: number };
 // 방사형에서는 간선을 노드 중심끼리 직선으로 잇는다
 const CENTER_HANDLE = { top: "50%", left: "50%", opacity: 0 };
 
@@ -43,7 +43,7 @@ function SkillNode({ data }: NodeProps<Node<SkillNodeData>>) {
   return (
     <>
       <Handle type="target" position={Position.Top} className="!border-0 !bg-edge" style={handle} />
-      <NodeBox node={data.node} isNew={data.isNew} now={data.now} proof={data.proof} recommended={data.recommended} weight={data.weight} compact={data.compact} />
+      <NodeBox node={data.node} isNew={data.isNew} now={data.now} proof={data.proof} recommended={data.recommended} weight={data.weight} compact={data.compact} more={data.more} />
       <Handle type="source" position={Position.Bottom} className="!border-0 !bg-edge" style={handle} />
     </>
   );
@@ -271,10 +271,6 @@ function TreeView() {
   const mode = careerInterestOf(p);
   const tree = useMemo(() => unifiedTree(allTree, mode, recommendedQuest?.skillId), [allTree, mode, recommendedQuest?.skillId]);
   const questNodes = tree.filter(node => !node.groupChildren).sort((a, b) => mode === "employment" ? EMPLOYMENT_SECTIONS.indexOf(employmentSection(a)) - EMPLOYMENT_SECTIONS.indexOf(employmentSection(b)) || (a.credentialPriority?.rank ?? 2) - (b.credentialPriority?.rank ?? 2) || a.depth - b.depth : STARTUP_SECTIONS.indexOf(startupSection(a)) - STARTUP_SECTIONS.indexOf(startupSection(b)) || a.depth - b.depth);
-  const openNode = (id: string) => {
-    setSel(id);
-    requestAnimationFrame(() => requestAnimationFrame(() => { void flow.current?.fitView({ nodes: [{ id }], maxZoom: 1, duration: 300, padding: 0.5 }); }));
-  };
   const readyCount = tree.filter((node) => !node.groupChildren && node.state === "none" && !node.locked
     && (!node.credentialEligibility || node.credentialEligibility.status === "ready")).length;
   const recs = s.recommendations;
@@ -312,10 +308,18 @@ function TreeView() {
   const trail = useMemo(() => focusPath.filter((id) => tree.some((n) => n.skill === id)), [focusPath, tree]);
   const focus = trail.length ? trail[trail.length - 1] : undefined;
   const weights = useMemo(() => nodeWeights(tree), [tree]);
-  const radial = useMemo(() => layoutRadial(tree, mode, { box: { w: COMPACT_CARD.w + CARD_GAP, h: COMPACT_CARD.h + CARD_GAP } }), [tree, mode]);
-  const focusLayout = useMemo(() => focus ? layoutFocus(tree, focus, s.opportunities, now, p.jobId) : null, [tree, focus, s.opportunities, now, p.jobId]);
+  // 전체 보기는 안쪽 두 단계만. 나머지는 노드를 눌러 그 노드 중심의 하위 트리로 들어가서 본다
+  const parents = useMemo(() => stageParents(tree, mode), [tree, mode]);
+  const radial = useMemo(() => layoutRadial(overviewTree(tree), mode, { box: { w: COMPACT_CARD.w + CARD_GAP, h: COMPACT_CARD.h + CARD_GAP } }), [tree, mode]);
+  const focusLayout = useMemo(() => focus ? layoutFocus(tree, focus, s.opportunities, now, p.jobId, parents) : null, [tree, focus, s.opportunities, now, p.jobId, parents]);
   const centered = view === "radial" || !!focusLayout;
   const openFocus = (skill: string) => { setFocusPath((path) => [...path.filter((id) => id !== skill), skill]); setSel(skill); };
+  const openNode = (id: string) => {
+    // 방사형에서는 그 노드를 가운데로 옮겨 하위 트리를 보여 준다(전체 보기에 안 나온 노드도 이렇게 연다)
+    if (view === "radial" || focus) return openFocus(id);
+    setSel(id);
+    requestAnimationFrame(() => requestAnimationFrame(() => { void flow.current?.fitView({ nodes: [{ id }], maxZoom: 1, duration: 300, padding: 0.5 }); }));
+  };
   // 증빙 파일 목록(이 브라우저에만 저장)
   const [proofs, setProofs] = useState<Record<string, ProofMeta>>({});
   const loadProofs = useCallback(() => {
@@ -368,7 +372,8 @@ function TreeView() {
         id: n.skill,
         type: "skill",
         position: positionOf(n.skill)!,
-        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill || moveIds.has(n.skill), weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: view === "radial" && !focusLayout },
+        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill || moveIds.has(n.skill), weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: centered,
+          more: centered && n.skill !== focus ? descendantRings(tree, n.skill, 2, parents).flat().filter((child) => !positionOf(child.skill)).length : 0 },
       };
     });
     if (focusLayout) {
@@ -402,6 +407,9 @@ function TreeView() {
         .map((n) => ({ id: `hub-${n.skill}`, source: "hub", target: n.skill, style: { stroke: "#46a6ff", strokeWidth: 1, strokeDasharray: "2 6" } })));
     }
     if (focusLayout) {
+      // 하위 트리는 '분류 + 단계 순서' 묶음이라, 실제 선수 관계 선이 없는 부모·자식은 옅은 점선으로 잇는다
+      kept.push(...shown.filter((n) => visible.has(parents.get(n.skill) ?? "") && !kept.some((edge) => edge.target === n.skill && edge.source === parents.get(n.skill)))
+        .map((n) => ({ id: `stage-${n.skill}`, source: parents.get(n.skill)!, target: n.skill, style: { stroke: "#46a6ff", strokeWidth: 1, strokeDasharray: "2 6" } })));
       kept.push(...focusLayout.advantages.map((a) => ({ id: `adv-${a.id}`, source: focusLayout.center, target: `adv-${a.id}`, style: { stroke: "#f5c451", strokeWidth: 1.5, strokeDasharray: "5 4" } })));
     }
     for (const edge of kept) {
@@ -415,7 +423,7 @@ function TreeView() {
       edge.style = { ...edge.style, opacity: sel ? (edge.source === sel || edge.target === sel ? 1 : 0.12) : 0.4 };
     }
     return { nodes, edges: kept };
-  }, [tree, layout, radial, focusLayout, view, centered, weights, p.jobId, mode, newSet, now, proofs, questSkill, sel, moveIds]);
+  }, [tree, layout, radial, focusLayout, focus, parents, view, centered, weights, p.jobId, mode, newSet, now, proofs, questSkill, sel, moveIds]);
 
   const newOpp = s.opportunities.find((o) => newSet.has(o.id) && tree.some((n) => n.opportunities.includes(o)));
   const activeQuest = s.followed
@@ -457,7 +465,7 @@ function TreeView() {
                 </span>)}
               </nav>
               <p className="text-xs text-ink/70">
-                안쪽 고리: 이 노드 다음에 열리는 노드{focusLayout.rings.length === 0 && "(아직 없어요)"} · 바깥 노란 카드: 이 역량이 쓰이는 직무와 공고를 낸 기관
+                안쪽 고리: 이 노드 다음 단계 노드(같은 분류, 2단계까지){focusLayout.rings.length === 0 && "(더 없어요)"} · 바깥 노란 카드: 이 역량이 쓰이는 직무와 공고를 낸 기관
                 {focusLayout.advantages.length === 0 && " · 아직 연결된 직무나 공고가 없어요"}
               </p>
             </> : <>
@@ -504,7 +512,7 @@ function TreeView() {
               onInit={(instance) => { flow.current = instance; }}
               panOnScroll={!centered}
               zoomOnScroll={centered}
-              onNodeClick={(_, n) => { if (n.type === "skill") setSel(n.id); }}
+              onNodeClick={(_, n) => { if (n.type === "skill") { if (view === "radial" || focusLayout) openFocus(n.id); else setSel(n.id); } }}
               nodesDraggable={false}
               colorMode="dark"
             >

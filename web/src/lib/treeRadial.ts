@@ -132,18 +132,54 @@ export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", op
   return { positions, rings, sectors, outer: rings[rings.length - 1]?.r ?? R_FIRST };
 }
 
-// 자세히 보기: 노드가 적어서 원래 크기 카드로 원형 배치한다
-const SLOT = 240;
-const RING_GAP = 170;
-const FIRST_RING = 250;
+/** 전체 보기에 내놓는 준비 단계 수(안쪽 고리부터). 그 밖의 노드는 노드를 눌러 들어가서 본다 */
+export const OVERVIEW_STAGES = 2;
+export function overviewTree(tree: TreeNode[]): TreeNode[] {
+  const stages = [...new Set(tree.map((node) => ringOf(node.depth)))].sort((a, b) => a - b).slice(0, OVERVIEW_STAGES);
+  return tree.filter((node) => stages.includes(ringOf(node.depth)));
+}
 
-/** 이 노드를 선수로 갖는 노드들(재귀). 고리 순서대로 돌려준다 */
-export function descendantRings(tree: TreeNode[], skill: string, maxRings = 2): TreeNode[][] {
+/**
+ * 화면에서 쓰는 부모(노드를 눌러 하위 트리로 들어갈 때의 묶음).
+ * 실제 선수 노드가 안쪽 단계에 있으면 그것을 쓰고, 없으면 같은 분류의 가장 가까운 안쪽 단계 노드에 고르게 나눠 붙인다.
+ * 가장 안쪽 단계 노드는 부모가 없다(가운데 목표 직무에서 뻗는다). 선수 관계를 새로 만드는 것이 아니라 '분류 + 단계 순서' 묶음이다.
+ */
+export function stageParents(tree: TreeNode[], mode: TreeMode = "employment"): Map<string, string> {
+  const category = (node: TreeNode) => mode === "employment" ? employmentSection(node) : startupSection(node);
+  const ring = (node: TreeNode) => ringOf(node.depth);
+  const byId = new Map(tree.map((node) => [node.skill, node]));
+  const stages = [...new Set(tree.map(ring))].sort((a, b) => a - b);
+  const children = new Map<string, number>();
+  const parents = new Map<string, string>();
+  const fewest = (pool: TreeNode[]) => pool.reduce((best, node) => (children.get(node.skill) ?? 0) < (children.get(best.skill) ?? 0) ? node : best);
+  for (const node of tree.map((n, index) => ({ n, index })).sort((a, b) => ring(a.n) - ring(b.n) || a.index - b.index).map((x) => x.n)) {
+    const at = stages.indexOf(ring(node));
+    if (at === 0) continue;
+    let parent = parentsOf(node).flatMap((id) => byId.has(id) && ring(byId.get(id)!) < ring(node) ? [byId.get(id)!] : []).sort((a, b) => ring(b) - ring(a))[0];
+    for (let i = at - 1; i >= 0 && !parent; i--) {
+      const same = tree.filter((other) => ring(other) === stages[i] && category(other) === category(node));
+      if (same.length) parent = fewest(same);
+    }
+    parent ??= fewest(tree.filter((other) => ring(other) === stages[at - 1]));
+    parents.set(node.skill, parent.skill);
+    children.set(parent.skill, (children.get(parent.skill) ?? 0) + 1);
+  }
+  return parents;
+}
+
+// 자세히 보기: 스킬 카드(여백 포함 126×170)가 어느 방향에서도 겹치지 않는 간격으로 원형 배치한다.
+// 두 카드 중심이 대각선 길이(약 212) 이상 떨어지면 겹칠 수 없다
+const SLOT = 220;
+const RING_GAP = 214;
+const FIRST_RING = 214;
+
+/** 이 노드에서 이어지는 노드들(재귀). 고리 순서대로 돌려준다. parents를 주면 실제 선수 관계 대신 그 묶음을 따른다 */
+export function descendantRings(tree: TreeNode[], skill: string, maxRings = 2, parents?: Map<string, string>): TreeNode[][] {
   const seen = new Set([skill]);
   const rings: TreeNode[][] = [];
   let frontier = [skill];
   while (frontier.length && rings.length < maxRings) {
-    const next = tree.filter((node) => !seen.has(node.skill) && parentsOf(node).some((parent) => frontier.includes(parent)));
+    const next = tree.filter((node) => !seen.has(node.skill) && (parents ? frontier.includes(parents.get(node.skill) ?? "") : parentsOf(node).some((parent) => frontier.includes(parent))));
     next.forEach((node) => seen.add(node.skill));
     if (next.length) rings.push(next);
     frontier = next.map((node) => node.skill);
@@ -212,15 +248,15 @@ export interface FocusLayout {
 }
 
 /** 노드 하나를 가운데 두고, 이어지는 노드를 안쪽 고리에, 유리한 곳을 바깥 고리에 놓는다 */
-export function layoutFocus(tree: TreeNode[], skill: string, opportunities: Opportunity[] = [], now = new Date(), targetJob?: string): FocusLayout {
+export function layoutFocus(tree: TreeNode[], skill: string, opportunities: Opportunity[] = [], now = new Date(), targetJob?: string, parents?: Map<string, string>): FocusLayout {
   const positions = new Map<string, Point>([[skill, { x: 0, y: 0 }]]);
   const angles = new Map<string, number>([[skill, -Math.PI / 2]]);
-  const rings = descendantRings(tree, skill);
+  const rings = descendantRings(tree, skill, 2, parents);
   let radius = 0;
   for (const ring of rings) {
     radius = Math.max(radius + (radius ? RING_GAP : FIRST_RING), (ring.length * SLOT) / (2 * Math.PI));
     const target = (node: TreeNode) => {
-      const known = parentsOf(node).flatMap((id) => angles.has(id) && id !== skill ? [angles.get(id)!] : []);
+      const known = (parents ? [parents.get(node.skill) ?? ""] : parentsOf(node)).flatMap((id) => angles.has(id) && id !== skill ? [angles.get(id)!] : []);
       return known.length ? known.reduce((sum, angle) => sum + angle, 0) / known.length : 0;
     };
     ring.sort((a, b) => target(a) - target(b)).forEach((node, index) => {
@@ -230,7 +266,7 @@ export function layoutFocus(tree: TreeNode[], skill: string, opportunities: Oppo
     });
   }
   const advantages = advantagesOf(tree, skill, opportunities, now, targetJob);
-  const outer = Math.max(radius + (radius ? RING_GAP + 30 : FIRST_RING), (advantages.length * 260) / (2 * Math.PI));
+  const outer = Math.max(radius + (radius ? 200 : 250), (advantages.length * 260) / (2 * Math.PI));
   const advantagePositions = new Map(advantages.map((advantage, index) => {
     const angle = -Math.PI / 2 + (Math.PI / Math.max(advantages.length, 1)) + (2 * Math.PI * index) / advantages.length;
     return [advantage.id, { x: Math.cos(angle) * outer, y: Math.sin(angle) * outer }];
