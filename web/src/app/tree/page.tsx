@@ -9,7 +9,7 @@ import { OppCard } from "@/components/OppCard";
 import { ProofField } from "@/components/ProofField";
 import { StartupApplication } from "@/components/StartupApplication";
 import { listProofs, type ProofMeta } from "@/lib/files";
-import { COMPACT_DIAMETER, Legend, NodeBox, StatusWindow } from "@/components/quest-ui";
+import { COMPACT_CARD, Legend, NodeBox, StatusWindow } from "@/components/quest-ui";
 import { AiNotice, DDay, TypeTag, VirtualTag } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { countsTowardTrack, dday, type TreeNode } from "@/lib/engine";
@@ -35,9 +35,11 @@ type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean
 // 방사형에서는 간선을 노드 중심끼리 직선으로 잇는다
 const CENTER_HANDLE = { top: "50%", left: "50%", opacity: 0 };
 
+// 전체 보기에서 카드 사이에 두는 최소 틈
+const CARD_GAP = 10;
+
 function SkillNode({ data }: NodeProps<Node<SkillNodeData>>) {
-  // 원형 노드는 간선을 원의 중심에 잇는다
-  const handle = data.compact ? { ...CENTER_HANDLE, top: COMPACT_DIAMETER[data.weight] / 2 } : data.radial ? CENTER_HANDLE : undefined;
+  const handle = data.radial ? CENTER_HANDLE : undefined;
   return (
     <>
       <Handle type="target" position={Position.Top} className="!border-0 !bg-edge" style={handle} />
@@ -310,7 +312,7 @@ function TreeView() {
   const trail = useMemo(() => focusPath.filter((id) => tree.some((n) => n.skill === id)), [focusPath, tree]);
   const focus = trail.length ? trail[trail.length - 1] : undefined;
   const weights = useMemo(() => nodeWeights(tree), [tree]);
-  const radial = useMemo(() => layoutRadial(tree, mode, { spacing: 180, firstRadius: 180 }), [tree, mode]);
+  const radial = useMemo(() => layoutRadial(tree, mode, { box: { w: COMPACT_CARD.w + CARD_GAP, h: COMPACT_CARD.h + CARD_GAP } }), [tree, mode]);
   const focusLayout = useMemo(() => focus ? layoutFocus(tree, focus, s.opportunities, now, p.jobId) : null, [tree, focus, s.opportunities, now, p.jobId]);
   const centered = view === "radial" || !!focusLayout;
   const openFocus = (skill: string) => { setFocusPath((path) => [...path.filter((id) => id !== skill), skill]); setSel(skill); };

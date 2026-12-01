@@ -49,6 +49,8 @@ const R_FIRST = 110;
 const R_GAP = 125;
 const R_SEP = 125; // 같은 고리에서 이웃 노드 사이 최소 간격(정규화 반지름 기준 호 길이)
 // 고리는 준비 단계 5개(progressionStage)와 맞춘다. 그보다 깊은 후속 단계는 바깥 고리에 함께 둔다
+// 가운데 목표 직무 표시가 차지하는 자리
+const HUB_BOX = { w: 144, h: 68 };
 export const ringOf = (depth: number) => Math.min(depth, 4);
 
 export interface RadialLayout {
@@ -72,8 +74,15 @@ function spread(targets: number[], sep: number): number[] {
 }
 
 /** 가운데 목표 직무, 고리 = 준비 단계(안쪽이 먼저), 방향 = 노드 분류 */
-export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", options: { spacing?: number; firstRadius?: number } = {}): RadialLayout {
-  const spacing = Math.max(R_SEP, options.spacing ?? R_SEP);
+/**
+ * box를 주면 노드를 그 크기(여백 포함)의 카드로 보고, 카드끼리 겹치지 않는 가장 작은 고리 반지름을 찾아 촘촘하게 놓는다.
+ */
+export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", options: { spacing?: number; firstRadius?: number; box?: { w: number; h: number } } = {}): RadialLayout {
+  const box = options.box;
+  // 같은 고리의 이웃 카드가 어느 방향에서도 겹치지 않는 현 길이
+  const spacing = box ? Math.ceil(Math.hypot(box.w / RADIAL_RX, box.h / RADIAL_RY)) : Math.max(R_SEP, options.spacing ?? R_SEP);
+  // 이미 놓은 카드(가운데 목표 직무 포함)
+  const taken: (Point & { w: number; h: number })[] = box ? [{ x: 0, y: 0, w: HUB_BOX.w, h: HUB_BOX.h }] : [];
   const firstRadius = Math.max(R_FIRST, options.firstRadius ?? R_FIRST);
   const positions = new Map<string, Point>();
   const angles = new Map<string, number>();
@@ -100,12 +109,24 @@ export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", op
     }).sort((a, b) => a.target - b.target);
     // 간격은 호가 아니라 현(직선 거리)으로 잰다. 작은 고리에서는 호 길이가 같아도 실제 거리가 더 짧다
     const fit = items.length > 1 ? spacing / (2 * Math.sin(Math.PI / items.length)) : 0;
-    const r = Math.max(rings.length ? rings[rings.length - 1].r + Math.max(R_GAP, spacing) : firstRadius, fit);
+    const place = (radius: number) => spread(items.map((item) => item.target), 2 * Math.asin(Math.min(1, spacing / (2 * radius))))
+      .map((angle) => ({ angle, x: Math.cos(angle) * radius * RADIAL_RX, y: Math.sin(angle) * radius * RADIAL_RY }));
+    let r = box ? Math.max(rings.length ? rings[rings.length - 1].r + box.h / RADIAL_RY : box.h / 2, fit)
+      : Math.max(rings.length ? rings[rings.length - 1].r + Math.max(R_GAP, spacing) : firstRadius, fit);
+    if (box) {
+      const hits = (radius: number) => {
+        const placed = place(radius);
+        return placed.some((a, i) => placed.slice(i + 1).some((b) => Math.abs(a.x - b.x) < box.w && Math.abs(a.y - b.y) < box.h)
+          || taken.some((b) => Math.abs(a.x - b.x) < (box.w + b.w) / 2 && Math.abs(a.y - b.y) < (box.h + b.h) / 2));
+      };
+      while (hits(r)) r += 4;
+    }
     rings.push({ stage, r });
-    spread(items.map((item) => item.target), 2 * Math.asin(Math.min(1, spacing / (2 * r)))).forEach((angle, index) => {
+    place(r).forEach(({ angle, x, y }, index) => {
       const { node } = items[index];
       angles.set(node.skill, angle);
-      positions.set(node.skill, { x: Math.cos(angle) * r * RADIAL_RX, y: Math.sin(angle) * r * RADIAL_RY });
+      positions.set(node.skill, { x, y });
+      if (box) taken.push({ x, y, w: box.w, h: box.h });
     });
   }
   return { positions, rings, sectors, outer: rings[rings.length - 1]?.r ?? R_FIRST };

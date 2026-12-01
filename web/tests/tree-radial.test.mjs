@@ -68,6 +68,26 @@ test('original radial cards reserve their full text bounds', () => {
   }
 });
 
+test('card layout packs every track tighter than the old spacing without any card touching another', () => {
+  const box = { w: 138, h: 74 };
+  const profiles = [...JOBS.map(job => ({ ...PERSONAS[0].profile, jobId: job.id, skills: {} })), ...PERSONAS.map(p => p.profile)];
+  for (const p of profiles) {
+    const tree = buildCareerPath(p, data.opportunities, now, [], data).tree;
+    if (!tree.length) continue;
+    const tight = layoutRadial(tree, 'employment', { box });
+    assert.equal(tight.positions.size, tree.length, p.jobId);
+    assert(tight.outer < layoutRadial(tree, 'employment', { spacing: 180, firstRadius: 180 }).outer, p.jobId);
+    assert.deepEqual(tight.rings.map(r => r.r), tight.rings.map(r => r.r).sort((x, y) => x - y));
+    const points = [...tight.positions.values()];
+    for (let i = 0; i < points.length; i++) {
+      assert(Math.abs(points[i].x) >= box.w / 2 + 72 || Math.abs(points[i].y) >= box.h / 2 + 34, `${p.jobId}: node ${i} covers the hub`);
+      for (const b of points.slice(i + 1)) {
+        assert(Math.abs(points[i].x - b.x) >= box.w || Math.abs(points[i].y - b.y) >= box.h, `${p.jobId}: cards overlap`);
+      }
+    }
+  }
+});
+
 test('focus view shows what a node unlocks and where it helps, without virtual postings', () => {
   const tree = [
     node('A', { evidence: [{ basis: 'preferred', reference: { id: 'old', organization: '옛 회사', historical: true } }],

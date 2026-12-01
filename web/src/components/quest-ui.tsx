@@ -22,8 +22,8 @@ export const nodeStatus = (n: TreeNode) => (n.state !== "none" ? "done" : n.lock
 // 중요도 크기: 1 작게, 2 보통, 3 크게(먼저 찍을 노드)
 const WEIGHT_BOX = { 1: "w-44 opacity-90", 2: "w-48", 3: "w-[216px] ring-2 ring-gold/70" } as const;
 
-// 방사형 전체 보기용 원형 노드(최대 112×86px). 원 크기가 중요도이고, 상세는 노드를 눌러 본다
-export const COMPACT_DIAMETER = { 1: 30, 2: 40, 3: 54 } as const;
+// 방사형 전체 보기용 카드. 크기는 모두 같고 제목 윗줄의 별 개수(1~3)가 중요도다. 상세는 노드를 눌러 본다
+export const COMPACT_CARD = { w: 128, h: 64 } as const;
 
 export function NodeBox({ node, isNew, now, proof, recommended, weight, compact }: {
   node: TreeNode; isNew?: boolean; now: Date; proof?: boolean; recommended?: boolean; weight?: 1 | 2 | 3; compact?: boolean;
@@ -37,16 +37,21 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact 
   const credential = node.kind === "자격증" || node.kind === "어학";
   const source = credential ? outcome?.label : node.startup ? '창업 공고 근거' : hasPosting ? "공고 근거" : node.practice ? "직무 연습" : node.evidence?.some(s => s.basis === "activity") ? "연계 활동" : undefined;
   if (compact) {
-    const size = COMPACT_DIAMETER[weight ?? 2];
+    const stars = weight ?? 2;
     return (
-      <div title={title} className="flex h-32 w-28 flex-col items-center text-center">
-        <span style={{ width: size, height: size }} className={`relative grid place-items-center rounded-full border-2 ${st.box} ${st.badge} ${weight === 3 ? "ring-4 ring-gold/60" : ""} ${recommended ? "outline outline-2 outline-offset-4 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
-          {weight === 3 ? <Star size={22} fill="currentColor" /> : <st.icon size={size / 2.4} />}
-          {opps.length > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
+      <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h }}
+        className={`relative flex flex-col rounded-md border-2 bg-panel px-2 py-1.5 text-left ${st.box} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
+        <span className="flex items-center gap-1">
+          <span className="flex" aria-label={`중요도 ${stars}/3`}>
+            {[1, 2, 3].map((n) => <Star key={n} size={12} className={n <= stars ? "text-gold" : "text-ink/20"} fill={n <= stars ? "currentColor" : "none"} />)}
+          </span>
+          <span className="ml-auto flex items-center gap-1">
+            {opps.length > 0 && <span className="grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
+            <span className={`grid size-4 place-items-center rounded ${st.badge}`}><st.icon size={10} /></span>
+          </span>
         </span>
-        <span className={`mt-1 min-h-8 w-full break-words line-clamp-2 leading-tight ${weight === 3 ? "text-[13px] font-bold text-gold" : weight === 1 ? "text-[11px] text-ink/75" : "text-xs font-semibold"}`}>{title}</span>
-        {node.credentialPriority && <span className="max-w-full break-words text-[10px] text-go">{node.credentialPriority.label}</span>}
-        {recommended && <span className="text-[10px] font-bold leading-none text-go">추천 퀘스트</span>}
+        <span className="mt-0.5 line-clamp-2 break-words text-xs font-semibold leading-tight text-ink">{title}</span>
+        {recommended && <span className="absolute -top-2 right-2 rounded bg-go px-1 text-[9px] font-bold leading-4 text-white">추천</span>}
       </div>
     );
   }
