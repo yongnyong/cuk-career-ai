@@ -346,3 +346,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .grow-ring, .grow-node, .grow-edge, .grow-caption, .grow-evolve, .grow-banner { animation: none; }
 }
+
+/* 다음 수 추천: 다시 고르는 동안 흐려졌다가 하나씩 떠오른다 */
+@keyframes next-move { from { opacity: 0; transform: translateY(6px); } }
+@keyframes next-spin { to { rotate: 360deg; } }
+.next-move { animation: next-move 0.35s ease-out both; }
+.next-thinking { opacity: 0.35; filter: blur(1px); transition: opacity 0.2s; }
+.next-spin { animation: next-spin 0.7s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .next-move, .next-spin { animation: none; }
+}

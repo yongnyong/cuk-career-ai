@@ -311,6 +311,12 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
 
 const useAssistant = () => useContext(AssistantContext)!;
 
+/** 다른 화면이 비서에게 대신 질문을 보낼 때 쓴다(스킬트리에서 노드를 완료한 직후의 한마디) */
+export function useAssistantAsk() {
+  const { ask, setOpen, busy } = useAssistant();
+  return { ask, setOpen, busy };
+}
+
 // 스킬트리 화면이 열어 둔 노드를 비서에게 알린다(노드를 닫거나 화면을 떠나면 지운다)
 export function useAssistantNode(node: AssistantNode | null) {
   const { setNode } = useAssistant();
