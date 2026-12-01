@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Black_Han_Sans } from "next/font/google";
 import "./globals.css";
@@ -13,7 +13,12 @@ const display = Black_Han_Sans({ variable: "--font-display-kr", subsets: ["latin
 export const metadata: Metadata = {
   title: "CUK Career AI",
   description: "현장실습과 창업 기회를 연결하는 AI 진로 스킬트리 — 2026 가톨릭대학교 생성형 AI 경진대회 출품작",
+  // 홈 화면에 추가하거나 앱으로 설치했을 때의 이름·아이콘(푸시 알림을 받는 기기용)
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/icons/icon-192.png" },
 };
+
+export const viewport: Viewport = { themeColor: "#07081a" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Clock, FastForward, RotateCcw } from "lucide-react";
 import { RequireProfile } from "@/components/RequireProfile";
 import { Empty } from "@/components/ui";
+import { PushCard } from "@/components/PushCard";
 import { DEMO_START, useStore } from "@/lib/store";
 import { fmt } from "@/lib/engine";
 import type { Notice } from "@/lib/types";
@@ -25,6 +26,8 @@ function Body() {
         <h1 className="text-xl font-bold">알림</h1>
         <p className="text-sm text-slate-500">지원 퀘스트를 시작한 공고의 D-7·3·1과 정정 알림이에요. 같은 알림은 한 번만 발송돼요.</p>
       </div>
+
+      <PushCard />
 
       <div className="card flex flex-wrap items-center gap-2 border-violet-200 bg-violet-50 p-4 text-sm">
         <Clock size={16} className="text-violet-700" />
