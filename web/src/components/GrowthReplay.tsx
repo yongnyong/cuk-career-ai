@@ -6,10 +6,10 @@ import { useStore } from "@/lib/store";
 import { jobById } from "@/lib/data/catalog";
 import { careerInterestOf } from "@/lib/interest";
 import { outfitFor, stageTitle } from "@/lib/hayang";
-import { layoutRadial, nodeWeights, RADIAL_RX, RADIAL_RY } from "@/lib/treeRadial";
+import { layoutRadial, nodeWeights, RADIAL_RX, RADIAL_RY, ringOf } from "@/lib/treeRadial";
 import { progressionStage } from "@/lib/treeProgression";
 import { recommendedTitle } from "@/lib/questOutcome";
-import { creationScript, replayScript, replayState } from "@/lib/growthReplay";
+import { BIG_BEAT, creationScript, replayScript, replayState } from "@/lib/growthReplay";
 import type { TreeNode } from "@/lib/engine";
 import { HayangFigure, useTitles } from "@/components/Hayang";
 import { HOME_PROOFS } from "@/lib/hayang";
@@ -55,6 +55,11 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
   const questNode = quest && tree.find((n) => n.skill === quest.skillId);
   const nextTitle = questNode && quest ? recommendedTitle(questNode, quest) : tree.find((n) => n.state === "none" && !n.locked)?.name;
   const evolving = state.current.type === "evolve" ? state.current : null;
+  // 천천히 찍히는 동안에는 노드를 화면 가운데에 크게 하나씩 보여 주고, 빨라지면 아래 한 줄로만 넘긴다
+  const step = state.current.type === "node" || state.current.type === "spawn" ? state.current : null;
+  const big = step && step.ms >= BIG_BEAT ? step : null;
+  const bigDone = !big || big.type === "node" || big.done;
+  const bigNode = big && tree.find((n) => n.skill === big.skill);
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex flex-col bg-paper/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="성장 재생">
@@ -112,8 +117,16 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
           <p className="mt-1 text-xs font-bold">{stageTitle(state.stage, outfit)}</p>
         </div>
         {evolving && <p className="grow-banner absolute inset-x-0 top-6 text-center font-display text-2xl text-gold">하양이 진화! {stageTitle(evolving.to, outfit)}</p>}
-        {state.current.type === "node" && <p key={state.current.skill} className="grow-caption absolute inset-x-0 bottom-4 text-center text-lg font-bold">✓ {state.current.name}</p>}
-        {state.current.type === "spawn" && <p key={state.current.skill} className="grow-caption absolute inset-x-0 bottom-4 text-center text-lg font-bold">{state.current.done ? "✓" : "＋"} {state.current.name}</p>}
+        {big && (
+          <div key={big.skill} className="spawn-card pointer-events-none absolute inset-0 grid place-items-center" style={{ animationDuration: `${big.ms}ms` }}>
+            <div className="flex max-w-[90%] flex-col items-center gap-3 rounded-2xl bg-paper/80 px-8 py-6 text-center">
+              <span className={`grid size-28 place-items-center rounded-full border-4 text-5xl font-bold ${bigDone ? "border-ok bg-ok/20 text-ok" : "border-go bg-go/20 text-go"}`}>{bigDone ? "✓" : "＋"}</span>
+              <p className="text-3xl font-bold leading-tight sm:text-4xl">{big.name}</p>
+              {bigNode && <p className="text-sm font-bold text-ink/70">{progressionStage(ringOf(bigNode.depth), mode).title}{bigDone ? " · 완료" : ""}</p>}
+            </div>
+          </div>
+        )}
+        {step && !big && <p key={step.skill} className="grow-caption absolute inset-x-0 bottom-4 text-center text-2xl font-bold">{step.type === "node" || step.done ? "✓" : "＋"} {step.name}</p>}
         {state.current.type === "intro" && <p className="grow-caption absolute inset-x-0 bottom-4 text-center text-lg font-bold">{create ? "스킬트리를 만드는 중…" : "빈 트리에서 시작했어요"}</p>}
 
         {ended && (

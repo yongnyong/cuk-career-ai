@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 registerHooks({ resolve(s, c, next) { return next(c.parentURL?.endsWith('.ts') && s.startsWith('.') && !s.endsWith('.ts') ? s + '.ts' : s, c); } });
-const { replayScript, replayState, creationScript, beat } = await import('../src/lib/growthReplay.ts');
+const { replayScript, replayState, creationScript, beat, spawnBeat, BIG_BEAT } = await import('../src/lib/growthReplay.ts');
 
 const node = (skill, depth, done) => ({ skill, name: skill, state: done ? 'self' : 'none', depth });
 const tree = [node('C', 3, true), node('A', 0, true), node('B', 1, true), node('D', 4, false), node('E', 2, true), node('F', 1, false), node('G', 2, false), node('H', 3, false), node('I', 0, false), node('J', 4, false)];
@@ -58,4 +58,12 @@ test('tree creation shows every node, lights only finished ones, and ends on the
   assert.deepEqual([...end.lit].sort(), ['A', 'B', 'C', 'E']);
   assert.equal(end.stage, 3);
   assert(!creationScript(tree, 1).some(e => e.type === 'evolve'));
+});
+
+test('tree creation introduces the first nodes slowly and big, then skips through the rest', () => {
+  const beats = Array.from({ length: 50 }, (_, i) => spawnBeat(i));
+  assert(beats.slice(0, 6).every(ms => ms >= 700));
+  assert.equal(beats.filter(ms => ms >= BIG_BEAT).length, 7);
+  assert(beats.slice(11).every(ms => ms === 45));
+  assert(beats.reduce((sum, ms) => sum + ms, 0) < 8000);
 });

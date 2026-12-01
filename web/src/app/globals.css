@@ -369,3 +369,8 @@ body {
   .stamp-ring, .stamp-spark { animation: none; opacity: 0; }
   .stamp-mark { animation: none; }
 }
+
+/* 트리 생성·성장 재생: 노드를 가운데에 크게 띄웠다가 자리로 보낸다 */
+@keyframes spawn-card { 0% { transform: scale(0.3); opacity: 0; } 18% { transform: scale(1.08); opacity: 1; } 30%, 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.25); opacity: 0; } }
+.spawn-card { animation: spawn-card 0.76s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .spawn-card { animation: none; } }

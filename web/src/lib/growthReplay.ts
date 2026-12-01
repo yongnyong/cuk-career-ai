@@ -16,7 +16,12 @@ export type ReplayEvent =
 /** 하나씩 또박또박 찍히다가 점점 빨라져 연달아 찍힌다(약 0.5초 → 0.055초) */
 export const beat = (index: number) => Math.max(55, Math.round(520 * 0.74 ** index));
 
-const inOrder = <T extends ReplayNode>(nodes: readonly T[]) => nodes.map((n, index) => ({ n, index }))
+/** 트리 생성: 앞의 여섯 개는 큼직하게 하나씩 소개하고, 그 뒤는 빠르게 넘긴다 */
+export const spawnBeat = (index: number) => index < 6 ? 760 : Math.max(45, Math.round(760 * 0.6 ** (index - 5)));
+/** 이 길이 이상인 박자는 노드를 화면 가운데에 크게 띄운다 */
+export const BIG_BEAT = 400;
+
+const inOrder =<T extends ReplayNode>(nodes: readonly T[]) => nodes.map((n, index) => ({ n, index }))
   .sort((a, b) => ringOf(a.n.depth) - ringOf(b.n.depth) || a.n.depth - b.n.depth || a.index - b.index).map((x) => x.n);
 const ringEvents = (tree: readonly ReplayNode[], ms: number): ReplayEvent[] =>
   [...new Set(tree.map((n) => ringOf(n.depth)))].sort((a, b) => a - b).map((stage) => ({ type: "ring", stage, ms }));
@@ -42,7 +47,7 @@ export function replayScript(tree: readonly ReplayNode[], full = false, certifie
 export function creationScript(tree: readonly ReplayNode[], stage: HayangStage = 1): ReplayEvent[] {
   const events: ReplayEvent[] = [{ type: "intro", ms: 900 }, ...ringEvents(tree, 220)];
   inOrder(tree).forEach((node, index) => {
-    events.push({ type: "spawn", skill: node.skill, name: node.name, done: node.state !== "none", ms: beat(index) });
+    events.push({ type: "spawn", skill: node.skill, name: node.name, done: node.state !== "none", ms: spawnBeat(index) });
   });
   if (stage > 1) events.push({ type: "evolve", from: 1, to: stage, ms: 1300 });
   events.push({ type: "end", ms: 0 });
