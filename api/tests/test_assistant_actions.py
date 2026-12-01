@@ -201,3 +201,23 @@ def test_no_queue_builds_up_when_every_model_slot_is_busy(monkeypatch):
     assert Counting.calls == 1
     assert full.acquire(timeout=2)  # 끝난 요청이 자리를 돌려줬다
 
+
+def test_node_names_drop_the_verb_ending_and_named_completion_never_depends_on_the_model(monkeypatch):
+    said = "내 목표는 생성형 AI 경진대회 우승하기"
+    request = actions.ActRequest(message=said, nodes=NODES)
+    proposal = {"type": "add_node", "name": "생성형 AI 경진대회 우승하기", "kind": "경험", "quote": said}
+    assert actions.confirm(request, [proposal]) == [{"type": "add_node", "name": "생성형 AI 경진대회 우승", "kind": "경험"}]
+
+    class Silent:
+        def generate(self, instruction, data, schema):
+            return {"reply": "", "actions": []}
+
+    monkeypatch.setattr(main.assistant_service, "model", Silent())
+    c = TestClient(main.app)
+    mine = NODES + [{"id": "my-9", "name": "생성형 AI 경진대회 우승", "done": False}]
+    r = c.post("/api/assistant/act", json={"message": "생성형 AI 경진대회 우승 완료로 표시해 줘", "nodes": mine}, headers={"x-demo-id": "demo-fin"}).json()
+    assert r["actions"] == [{"type": "complete_node", "id": "my-9", "name": "생성형 AI 경진대회 우승"}] and r["source"] == "rule"
+    # 모델이 동작이 아니라고 본 다른 말은 규칙으로 되살리지 않는다
+    r = c.post("/api/assistant/act", json={"message": "삼성 입사하려면 뭐 준비해?", "nodes": mine}, headers={"x-demo-id": "demo-fin"}).json()
+    assert r == {"reply": "", "actions": []}
+
