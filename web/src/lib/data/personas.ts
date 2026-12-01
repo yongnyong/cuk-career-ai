@@ -45,7 +45,6 @@ export const PERSONAS: { id: string; label: string; desc: string; profile: Profi
     desc: "인공지능학과 4학년 · AI 엔지니어",
     profile: {
       ...base, pseudoId: "demo-hoyong", admissionYear: 2021, departmentId: "ai", grade: 4, jobId: "ai-engineer",
-      targetCompany: "삼성전자",
       skills: {
         "SK-TOEIC": "self", "SK-SQLD": "self", "SK-ADSP": "self", "CERT-BIGDATA": "self",
         "AI-PROJECT-RAG": "self", "AI-PROJECT-AGENT": "self", "AI-PROJECT-RECOMMEND": "self", "AI-PROJECT-PIPELINE": "self",
