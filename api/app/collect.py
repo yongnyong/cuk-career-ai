@@ -602,6 +602,9 @@ def run_work24() -> None:
     print("work24", json.dumps(stats, ensure_ascii=False))
 
 
+NEW_IDS: list[str] = []  # 이번 실행에서 새로 들어온 공고. 끝나고 푸시 알림 판정에 쓴다
+
+
 def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, stats: dict) -> None:
     from sqlalchemy.orm.attributes import flag_modified
 
@@ -614,6 +617,8 @@ def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, s
     else:
         db.add(Posting(id=pid, raw_hash=digest, data=data, checked_at=int(now.timestamp())))
         stats["new"] += 1
+        if data:
+            NEW_IDS.append(pid)
     db.commit()
 
 
@@ -715,3 +720,10 @@ if __name__ == "__main__":
 
         run_tidy()
     print("compliance", json.dumps(COMPLIANCE, ensure_ascii=False))
+    if NEW_IDS and os.environ.get("VAPID_PRIVATE_KEY"):
+        try:  # 알림 실패가 수집 결과를 망치지 않게 한다
+            from .main import notify_new
+
+            print("push", json.dumps(notify_new(NEW_IDS), ensure_ascii=False))
+        except Exception as e:
+            print(f"[푸시 실패] {type(e).__name__}", file=sys.stderr)

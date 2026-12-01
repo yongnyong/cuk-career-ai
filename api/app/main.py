@@ -315,6 +315,13 @@ from .process import make_router as make_process_router  # noqa: E402
 
 app.include_router(make_process_router(get_db, get_career_db, current_user, lambda: ADMIN_IDS, Posting, Setting))
 
+from .push import make_push  # noqa: E402
+
+# 핸드폰·브라우저 푸시 알림. 기기 구독 정보만 저장하고, 수집기가 새 공고를 넣으면 notify_new가 맞는 기기에 보낸다
+push_router, PushDevice, notify_new = make_push(Base, SessionLocal, CareerSessionLocal, get_db, get_career_db, session_user, Posting)
+Base.metadata.create_all(engine)
+app.include_router(push_router)
+
 
 # 만료된 세션 정리는 로그인 시점에 가볍게 수행
 @app.middleware("http")
