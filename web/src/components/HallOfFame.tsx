@@ -83,8 +83,8 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
               return (
                 <button key={e.id} onClick={() => setOpenId(e.id)} className="fame-rise flex w-[30%] max-w-36 flex-col items-center" style={{ animationDelay: `${0.15 * (2 - slot.at)}s` }}>
                   {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
-                  {/* 시상대에는 인물 사진 대신 내 착장의 하양이가 올라간다 */}
-                  <HayangFigure stage={2} outfit={outfit} size={slot.at === 0 ? "md" : "sm"} />
+                  {/* 시상대에는 인물 사진 대신 마지막 단계(내 집 마련) 하양이가 올라간다 */}
+                  <HayangFigure stage={5} outfit={outfit} size={slot.at === 0 ? "md" : "sm"} />
                   <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
                   <span className="font-display text-xs text-gold">{points}점</span>
                   <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
