@@ -82,12 +82,15 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
               const { e, points } = podium[slot.at];
               return (
                 <button key={e.id} onClick={() => setOpenId(e.id)} className="fame-rise flex w-[30%] max-w-36 flex-col items-center" style={{ animationDelay: `${0.15 * (2 - slot.at)}s` }}>
-                  {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
-                  {/* 시상대에는 인물 사진 대신 마지막 단계(내 집 마련) 하양이가 올라간다 */}
+                  {/* 순위 숫자는 하양이 머리 위에, 이름과 점수는 단상에 적는다 */}
+                  <span className={`flex items-center gap-1 font-display leading-none drop-shadow-[0_2px_0_#2b2540] ${slot.at === 0 ? "text-4xl text-gold" : "text-2xl text-white"}`}>
+                    {slot.at === 0 && <Crown size={20} fill="currentColor" />}{slot.at + 1}
+                  </span>
                   <HayangFigure stage={5} outfit={outfit} size={slot.at === 0 ? "md" : "sm"} />
-                  <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
-                  <span className="font-display text-xs text-gold">{points}점</span>
-                  <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
+                  <span className={`mt-1 flex w-full flex-col items-center justify-start rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b px-1 pt-1.5 text-[#2b2540] ${slot.height} ${slot.tone}`}>
+                    <span className="max-w-full truncate text-sm font-bold">{e.name}</span>
+                    <span className="font-display text-xs">{points}점</span>
+                  </span>
                 </button>
               );
             })}
