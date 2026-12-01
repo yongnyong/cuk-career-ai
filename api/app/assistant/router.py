@@ -169,7 +169,7 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
             searching = is_opportunity_search(body.message)
             node_question = (body.context.startup_node_id and not body.context.document_id and not searching
                              and not mentions_opportunity(body.message) and not practice_request(body.message))
-            if body.mode == "startup_intake" or quests or node_question or (
+            if body.mode in ("startup_intake", "startup_idea") or quests or node_question or (
                 state.startup_plan and not searching and is_plan_message(body.message)):
                 prior = AssistantService._prior_response(state.conversations.get(body.conversation_id), body, fingerprint)
                 if prior:
@@ -262,6 +262,25 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
         state.startup_plan = plan
         service.store.save_state(user_id, state)
         return {"revision": state.revision + 1, "plan": plan, "application_stale": application_view(plan)}
+
+    @router.post("/startup-plan/generate")
+    def generate_startup_plan(body: PlanPatch, user_id: str = Depends(limited_owner)):
+        # Explicit generation is separate from the quick item-saving signup turn.
+        if body.fields or body.node_id or body.opportunity_id or body.new_project:
+            raise HTTPException(422, "생성 요청에서는 기존 아이템을 사용하세요.")
+        state = service.store.get_state(user_id)
+        if state.revision != body.revision:
+            raise Conflict("계획이 변경됐어요. 최신 계획으로 다시 시도해 주세요.")
+        if not state.startup_plan or not state.startup_plan.idea:
+            raise HTTPException(422, "창업 아이템을 먼저 알려주세요.")
+        plan = update_plan(state.startup_plan, {}, model=getattr(service, "model", None))
+        if plan != state.startup_plan:
+            state.startup_plan = plan
+            service.store.save_state(user_id, state)
+            revision = state.revision + 1
+        else:
+            revision = state.revision
+        return {"revision": revision, "plan": plan, "application_stale": application_view(plan)}
 
     @router.get("/conversations/{conversation_id}", response_model=HistoryResponse)
     def history(conversation_id: Identifier, user_id: str = Depends(owner)):

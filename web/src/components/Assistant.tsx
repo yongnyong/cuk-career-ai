@@ -290,7 +290,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
         ...screen(path, s.profile, options?.node ?? node),
         ...(!options?.startupIntake && attachment && { documentId: attachment.id }),
       },
-      ...(options?.startupIntake ? { mode: "startup_intake" } :
+      ...(options?.startupIntake ? { mode: "startup_idea" } :
         { retrieval: { query: s.opportunitySearch.query, postingIds: focus, scope: "suggested" } }),
     }) });
     return true;
@@ -468,8 +468,8 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {startupIntake && !msgs.length && <div className="space-y-2 p-4">
-        <p>누가 어떤 상황에서 쓸 제품이나 서비스를 만들고 있어요?</p>
-        <p className="text-xs">어떤 사람의 문제를 어떻게 해결하는지 편하게 설명해 주세요. 대화로 서비스 내용을 구체화해 볼게요.</p>
+        <p>어떤 제품이나 서비스를 만들고 싶나요?</p>
+        <p className="text-xs">아이템을 한 문장으로 간단히 알려주세요. 자세한 사업 계획은 나중에 보완할 수 있어요.</p>
       </div>}
       {planVisible && startupPlanError && <p role="alert" className="p-3 text-danger">{startupPlanError}</p>}
       {planVisible && <details className="px-4 text-sm"><summary>우리 팀 정보 입력·수정</summary>

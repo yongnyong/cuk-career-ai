@@ -148,6 +148,7 @@ interface Ctx extends State {
   startupPlanRevision: number;
   saveStartupApplication: (body: object, revision?: number) => Promise<void>;
   refreshStartupPlan: () => Promise<void>;
+  generateStartupPlan: () => Promise<void>;
   editStartupPlan: (fields: Record<string, string>, newProject?: boolean) => Promise<void>;
   selectStartupOpportunity: (id: string) => Promise<void>;
   getQuestAction: (() => Promise<string | undefined>) | null;
@@ -214,6 +215,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         ? previous : { owner: state.session, ...r.data });
     }
   }, [ownedPlan.revision, state.session]);
+  const generateStartupPlan = useCallback(async () => {
+    const owner = state.session;
+    if (!owner || activeSession.current !== owner) return;
+    const latest = await call("/assistant/startup-plan", "GET", undefined, owner);
+    if (!latest?.ok || activeSession.current !== owner) throw new Error("아이템을 불러오지 못했어요.");
+    const r = await call("/assistant/startup-plan/generate", "POST", { revision: latest.data.revision }, owner);
+    if (!r?.ok) throw new Error(r?.status === 409 ? "계획이 바뀌었어요. 다시 시도해 주세요." : "맞춤 노드를 생성하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    if (activeSession.current !== owner) return;
+    setOwnedPlan(previous => previous.owner === owner && previous.revision > r.data.revision
+      ? previous : { owner, ...r.data });
+    if (r.data.plan?.generation_status !== "generated" && r.data.plan?.generation_status !== "fixture") {
+      throw new Error("맞춤 생성에 연결하지 못해 기본 준비 항목을 표시하고 있어요.");
+    }
+  }, [state.session]);
   const patchStartupPlan = useCallback(async (body: object) => {
     if (!state.session || activeSession.current !== state.session) throw new Error("다시 로그인해 주세요.");
     const latest = await call("/assistant/startup-plan", "GET", undefined, state.session);
@@ -390,7 +405,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [allVisibleOpportunities, isAdmin, profile]);
   const asOf = state.now;
   const searchQuery = useMemo(() => profile ? opportunityQuery(profile, startupPlan) : "", [profile, startupPlan]);
-  const searchFocus = profile && careerInterestOf(profile) === "startup" ? startupPlan?.goal ?? "" : "";
+  const searchFocus = profile && careerInterestOf(profile) === "startup"
+    ? [startupPlan?.goal, startupPlan?.support].filter(Boolean).join(" ") : "";
   const searchKey = useMemo(() => session && searchQuery ? JSON.stringify([session, searchQuery,
     searchFocus, visible.map(o => [o.id, o.versions, o.sections])]) : "", [session, searchQuery, searchFocus, visible]);
   const [searchSnapshot, setSearchSnapshot] = useState<{ key: string; result: OpportunitySearchResult | null }>();
@@ -501,7 +517,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       opportunities: visible,
       allVisibleOpportunities,
       startupCatalog,
-      startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity,
+      startupPlan, startupPlanError, refreshStartupPlan, generateStartupPlan, editStartupPlan, selectStartupOpportunity,
       startupApplicationStale, saveStartupApplication,
       startupPlanRevision: ownedPlan.revision,
       careerPath,
@@ -688,7 +704,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       resetDemo: () => update(() => initial()),
     }),
-    [state, update, ready, oppsLoaded, signalDone, signalKey, signalRequest, mode, isAdmin, catalog, catalogVersion, visible, allVisibleOpportunities, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision, writeUserState, setStartupPlanError],
+    [state, update, ready, oppsLoaded, signalDone, signalKey, signalRequest, mode, isAdmin, catalog, catalogVersion, visible, allVisibleOpportunities, careerPath, getQuestAction, startupCatalog, startupPlan, startupPlanError, refreshStartupPlan, generateStartupPlan, editStartupPlan, selectStartupOpportunity, patchStartupPlan, recommendations, preparationRecommendations, opportunitySearch, explainOpportunity, startupApplicationStale, saveStartupApplication, ownedPlan.revision, writeUserState, setStartupPlanError],
   );
 
   return <StoreCtx.Provider value={api}>{children}</StoreCtx.Provider>;

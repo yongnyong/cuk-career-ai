@@ -264,6 +264,8 @@ export interface ChatAnswer {
 }
 
 export interface StartupPlan {
+  generation_status?: "not_requested" | "fallback" | "generated" | "fixture";
+  generation_fingerprint?: string;
   project_id?: string;
   goal_id?: string;
   application?: {
