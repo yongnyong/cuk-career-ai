@@ -6,6 +6,9 @@ import { skillById } from "@/lib/data/catalog";
 import { getDepartment } from "@/lib/data/departments";
 import { toTreeNodes } from "@/lib/customTree";
 import type { Profile } from "@/lib/types";
+import { careerInterestOf } from "@/lib/interest";
+import { outfitFor } from "@/lib/hayang";
+import { HayangFigure } from "@/components/Hayang";
 
 /** 명예의 전당: 공개 이력으로 정리한 선배·전문가의 길과 멘토 따라잡기 점수 */
 export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: (id: string | undefined) => void }) {
@@ -21,6 +24,7 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
   const byId = new Map(entry.nodes.map((n) => [n.id, n]));
   const score = mentorScore(entry, profile.skills);
   const isMentor = profile.mentorId === entry.id;
+  const outfit = outfitFor(profile.jobId, careerInterestOf(profile) === "startup");
   // 순위표 점수: 실제 따라잡기 점수가 있으면 그것을, 아직 0점이면 계정마다 정해지는 임의 점수(35~98)를 쓴다.
   // 임의 점수는 인물에 대한 평가가 아니라 화면을 채우는 시연용 숫자이고, 화면에도 그렇게 적는다. 아래 상세의 점수는 항상 실제 값이다
   const shuffle = (id: string) => [...`${profile.pseudoId}:${id}`].reduce((hash, ch) => (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0, 7);
@@ -79,7 +83,8 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
               return (
                 <button key={e.id} onClick={() => setOpenId(e.id)} className="fame-rise flex w-[30%] max-w-36 flex-col items-center" style={{ animationDelay: `${0.15 * (2 - slot.at)}s` }}>
                   {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
-                  <span className={`grid place-items-center rounded-full border-[3px] border-white bg-gradient-to-br from-gold to-[#f08a5d] font-display text-on-gold shadow-[0_4px_0_rgb(0_0_0/0.35)] ${slot.at === 0 ? "size-16 text-3xl" : "size-12 text-xl"}`}>{e.name[0]}</span>
+                  {/* 시상대에는 인물 사진 대신 내 착장의 하양이가 올라간다 */}
+                  <HayangFigure stage={2} outfit={outfit} size={slot.at === 0 ? "md" : "sm"} />
                   <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
                   <span className="font-display text-xs text-gold">{points}점</span>
                   <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
