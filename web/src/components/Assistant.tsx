@@ -34,7 +34,6 @@ const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|
 export type AssistantNode = { name: string; skillId?: string; startupNodeId?: string; programId?: string };
 
 const CONVERSATION = "main";
-const START = ["나한테 맞는 공고 있어?", "다음에 뭘 준비하면 돼?", "Python 7일 학습 계획 짜줘"];
 const KIND: Record<string, string> = {
   interest: "관심", goal: "목표", education: "학력", training: "교육", certification: "자격증", job: "근무", internship: "인턴",
   project: "프로젝트", activity: "활동", award: "수상", skill: "기술", department: "학과", grade: "학년", study_time: "공부 시간",
@@ -291,7 +290,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
         ...screen(path, s.profile, options?.node ?? node),
         ...(!options?.startupIntake && attachment && { documentId: attachment.id }),
       },
-      ...(options?.startupIntake ? { mode: "startup_intake" } :
+      ...(options?.startupIntake ? { mode: "startup_idea" } :
         { retrieval: { query: s.opportunitySearch.query, postingIds: focus, scope: "suggested" } }),
     }) });
     return true;
@@ -469,8 +468,8 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {startupIntake && !msgs.length && <div className="space-y-2 p-4">
-        <p>누가 어떤 상황에서 쓸 제품이나 서비스를 만들고 있어요?</p>
-        <p className="text-xs">어떤 사람의 문제를 어떻게 해결하는지 편하게 설명해 주세요. 대화로 서비스 내용을 구체화해 볼게요.</p>
+        <p>어떤 제품이나 서비스를 만들고 싶나요?</p>
+        <p className="text-xs">아이템을 한 문장으로 간단히 알려주세요. 자세한 사업 계획은 나중에 보완할 수 있어요.</p>
       </div>}
       {planVisible && startupPlanError && <p role="alert" className="p-3 text-danger">{startupPlanError}</p>}
       {planVisible && <details className="px-4 text-sm"><summary>우리 팀 정보 입력·수정</summary>
@@ -508,9 +507,10 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
             )}
             {msgs.map((m, i) =>
               m.role === "user" ? (
-                <p key={i} className="ml-auto w-fit max-w-[85%] wrap-anywhere rounded-lg bg-navy px-3 py-2 text-sm text-white">{m.text}</p>
+                <p key={i} className="chat-line wrap-anywhere"><span className="chat-who chat-who-me">[나] {profile?.pseudoId ?? "손님"}:</span>{m.text}</p>
               ) : (
-                <div key={i} className={`max-w-[92%] rounded-lg border px-3 py-2 text-sm ${m.held ? "border-dashed border-line bg-paper" : "border-line bg-panel"}`}>
+                <div key={i} className={`chat-line chat-line-sys ${m.held ? "chat-line-held" : ""}`}>
+                  <span className="chat-who chat-who-sys">[시스템] 하양이 비서:</span>
                   {answerBlocks(m.text)}
                   {m.held && i === msgs.length - 1 && retry && <button type="button" className="btn-ghost mt-2" disabled={busy} onClick={retry}>다시 시도</button>}
                   {!!m.needsConfirmation?.length && (
@@ -541,7 +541,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
                 </div>
               ),
             )}
-            {busy && <p className="text-sm text-ink/60">처리 중…</p>}
+            {busy && <p className="chat-line chat-line-busy"><span className="chat-who chat-who-sys">[시스템]</span>하양이 비서가 입력 중…</p>}
           </>
         )}
       </div>
@@ -562,9 +562,9 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
         {node && path.startsWith("/tree") && !showMemory && (
           <p className="mb-2 truncate text-[11px] text-ink/60">지금 보는 노드: <strong>{node.name}</strong> · 이 노드 기준으로 답해요</p>
         )}
-        {!showMemory && (!startupIntake || !msgs.length) && (
+        {!showMemory && startupIntake && !msgs.length && (
           <div className="mb-2 flex flex-wrap gap-1.5">
-            {(startupIntake ? ["아직 아이디어를 정하지 못했어요"] : START).map((x) => (
+            {["아직 아이디어를 정하지 못했어요"].map((x) => (
               <button key={x} className="rounded-full border border-line px-2.5 py-1 text-xs hover:bg-paper" disabled={busy} onClick={() => send(x)}>
                 {x}
               </button>
@@ -616,29 +616,27 @@ export function AssistantHero() {
   );
 }
 
-// 다른 모든 페이지 왼쪽 아래의 챗봇 버튼
-/** rail: 2xl 이상에서 오른쪽 기둥에 붙는 패널. float: 그보다 좁은 화면에서 오른쪽 아래에 뜨는 창 */
-export function AssistantDock({ variant = "float" }: { variant?: "rail" | "float" }) {
+/** 게임의 채팅창처럼 화면 왼쪽 아래에 붙어 본문 위에 겹쳐 뜨는 챗봇 */
+export function AssistantDock() {
   const path = usePathname();
   const { profile } = useStore();
   const { open, setOpen } = useAssistant();
   // 프로필은 브라우저 저장소에서 읽으므로, 서버 렌더와 어긋나지 않게 브라우저에서만 그린다
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   if (!mounted) return null;
-  // 좁은 화면의 홈에는 본문에 큰 챗봇이 있어 떠 있는 창을 띄우지 않는다. 넓은 화면(2xl)의 오른쪽 기둥은 홈에서도 보인다
-  if (path === "/" && profile && variant !== "rail") return null;
+  // 좁은 화면의 홈에는 본문에 큰 챗봇이 있어 띄우지 않는다. 넓은 화면(2xl)의 홈에는 본문 챗봇이 없으니 띄운다
+  if (path === "/" && profile && !window.matchMedia("(min-width: 1536px)").matches) return null;
   if (path.startsWith("/print") || /^\/(signup|login|onboarding)(\/|$)/.test(path)) return null;
   // 직접 열거나 닫기 전에는 넓은 화면에서 열어 둔다. 휴대폰과 가입·온보딩 화면에서는 입력란을 가리므로 닫아 둔다.
   const shown = open ?? (window.matchMedia("(min-width: 640px)").matches && !/^\/(signup|login|onboarding)/.test(path));
-  const rail = variant === "rail";
   return (
-    <div className={rail ? "sticky top-20 print:hidden" : "fixed bottom-20 right-4 z-40 sm:bottom-6 print:hidden"}>
+    <div className={`fixed left-0 z-40 print:hidden ${shown ? "bottom-0" : "bottom-20 left-4 sm:bottom-6"}`}>
       {shown ? (
-        <div className={`window flex flex-col overflow-hidden ${rail ? "h-[calc(100vh-6.5rem)] w-full" : "h-[min(34rem,calc(100vh-8rem))] w-[min(24rem,calc(100vw-2rem))]"}`}>
-          <div className="flex items-center gap-2 border-b-2 border-edge bg-navy px-3 py-2 text-white">
-            <Bot size={16} />
-            <span className="flex-1 text-sm font-bold">CUK Career AI</span>
-            <button onClick={() => setOpen(false)} aria-label="챗봇 닫기">
+        <div className="chat-overlay flex h-[min(27rem,58vh)] w-[min(31rem,100vw)] flex-col overflow-hidden">
+          <div className="flex items-center gap-3 border-b border-white/15 bg-black/45 px-3 py-1 text-sm">
+            <span className="chat-tab">[일반]</span>
+            <span className="flex flex-1 items-center gap-1 font-bold text-white/70"><Bot size={14} /> CUK Career AI</span>
+            <button className="text-white/80 hover:text-white" onClick={() => setOpen(false)} aria-label="챗봇 닫기">
               <X size={16} />
             </button>
           </div>

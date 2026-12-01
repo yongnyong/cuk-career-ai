@@ -28,6 +28,13 @@ function hit(o) {
 function result(hits) {
   return { query: "LLM 답변 비교", mode: "keyword", indexVersion: "fixture", total: hits.length, nextOffset: null, hits };
 }
+test("startup search failure never disguises generic catalog items as personalized", () => {
+  const founder = { ...profile, careerInterest: "startup", jobId: "founder" };
+  const row = { ...posting("generic"), type: "창업지원" };
+  assert.deepEqual(retrievedRecommendations([row], founder, now, null), []);
+  assert.deepEqual(retrievedRecommendations([row], founder, now, result([])), []);
+  assert.match(opportunityQuery(founder, { idea: "법률 플랫폼", support: "시제품 제작비" }), /법률 플랫폼.*시제품 제작비/);
+});
 test("retrieval can discover unclassified work while preserving qualification checks", () => {
   const unknown = posting("unknown");
   const ineligible = posting("fourth-year", [{ key: "grade", label: "4학년", grades: [4], src: "duties" }]);

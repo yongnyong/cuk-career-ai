@@ -1,5 +1,5 @@
 "use client";
-import { Check, KeyRound, Lock, Star, Swords } from "lucide-react";
+import { Award, Brain, Briefcase, Check, GraduationCap, KeyRound, Languages, Lock, Rocket, Sparkles, Star, Swords } from "lucide-react";
 import { dday, progress, type TreeNode } from "@/lib/engine";
 import { formatScore, jobById } from "@/lib/data/catalog";
 import { getDepartment } from "@/lib/data/departments";
@@ -22,11 +22,21 @@ export const nodeStatus = (n: TreeNode) => (n.state !== "none" ? "done" : n.lock
 // 중요도 크기: 1 작게, 2 보통, 3 크게(먼저 찍을 노드)
 const WEIGHT_BOX = { 1: "w-44 opacity-90", 2: "w-48", 3: "w-[216px] ring-2 ring-gold/70" } as const;
 
-// 방사형 전체 보기용 원형 노드(최대 112×86px). 원 크기가 중요도이고, 상세는 노드를 눌러 본다
-export const COMPACT_DIAMETER = { 1: 30, 2: 40, 3: 54 } as const;
+// 방사형 보기용 스킬 카드(수집 카드 게임 카드 모양). 크기는 모두 같고 제목 윗줄의 별 개수(1~3)가 중요도다.
+// 테두리 색은 상태, 그림 칸 색과 아이콘은 노드 분류다. 상세는 노드를 눌러 본다
+export const COMPACT_CARD = { w: 116, h: 160 } as const;
+// tint: 카드 용지 색, ink: 인쇄 색
+const KIND_ART: Record<string, { icon: typeof Star; tint: string; ink: string }> = {
+  역량: { icon: Brain, tint: "#d9d2ff", ink: "#4b3bc4" },
+  자격증: { icon: Award, tint: "#f6e2a0", ink: "#9a6a00" },
+  어학: { icon: Languages, tint: "#cfe6ff", ink: "#1d5fbf" },
+  교육: { icon: GraduationCap, tint: "#cdeedd", ink: "#0f7a55" },
+  프로젝트: { icon: Rocket, tint: "#ffd3e4", ink: "#b8356f" },
+  경험: { icon: Briefcase, tint: "#ffdfc0", ink: "#b65c0c" },
+};
 
-export function NodeBox({ node, isNew, now, proof, recommended, weight, compact }: {
-  node: TreeNode; isNew?: boolean; now: Date; proof?: boolean; recommended?: boolean; weight?: 1 | 2 | 3; compact?: boolean;
+export function NodeBox({ node, isNew, now, proof, recommended, weight, compact, more }: {
+  node: TreeNode; isNew?: boolean; now: Date; proof?: boolean; recommended?: boolean; weight?: 1 | 2 | 3; compact?: boolean; more?: number;
 }) {
   const st = STATUS[nodeStatus(node)];
   const outcome = questOutcome(node);
@@ -37,16 +47,41 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact 
   const credential = node.kind === "자격증" || node.kind === "어학";
   const source = credential ? outcome?.label : node.startup ? '창업 공고 근거' : hasPosting ? "공고 근거" : node.practice ? "직무 연습" : node.evidence?.some(s => s.basis === "activity") ? "연계 활동" : undefined;
   if (compact) {
-    const size = COMPACT_DIAMETER[weight ?? 2];
+    const stars = weight ?? 2;
+    const status = nodeStatus(node);
+    const art = KIND_ART[node.kind] ?? { icon: Sparkles, tint: "#e6e2d6", ink: "#55506a" };
+    const glow = status === "done" ? "0 0 14px rgb(47 211 154 / 0.55)" : status === "go" ? "0 0 14px rgb(70 166 255 / 0.6)" : "none";
     return (
-      <div title={title} className="flex h-32 w-28 flex-col items-center text-center">
-        <span style={{ width: size, height: size }} className={`relative grid place-items-center rounded-full border-2 ${st.box} ${st.badge} ${weight === 3 ? "ring-4 ring-gold/60" : ""} ${recommended ? "outline outline-2 outline-offset-4 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
-          {weight === 3 ? <Star size={22} fill="currentColor" /> : <st.icon size={size / 2.4} />}
-          {opps.length > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
-        </span>
-        <span className={`mt-1 min-h-8 w-full break-words line-clamp-2 leading-tight ${weight === 3 ? "text-[13px] font-bold text-gold" : weight === 1 ? "text-[11px] text-ink/75" : "text-xs font-semibold"}`}>{title}</span>
-        {node.credentialPriority && <span className="max-w-full break-words text-[10px] text-go">{node.credentialPriority.label}</span>}
-        {recommended && <span className="text-[10px] font-bold leading-none text-go">추천 퀘스트</span>}
+      <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h, boxShadow: glow }}
+        className={`retro-frame relative ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
+        {/* 레트로 게임 패널: 어두운 외곽선, 분류 색 굵은 테, 크림색 종이 패널 */}
+        <div className="retro-frame-color h-full" style={{ background: art.ink }}>
+          <div className="paper-card flex h-full flex-col rounded-[4px] p-1.5 text-left text-[#241c2e]" style={{ background: `linear-gradient(165deg, #fbf6e6 0%, ${art.tint} 100%)` }}>
+            <span className="flex items-center gap-1">
+              <span className="flex" aria-label={`중요도 ${stars}/3`}>
+                {[1, 2, 3].map((n) => <Star key={n} size={11} strokeWidth={1.5} className={n <= stars ? "text-[#8a5a00]" : "text-[#b9ad8c]"} fill={n <= stars ? "#f2b705" : "none"} />)}
+              </span>
+              {!!more && <span className="text-[10px] font-bold leading-none text-[#1d5fbf]" title={`누르면 하위 노드 ${more}개가 펼쳐져요`}>+{more}</span>}
+              <span className={`ml-auto grid size-4 place-items-center rounded-full ${st.badge}`}><st.icon size={10} /></span>
+            </span>
+            <span className="mt-0.5 line-clamp-2 h-[27px] break-words text-[11px] font-bold leading-[1.2]">{title}</span>
+            <span className="relative mt-1 grid h-[50px] place-items-center overflow-hidden rounded-sm border-2 border-[#2b2540] shadow-[inset_0_0_6px_rgb(0_0_0/0.25)]"
+              style={{ background: `radial-gradient(circle at 50% 30%, #ffffff, ${art.tint} 55%, ${art.ink}66)` }}>
+              <art.icon size={28} style={{ color: art.ink }} />
+              {status === "done" && <>
+                <span className="paper-foil absolute inset-0" />
+                <span className="absolute -rotate-12 rounded-sm border-2 border-[#0f7a55] bg-[#fbf6e6]/85 px-1 font-display text-[11px] leading-4 text-[#0f7a55]">CLEAR</span>
+              </>}
+              {status === "lock" && <span className="absolute inset-0 grid place-items-center bg-[#241c2e]/45"><Lock size={18} className="text-white" /></span>}
+            </span>
+            <span className="mt-1 truncate text-[9px] leading-none text-[#4a4152]">{st.label}{node.required ? " · 트랙 기본" : node.mine ? " · 내 노드" : ""}</span>
+            <span className="mt-auto flex items-center justify-between gap-1 text-[9px] leading-none">
+              <span className="retro-chip" style={{ background: art.ink }}>{node.kind}</span>
+              {opps.length > 0 && <span className="shrink-0 font-display text-[#241c2e]">기회 {opps.length}</span>}
+            </span>
+          </div>
+        </div>
+        {recommended && <span className="absolute -top-2 right-2 rounded bg-go px-1 text-[9px] font-bold leading-4 text-white">추천</span>}
       </div>
     );
   }

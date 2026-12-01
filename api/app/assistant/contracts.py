@@ -117,7 +117,7 @@ class RetrievalSelection(Contract):
 
 class ChatRequest(Contract):
     retrieval: RetrievalSelection | None = None
-    mode: Literal["startup_intake"] | None = None
+    mode: Literal["startup_intake", "startup_idea"] | None = None
     message: Message
     context: Screen = Field(default_factory=Screen)
     conversation_id: Identifier = "default"

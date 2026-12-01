@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 registerHooks({ resolve(s, c, next) { return next(c.parentURL?.endsWith('.ts') && s.startsWith('.') && !s.endsWith('.ts') ? s + '.ts' : s, c); } });
 const { buildCareerPath } = await import('../src/lib/engine.ts');
-const { nodeWeights, layoutRadial, layoutFocus, advantagesOf, descendantRings, RADIAL_RX, RADIAL_RY } = await import('../src/lib/treeRadial.ts');
+const { nodeWeights, layoutRadial, layoutFocus, advantagesOf, descendantRings, stageParents, overviewTree, ringOf, RADIAL_RX, RADIAL_RY } = await import('../src/lib/treeRadial.ts');
 const { JOBS } = await import('../src/lib/data/catalog.ts');
 const { PERSONAS } = await import('../src/lib/data/personas.ts');
 const data = JSON.parse(readFileSync(new URL('../src/lib/data/startupCatalog.json', import.meta.url)));
@@ -68,6 +68,25 @@ test('original radial cards reserve their full text bounds', () => {
   }
 });
 
+test('card layout places every track without any card touching another or the hub', () => {
+  const box = { w: 126, h: 170 };
+  const profiles = [...JOBS.map(job => ({ ...PERSONAS[0].profile, jobId: job.id, skills: {} })), ...PERSONAS.map(p => p.profile)];
+  for (const p of profiles) {
+    const tree = buildCareerPath(p, data.opportunities, now, [], data).tree;
+    if (!tree.length) continue;
+    const tight = layoutRadial(tree, 'employment', { box });
+    assert.equal(tight.positions.size, tree.length, p.jobId);
+    assert.deepEqual(tight.rings.map(r => r.r), tight.rings.map(r => r.r).sort((x, y) => x - y));
+    const points = [...tight.positions.values()];
+    for (let i = 0; i < points.length; i++) {
+      assert(Math.abs(points[i].x) >= box.w / 2 + 72 || Math.abs(points[i].y) >= box.h / 2 + 34, `${p.jobId}: node ${i} covers the hub`);
+      for (const b of points.slice(i + 1)) {
+        assert(Math.abs(points[i].x - b.x) >= box.w || Math.abs(points[i].y - b.y) >= box.h, `${p.jobId}: cards overlap`);
+      }
+    }
+  }
+});
+
 test('focus view shows what a node unlocks and where it helps, without virtual postings', () => {
   const tree = [
     node('A', { evidence: [{ basis: 'preferred', reference: { id: 'old', organization: '옛 회사', historical: true } }],
@@ -99,4 +118,37 @@ test('a node shared by several tracks points to those jobs and the open postings
   assert.equal(mine.detail, '내 목표 직무');
   assert.equal(mine.count, 1);
   assert.deepEqual(mine.orgs, ['open-1 회사']);
+});
+
+test('overview shows two stages and every other node is reached by drilling into a node', () => {
+  for (const persona of PERSONAS) {
+    const tree = buildCareerPath(persona.profile, data.opportunities, now, [], data).tree;
+    if (!tree.length) continue;
+    const overview = overviewTree(tree);
+    assert(new Set(overview.map(n => ringOf(n.depth))).size <= 2, persona.id);
+    const parents = stageParents(tree);
+    const stage = new Map(tree.map(n => [n.skill, ringOf(n.depth)]));
+    // 부모는 항상 더 안쪽 단계이고, 가장 안쪽 단계만 부모가 없다
+    for (const n of tree) {
+      const parent = parents.get(n.skill);
+      if (parent) assert(stage.get(parent) < stage.get(n.skill), `${persona.id}: ${n.skill}`);
+      else assert.equal(stage.get(n.skill), Math.min(...stage.values()), `${persona.id}: ${n.skill}`);
+    }
+    // 전체 보기에서 시작해 두 단계씩 들어가면 모든 노드가 나온다
+    const seen = new Set(overview.map(n => n.skill));
+    let frontier = [...seen];
+    while (frontier.length) {
+      const next = frontier.flatMap(skill => descendantRings(tree, skill, 2, parents).flat().map(n => n.skill)).filter(skill => !seen.has(skill));
+      next.forEach(skill => seen.add(skill));
+      frontier = [...new Set(next)];
+    }
+    assert.equal(seen.size, tree.length, persona.id);
+    // 하위 트리 화면에서도 카드(여백 포함 126×170)가 겹치지 않는다
+    for (const n of tree) {
+      const points = [...layoutFocus(tree, n.skill, [], now, undefined, parents).positions.values()];
+      for (let i = 0; i < points.length; i++) for (const b of points.slice(i + 1)) {
+        assert(Math.abs(points[i].x - b.x) >= 126 || Math.abs(points[i].y - b.y) >= 170, `${persona.id}: ${n.skill} focus cards overlap`);
+      }
+    }
+  }
 });

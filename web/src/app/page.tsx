@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, KeyRound, Swords } from "lucide-react";
+import { ChevronRight, KeyRound } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { useMounted } from "@/lib/useMounted";
 import { buildCareerPath, dday } from "@/lib/engine";
@@ -140,21 +140,21 @@ function Today() {
         <div className="space-y-6">
           <section>
             <h2 className="border-b-2 border-edge pb-2 text-lg font-bold">오늘 할 일</h2>
+            {next && nextNode && (
+              // 추천 퀘스트는 게임의 시스템 알림 창처럼 띄운다
+              <div className="system-window mt-4" role="group" aria-label="추천 퀘스트">
+                <span className="system-corner left-0 top-0" /><span className="system-corner right-0 top-0 rotate-90" />
+                <span className="system-corner bottom-0 right-0 rotate-180" /><span className="system-corner bottom-0 left-0 -rotate-90" />
+                <span className="system-crest" />
+                <p className="system-title">퀘스트 : {recommendedTitle(nextNode, next)}</p>
+                <p className="mt-2 text-sm text-[#cfe6ff]">[{nextNode.kind}] 지금 도전하면 좋은 추천 퀘스트예요.</p>
+                <div className="mt-5 flex flex-wrap justify-center gap-4">
+                  <Link href="/tree" className="system-btn">스킬트리 열기</Link>
+                  <Link href="/opportunities" className="system-btn">기회 보기</Link>
+                </div>
+              </div>
+            )}
             <ul className="divide-y divide-line">
-              {next && nextNode && (
-                <li>
-                  <Link href="/tree" className="flex items-center gap-3 py-3 hover:bg-panel">
-                    <span className="grid size-9 shrink-0 place-items-center rounded bg-go text-white">
-                      <Swords size={18} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs text-ink/60">추천 퀘스트</span>
-                      <span className="block font-bold">{recommendedTitle(nextNode, next)}</span>
-                    </span>
-                    <ChevronRight size={18} className="text-ink/40" />
-                  </Link>
-                </li>
-              )}
               {quests.map((o) => {
                 const qp = questProgress(o, s.quests[o.id]);
                 return (

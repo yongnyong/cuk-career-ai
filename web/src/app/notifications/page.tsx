@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { Clock, FastForward, RotateCcw } from "lucide-react";
 import { RequireProfile } from "@/components/RequireProfile";
-import { Empty } from "@/components/ui";
 import { PushCard } from "@/components/PushCard";
 import { DEMO_START, useStore } from "@/lib/store";
 import { fmt } from "@/lib/engine";
@@ -47,13 +46,19 @@ function Body() {
       </div>
 
       {s.notices.length === 0 && (
-        <Empty>
-          아직 알림이 없어요.{" "}
-          <Link href="/opportunities" className="underline">
-            기회
-          </Link>
-          에서 지원 퀘스트를 시작해 보세요.
-        </Empty>
+        <section className="system-window system-blue">
+          <span className="system-corner left-0 top-0" /><span className="system-corner right-0 top-0 rotate-90" />
+          <span className="system-corner bottom-0 right-0 rotate-180" /><span className="system-corner bottom-0 left-0 -rotate-90" />
+          <span className="system-crest" />
+          <h2 className="system-notice-head"><span className="system-bang" aria-hidden>!</span>알림</h2>
+          <p className="system-msg py-4">
+            [아직 알림이 없어요.{" "}
+            <Link href="/opportunities" className="underline">
+              기회
+            </Link>
+            에서 지원 퀘스트를 시작해 보세요.]
+          </p>
+        </section>
       )}
 
       {groups.map((g) => {
@@ -61,17 +66,19 @@ function Body() {
         if (!list.length) return null;
         const sorted = g === "sent" ? [...list].reverse() : list;
         return (
-          <section key={g}>
-            <h2 className="mb-2 text-sm font-bold text-slate-600">
-              {STATUS[g].label} {list.length}
-            </h2>
-            <ul className="card divide-y divide-slate-100">
+          // 게임의 시스템 알림 창처럼: 푸르게 빛나는 창, 모서리 장식, 가운데 머리글, 대괄호로 감싼 알림 문구
+          <section key={g} className="system-window system-blue">
+            <span className="system-corner left-0 top-0" /><span className="system-corner right-0 top-0 rotate-90" />
+            <span className="system-corner bottom-0 right-0 rotate-180" /><span className="system-corner bottom-0 left-0 -rotate-90" />
+            <span className="system-crest" />
+            <h2 className="system-notice-head"><span className="system-bang" aria-hidden>!</span>{STATUS[g].label} {list.length}</h2>
+            <ul className="divide-y divide-white/10 text-left">
               {sorted.map((n) => (
                 <li key={n.id}>
-                  <Link href={`/opportunities/${n.oppId}`} className="flex flex-wrap items-center gap-2 px-4 py-3 text-sm hover:bg-slate-50">
+                  <Link href={`/opportunities/${n.oppId}`} className="flex flex-wrap items-center gap-2 px-2 py-2.5 text-sm hover:bg-white/10">
                     <span className={`chip ${STATUS[g].cls}`}>{STATUS[g].label}</span>
-                    <span className={g === "cancelled" ? "text-slate-400 line-through" : ""}>{n.message}</span>
-                    <span className="ml-auto text-xs text-slate-400">
+                    <span className={`system-msg ${g === "cancelled" ? "opacity-50 line-through" : ""}`}>[{n.message}]</span>
+                    <span className="ml-auto text-xs text-[#a9cfff]">
                       {fmt(n.fireAt)} · v{n.version}
                     </span>
                   </Link>
