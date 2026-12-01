@@ -25,13 +25,14 @@ const WEIGHT_BOX = { 1: "w-44 opacity-90", 2: "w-48", 3: "w-[216px] ring-2 ring-
 // 방사형 보기용 스킬 카드(수집 카드 게임 카드 모양). 크기는 모두 같고 제목 윗줄의 별 개수(1~3)가 중요도다.
 // 테두리 색은 상태, 그림 칸 색과 아이콘은 노드 분류다. 상세는 노드를 눌러 본다
 export const COMPACT_CARD = { w: 116, h: 160 } as const;
-const KIND_ART: Record<string, { icon: typeof Star; color: string }> = {
-  역량: { icon: Brain, color: "#7c6cff" },
-  자격증: { icon: Award, color: "#f7c63d" },
-  어학: { icon: Languages, color: "#46a6ff" },
-  교육: { icon: GraduationCap, color: "#2fd39a" },
-  프로젝트: { icon: Rocket, color: "#ff7ab6" },
-  경험: { icon: Briefcase, color: "#ff9f43" },
+// tint: 카드 용지 색, ink: 인쇄 색
+const KIND_ART: Record<string, { icon: typeof Star; tint: string; ink: string }> = {
+  역량: { icon: Brain, tint: "#d9d2ff", ink: "#4b3bc4" },
+  자격증: { icon: Award, tint: "#f6e2a0", ink: "#9a6a00" },
+  어학: { icon: Languages, tint: "#cfe6ff", ink: "#1d5fbf" },
+  교육: { icon: GraduationCap, tint: "#cdeedd", ink: "#0f7a55" },
+  프로젝트: { icon: Rocket, tint: "#ffd3e4", ink: "#b8356f" },
+  경험: { icon: Briefcase, tint: "#ffdfc0", ink: "#b65c0c" },
 };
 
 export function NodeBox({ node, isNew, now, proof, recommended, weight, compact, more }: {
@@ -48,33 +49,36 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact,
   if (compact) {
     const stars = weight ?? 2;
     const status = nodeStatus(node);
-    const art = KIND_ART[node.kind] ?? { icon: Sparkles, color: "#b9c2ff" };
+    const art = KIND_ART[node.kind] ?? { icon: Sparkles, tint: "#e6e2d6", ink: "#55506a" };
     return (
       <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h }}
-        className={`relative flex flex-col rounded-lg border-[3px] bg-[#12142e] p-1.5 text-left ${st.box} ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
-        <span className="flex items-center gap-1">
-          <span className="flex" aria-label={`중요도 ${stars}/3`}>
-            {[1, 2, 3].map((n) => <Star key={n} size={11} className={n <= stars ? "text-gold" : "text-ink/20"} fill={n <= stars ? "currentColor" : "none"} />)}
+        className={`relative rounded-lg border-[3px] ${st.box} ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
+        {/* 종이 카드: 용지 색 바탕에 인쇄한 것처럼 어두운 글자, 종이 결, 가장자리 바램 */}
+        <div className="paper-card flex h-full flex-col rounded-[5px] p-1.5 text-left text-[#241c2e]" style={{ background: `linear-gradient(165deg, #fbf6e6 0%, ${art.tint} 100%)` }}>
+          <span className="flex items-center gap-1">
+            <span className="flex" aria-label={`중요도 ${stars}/3`}>
+              {[1, 2, 3].map((n) => <Star key={n} size={11} strokeWidth={1.5} className={n <= stars ? "text-[#8a5a00]" : "text-[#b9ad8c]"} fill={n <= stars ? "#f2b705" : "none"} />)}
+            </span>
+            {!!more && <span className="text-[10px] font-bold leading-none text-[#1d5fbf]" title={`누르면 하위 노드 ${more}개가 펼쳐져요`}>+{more}</span>}
+            <span className={`ml-auto grid size-4 place-items-center rounded-full ${st.badge}`}><st.icon size={10} /></span>
           </span>
-          {!!more && <span className="text-[10px] font-bold leading-none text-go" title={`누르면 하위 노드 ${more}개가 펼쳐져요`}>+{more}</span>}
-          <span className={`ml-auto grid size-4 place-items-center rounded-full ${st.badge}`}><st.icon size={10} /></span>
-        </span>
-        <span className="mt-0.5 line-clamp-2 h-[27px] break-words text-[11px] font-bold leading-[1.2] text-ink">{title}</span>
-        <span className="relative mt-1 grid h-[58px] place-items-center overflow-hidden rounded border-2"
-          style={{ borderColor: art.color, background: `radial-gradient(circle at 50% 35%, ${art.color}55, #0b0c1f 75%)` }}>
-          <art.icon size={30} style={{ color: art.color }} />
-          {opps.length > 0 && <span className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
-          {status === "done" && <>
-            <span className="absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-white/10" />
-            <span className="absolute -rotate-12 rounded border border-ok bg-[#0b0c1f]/80 px-1 font-display text-[11px] leading-4 text-ok">CLEAR</span>
-          </>}
-          {status === "lock" && <span className="absolute inset-0 grid place-items-center bg-[#0b0c1f]/60"><Lock size={18} className="text-lock" /></span>}
-        </span>
-        <span className="mt-1 truncate text-[9px] font-bold leading-none" style={{ color: art.color }}>[{node.kind}]{node.required ? " 트랙 기본" : node.mine ? " 내 노드" : ""}</span>
-        <span className="mt-auto flex items-center justify-between gap-1 border-t border-line pt-1 text-[9px] leading-none text-ink/75">
-          <span className="truncate">{st.label}</span>
-          {opps.length > 0 && <span className="shrink-0 font-bold text-gold">기회 {opps.length}</span>}
-        </span>
+          <span className="mt-0.5 line-clamp-2 h-[27px] break-words text-[11px] font-bold leading-[1.2]">{title}</span>
+          <span className="relative mt-1 grid h-[56px] place-items-center overflow-hidden rounded-sm border-2 shadow-[inset_0_0_6px_rgb(0_0_0/0.25)]"
+            style={{ borderColor: art.ink, background: `radial-gradient(circle at 50% 30%, #ffffff, ${art.tint} 55%, ${art.ink}66)` }}>
+            <art.icon size={30} style={{ color: art.ink }} />
+            {opps.length > 0 && <span className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
+            {status === "done" && <>
+              <span className="paper-foil absolute inset-0" />
+              <span className="absolute -rotate-12 rounded-sm border-2 border-[#0f7a55] bg-[#fbf6e6]/85 px-1 font-display text-[11px] leading-4 text-[#0f7a55]">CLEAR</span>
+            </>}
+            {status === "lock" && <span className="absolute inset-0 grid place-items-center bg-[#241c2e]/45"><Lock size={18} className="text-white" /></span>}
+          </span>
+          <span className="mt-1 truncate text-[9px] font-bold leading-none" style={{ color: art.ink }}>[{node.kind}]{node.required ? " 트랙 기본" : node.mine ? " 내 노드" : ""}</span>
+          <span className="mt-auto flex items-center justify-between gap-1 rounded-sm border border-[#241c2e]/25 bg-[#fffdf5]/70 px-1 py-[3px] text-[9px] leading-none text-[#4a4152]">
+            <span className="truncate">{st.label}</span>
+            {opps.length > 0 && <span className="shrink-0 font-bold text-[#8a5a00]">기회 {opps.length}</span>}
+          </span>
+        </div>
         {recommended && <span className="absolute -top-2 right-2 rounded bg-go px-1 text-[9px] font-bold leading-4 text-white">추천</span>}
       </div>
     );
