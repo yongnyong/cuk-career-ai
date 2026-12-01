@@ -50,34 +50,36 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact,
     const stars = weight ?? 2;
     const status = nodeStatus(node);
     const art = KIND_ART[node.kind] ?? { icon: Sparkles, tint: "#e6e2d6", ink: "#55506a" };
+    const glow = status === "done" ? "0 0 14px rgb(47 211 154 / 0.55)" : status === "go" ? "0 0 14px rgb(70 166 255 / 0.6)" : "none";
     return (
-      <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h }}
-        className={`relative rounded-lg border-[3px] ${st.box} ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
-        {/* 종이 카드: 용지 색 바탕에 인쇄한 것처럼 어두운 글자, 종이 결, 가장자리 바램 */}
-        <div className="paper-card flex h-full flex-col rounded-[5px] p-1.5 text-left text-[#241c2e]" style={{ background: `linear-gradient(165deg, #fbf6e6 0%, ${art.tint} 100%)` }}>
-          <span className="flex items-center gap-1">
-            <span className="flex" aria-label={`중요도 ${stars}/3`}>
-              {[1, 2, 3].map((n) => <Star key={n} size={11} strokeWidth={1.5} className={n <= stars ? "text-[#8a5a00]" : "text-[#b9ad8c]"} fill={n <= stars ? "#f2b705" : "none"} />)}
+      <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h, boxShadow: glow }}
+        className={`retro-frame relative ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
+        {/* 레트로 게임 패널: 어두운 외곽선, 분류 색 굵은 테, 크림색 종이 패널 */}
+        <div className="retro-frame-color h-full" style={{ background: art.ink }}>
+          <div className="paper-card flex h-full flex-col rounded-[4px] p-1.5 text-left text-[#241c2e]" style={{ background: `linear-gradient(165deg, #fbf6e6 0%, ${art.tint} 100%)` }}>
+            <span className="flex items-center gap-1">
+              <span className="flex" aria-label={`중요도 ${stars}/3`}>
+                {[1, 2, 3].map((n) => <Star key={n} size={11} strokeWidth={1.5} className={n <= stars ? "text-[#8a5a00]" : "text-[#b9ad8c]"} fill={n <= stars ? "#f2b705" : "none"} />)}
+              </span>
+              {!!more && <span className="text-[10px] font-bold leading-none text-[#1d5fbf]" title={`누르면 하위 노드 ${more}개가 펼쳐져요`}>+{more}</span>}
+              <span className={`ml-auto grid size-4 place-items-center rounded-full ${st.badge}`}><st.icon size={10} /></span>
             </span>
-            {!!more && <span className="text-[10px] font-bold leading-none text-[#1d5fbf]" title={`누르면 하위 노드 ${more}개가 펼쳐져요`}>+{more}</span>}
-            <span className={`ml-auto grid size-4 place-items-center rounded-full ${st.badge}`}><st.icon size={10} /></span>
-          </span>
-          <span className="mt-0.5 line-clamp-2 h-[27px] break-words text-[11px] font-bold leading-[1.2]">{title}</span>
-          <span className="relative mt-1 grid h-[56px] place-items-center overflow-hidden rounded-sm border-2 shadow-[inset_0_0_6px_rgb(0_0_0/0.25)]"
-            style={{ borderColor: art.ink, background: `radial-gradient(circle at 50% 30%, #ffffff, ${art.tint} 55%, ${art.ink}66)` }}>
-            <art.icon size={30} style={{ color: art.ink }} />
-            {opps.length > 0 && <span className="absolute right-0.5 top-0.5 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
-            {status === "done" && <>
-              <span className="paper-foil absolute inset-0" />
-              <span className="absolute -rotate-12 rounded-sm border-2 border-[#0f7a55] bg-[#fbf6e6]/85 px-1 font-display text-[11px] leading-4 text-[#0f7a55]">CLEAR</span>
-            </>}
-            {status === "lock" && <span className="absolute inset-0 grid place-items-center bg-[#241c2e]/45"><Lock size={18} className="text-white" /></span>}
-          </span>
-          <span className="mt-1 truncate text-[9px] font-bold leading-none" style={{ color: art.ink }}>[{node.kind}]{node.required ? " 트랙 기본" : node.mine ? " 내 노드" : ""}</span>
-          <span className="mt-auto flex items-center justify-between gap-1 rounded-sm border border-[#241c2e]/25 bg-[#fffdf5]/70 px-1 py-[3px] text-[9px] leading-none text-[#4a4152]">
-            <span className="truncate">{st.label}</span>
-            {opps.length > 0 && <span className="shrink-0 font-bold text-[#8a5a00]">기회 {opps.length}</span>}
-          </span>
+            <span className="mt-0.5 line-clamp-2 h-[27px] break-words text-[11px] font-bold leading-[1.2]">{title}</span>
+            <span className="relative mt-1 grid h-[50px] place-items-center overflow-hidden rounded-sm border-2 border-[#2b2540] shadow-[inset_0_0_6px_rgb(0_0_0/0.25)]"
+              style={{ background: `radial-gradient(circle at 50% 30%, #ffffff, ${art.tint} 55%, ${art.ink}66)` }}>
+              <art.icon size={28} style={{ color: art.ink }} />
+              {status === "done" && <>
+                <span className="paper-foil absolute inset-0" />
+                <span className="absolute -rotate-12 rounded-sm border-2 border-[#0f7a55] bg-[#fbf6e6]/85 px-1 font-display text-[11px] leading-4 text-[#0f7a55]">CLEAR</span>
+              </>}
+              {status === "lock" && <span className="absolute inset-0 grid place-items-center bg-[#241c2e]/45"><Lock size={18} className="text-white" /></span>}
+            </span>
+            <span className="mt-1 truncate text-[9px] leading-none text-[#4a4152]">{st.label}{node.required ? " · 트랙 기본" : node.mine ? " · 내 노드" : ""}</span>
+            <span className="mt-auto flex items-center justify-between gap-1 text-[9px] leading-none">
+              <span className="retro-chip" style={{ background: art.ink }}>{node.kind}</span>
+              {opps.length > 0 && <span className="shrink-0 font-display text-[#241c2e]">기회 {opps.length}</span>}
+            </span>
+          </div>
         </div>
         {recommended && <span className="absolute -top-2 right-2 rounded bg-go px-1 text-[9px] font-bold leading-4 text-white">추천</span>}
       </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Handshake, Link2, Swords } from "lucide-react";
+import { Link2, Swords } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { buildCareerPath } from "@/lib/engine";
 import { PERSONAS } from "@/lib/data/personas";
@@ -11,15 +11,77 @@ import { HayangFigure } from "@/components/Hayang";
 
 const FRIEND_KEY = "duel-friend";
 
-function Fighter({ who, side }: { who: Duelist; side: "left" | "right" }) {
-  const outfit = outfitFor(who.jobId, who.startup);
-  const evo = evolution(who.nodes.map((n) => ({ state: n.done ? "self" : "none" })));
+type Result = ReturnType<typeof duel>;
+const evoOf = (who: Duelist) => evolution(who.nodes.map((n) => ({ state: n.done ? "self" : "none" })));
+// 같이 할 일 종류별 버튼 테 색
+const MOVE_COLOR: Record<Together["type"], string> = { both: "#d9480f", teach: "#2b8a3e", learn: "#1864ab", kind: "#862e9c" };
+
+/** 이름·진화 단계·노드 진행 막대를 담은 상태 패널 */
+function Plate({ who, numbers }: { who: Duelist; numbers?: boolean }) {
+  const evo = evoOf(who);
   return (
-    <div className={`duel-in-${side} flex min-w-0 flex-1 flex-col items-center text-center`}>
-      <div className={side === "right" ? "-scale-x-100" : ""}><HayangFigure stage={evo.stage} outfit={outfit} size="sm" /></div>
-      <p className="mt-1 truncate text-sm font-bold">{who.name}</p>
-      <p className="text-[11px] leading-tight text-ink/60">{who.desc}</p>
-      <p className="text-[11px] text-ink/60">{stageTitle(evo.stage, outfit)} · 노드 {evo.done}/{evo.total}</p>
+    <div className="retro-plate w-[46%] min-w-36 max-w-56 px-2 py-1.5">
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="truncate text-sm font-bold">{who.name}</span>
+        <span className="shrink-0 font-display text-xs" title="하양이 진화 단계">Lv{evo.stage}</span>
+      </p>
+      <div className="mt-1 flex items-center gap-1">
+        <span className="rounded-sm bg-[#2b2540] px-1 text-[9px] font-bold leading-4 text-[#f7c63d]">노드</span>
+        <span className="h-2.5 flex-1 overflow-hidden rounded-full border-2 border-[#2b2540] bg-[#cfc7b0]">
+          <span className="duel-bar block h-full bg-[#2fb36a]" style={{ width: `${evo.total ? (evo.done / evo.total) * 100 : 0}%` }} />
+        </span>
+      </div>
+      <p className="mt-0.5 flex justify-between gap-2 text-[10px] text-[#4a4152]">
+        <span className="truncate">{stageTitle(evo.stage, outfitFor(who.jobId, who.startup))}</span>
+        {numbers && <span className="shrink-0 font-display text-[#241c2e]">{evo.done}/{evo.total}</span>}
+      </p>
+    </div>
+  );
+}
+
+/** 레트로 게임의 대결 화면처럼: 상대는 오른쪽 위, 나는 왼쪽 아래. 버튼은 싸움 기술이 아니라 둘이 같이 할 일이다 */
+function Battle({ me, rival, result }: { me: Duelist; rival: Duelist; result: Result }) {
+  const [move, setMove] = useState<number | null>(null);
+  const chosen = move === null ? null : togetherText(result.together[move], rival.name);
+  return (
+    <div>
+      <div className="relative h-64 overflow-hidden rounded-lg border-[3px] border-[#2b2540] sm:h-72"
+        style={{ background: "linear-gradient(#1b1d4a 0%, #3a3390 52%, #5a4bc0 52%, #2a2468 100%)" }}>
+        <div className="absolute left-2 top-2 w-full"><Plate who={rival} /></div>
+        <div className="duel-in-right absolute right-[9%] top-[5%] flex flex-col items-center">
+          <span className="absolute bottom-[-6%] h-[22%] w-[150%] rounded-[50%] bg-[#8d7df0]/60" />
+          <HayangFigure stage={evoOf(rival).stage} outfit={outfitFor(rival.jobId, rival.startup)} size="sm" />
+        </div>
+        <div className="duel-in-left absolute bottom-[-9%] left-[9%] flex flex-col items-center">
+          <span className="absolute bottom-[4%] h-[20%] w-[150%] rounded-[50%] bg-[#8d7df0]/60" />
+          <div className="-scale-x-100"><HayangFigure stage={evoOf(me).stage} outfit={outfitFor(me.jobId, me.startup)} size="md" /></div>
+        </div>
+        <div className="absolute bottom-2 right-2 flex w-full justify-end"><Plate who={me} numbers /></div>
+      </div>
+      <div className="retro-plate mt-2 min-h-14 px-3 py-2 text-sm" aria-live="polite">
+        {chosen ? <><b>{chosen.tag} · {chosen.text}</b><span className="block text-xs text-[#4a4152]">{chosen.hint}</span></>
+          : result.together.length ? <b>{rival.name}와(과) 무엇을 같이 할까요?</b>
+          : <span>겹치는 준비가 아직 없어요. 다른 상대를 골라 보세요.</span>}
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {result.together.map((item, index) => {
+          const t = togetherText(item, rival.name);
+          return (
+            <button key={index} type="button" onClick={() => setMove(index)} aria-pressed={move === index}
+              className={`retro-frame duel-item text-left ${move === index ? "outline outline-2 outline-offset-2 outline-gold" : ""}`} style={{ animationDelay: `${0.4 + index * 0.1}s` }}>
+              <span className="retro-frame-color block" style={{ background: MOVE_COLOR[item.type] }}>
+                <span className="paper-card block rounded-[4px] bg-[#fbf6e6] px-2 py-1.5 text-[#241c2e]">
+                  <span className="block truncate text-center text-sm font-bold">{t.text}</span>
+                  <span className="mt-1 flex items-center justify-between gap-1 text-[10px]">
+                    <span className="retro-chip" style={{ background: MOVE_COLOR[item.type] }}>{t.tag}</span>
+                    <span className="font-display">{item.kind}</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -96,12 +158,9 @@ export function Duel() {
       </div>
 
       <div key={rival.name + rival.jobId} className="grid gap-4 p-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
-        <div>
-          <div className="flex items-end gap-2">
-            <Fighter who={me} side="left" />
-            <span className="duel-vs pb-10 font-display text-3xl text-gold">VS</span>
-            <Fighter who={rival} side="right" />
-          </div>
+        <Battle me={me} rival={rival} result={result} />
+        <div className="rounded-md border-2 border-line bg-panel p-3">
+          <h3 className="text-sm font-bold">분류별 진행 · 나 vs {rival.name}</h3>
           <ul className="mt-3 space-y-1.5">
             {result.axes.map((axis) => (
               <li key={axis.kind} className="grid grid-cols-[1fr_4.5rem_1fr] items-center gap-2 text-[11px]">
@@ -114,23 +173,6 @@ export function Duel() {
                 </span>
               </li>
             ))}
-          </ul>
-        </div>
-
-        <div className="rounded-md border-2 border-ok/60 bg-panel p-3">
-          <h3 className="flex items-center gap-1.5 font-bold text-ok"><Handshake size={16} /> 둘이 같이 하면 좋은 것</h3>
-          <ul className="mt-2 space-y-2">
-            {result.together.map((item, index) => {
-              const t = togetherText(item, rival.name);
-              return (
-                <li key={index} className="duel-item text-sm" style={{ animationDelay: `${0.5 + index * 0.12}s` }}>
-                  <span className="chip mr-1.5 bg-ok/15 px-1.5 py-0.5 text-[11px] font-bold text-ok">{t.tag}</span>
-                  <span className="font-semibold">{t.text}</span>
-                  <span className="block text-[11px] text-ink/60">{t.hint}</span>
-                </li>
-              );
-            })}
-            {result.together.length === 0 && <li className="text-sm text-ink/60">겹치는 준비가 아직 없어요. 다른 상대를 골라 보세요.</li>}
           </ul>
           <div className="mt-3 border-t border-line pt-2">
             <p className="text-[11px] text-ink/70">둘이 합쳐 노드 <b className="text-ink">{result.team.done}</b>/{result.team.total} 완료</p>
