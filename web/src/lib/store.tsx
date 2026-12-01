@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { SEED_OPPORTUNITIES } from "./data/opportunities";
 import { applyOverrides, jobById, registerStartupSkills, type CatalogOverrides } from "./data/catalog";
 import startupData from "./data/startupCatalog.json";
-import { PERSONAS, restoreDemoProfile } from "./data/personas";
+import { restoreDemoProfile } from "./data/personas";
 import startupDemo from "./data/startupDemo.json";
 import { startupSkills } from "./startup";
 import { careerInterestOf } from "./interest";
@@ -264,9 +264,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         // 저장된 공고 목록에 없는 가상 공고(나중에 추가된 것)는 채워 넣는다
         const have = new Set((saved.opportunities ?? []).map((o: Opportunity) => o.id));
         const opportunities = [...(saved.opportunities ?? []), ...SEED_OPPORTUNITIES.filter((o) => !have.has(o.id))];
-        const scenario = PERSONAS.find((person) => person.id === saved.session);
-        const profile = scenario && saved.profile ? restoreDemoProfile(scenario.profile, saved.profile) : saved.profile;
-        const localSession = scenario || (saved.session && saved.users?.[saved.session]);
+        const profile = saved.profile;
+        // 시연 계정은 매번 직접 선택한다. 저장된 진행 기록은 users에 유지한다.
+        const localSession = !isDemo(saved.session) && saved.session && saved.users?.[saved.session];
         setState({ ...initial(), ...saved, opportunities, profile,
           careerInterest: profile ? careerInterestOf(profile) : saved.careerInterest,
           ...(!localSession && { ...emptyUser(), session: null }) });

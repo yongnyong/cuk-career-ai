@@ -570,6 +570,7 @@ def run_work24() -> None:
                 digest = hashlib.sha256(b"w5" + ET.tostring(x)).hexdigest()
                 row = db.get(Posting, pid)
                 if row and row.raw_hash == digest:
+                    touch(db, row, datetime.now(KST))
                     continue  # 목록 내용이 그대로면 상세를 다시 부르지 않는다
                 time.sleep(1)
                 try:
@@ -601,18 +602,38 @@ def run_work24() -> None:
     print("work24", json.dumps(stats, ensure_ascii=False))
 
 
+NEW_IDS: list[str] = []  # 이번 실행에서 새로 들어온 공고. 끝나고 푸시 알림 판정에 쓴다
+CHANGED_IDS: list[str] = []  # 이번 실행에서 마감이 정정된 공고
+
+
 def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, stats: dict) -> None:
     from sqlalchemy.orm.attributes import flag_modified
 
     row = db.get(Posting, pid)
     if row:
+        before = len(row.data["versions"]) if row.data else 0
         row.data = with_history(row.data, data) if data else None
+        if data and before and len(row.data["versions"]) > before:
+            CHANGED_IDS.append(pid)  # with_history는 마감이 바뀔 때만 버전을 올린다
         row.raw_hash, row.checked_at = digest, int(now.timestamp())
         flag_modified(row, "data")
         stats["updated"] += 1
     else:
         db.add(Posting(id=pid, raw_hash=digest, data=data, checked_at=int(now.timestamp())))
         stats["new"] += 1
+        if data:
+            NEW_IDS.append(pid)
+    db.commit()
+
+
+def touch(db, row, now: datetime) -> None:
+    """내용이 그대로인 공고: 다시 확인한 시각만 남긴다(화면의 "확인 ○월 ○일"이 처음 수집한 날에 멈추지 않게).
+    checked_at 열은 그대로 둔다. 표가 바뀌었다는 신호라서, 올리면 6시간마다 검색 색인을 다시 만들게 된다.
+    목록 응답은 5분마다 다시 만들어지므로 그 안에 반영된다."""
+    if not row.data:
+        return
+    versions = row.data["versions"]
+    row.data = {**row.data, "versions": versions[:-1] + [{**versions[-1], "checkedAt": now.isoformat(timespec="seconds")}]}
     db.commit()
 
 
@@ -642,6 +663,7 @@ def run_kstartup() -> None:
             digest = kstartup_digest(x)
             row = db.get(Posting, data["id"])
             if row and row.raw_hash == digest:
+                touch(db, row, now)
                 continue
             # 지원 내용·우대 사항은 API 요약에 없어 공고 상세 화면에서 읽는다(robots.txt 허용 범위, 요청 간격 준수)
             url = data["applyUrl"]
@@ -679,6 +701,7 @@ def run() -> None:
                     row = db.get(Posting, f"cuk-{item['no']}")
                     now = datetime.now(KST)
                     if row and row.raw_hash == digest:
+                        touch(db, row, now)
                         continue  # 바뀌지 않은 공지는 AI를 다시 부르지 않는다
                     data = build(item, body, gemini(prompt(item, body)), now) if len(body) >= 30 else None
                     save(db, Posting, f"cuk-{item['no']}", digest, data, now, stats)
@@ -701,3 +724,12 @@ if __name__ == "__main__":
 
         run_tidy()
     print("compliance", json.dumps(COMPLIANCE, ensure_ascii=False))
+    morning = 6 <= datetime.now(KST).hour < 12  # 마감 임박은 하루 한 번, 아침 수집에서만 알린다
+    if (NEW_IDS or CHANGED_IDS or morning) and os.environ.get("VAPID_PRIVATE_KEY"):
+        try:  # 알림 실패가 수집 결과를 망치지 않게 한다
+            from .main import notify_run
+
+            result = notify_run(NEW_IDS, CHANGED_IDS, morning)
+            print("push", json.dumps({"new": len(NEW_IDS), "changed": len(CHANGED_IDS), "closing": morning, **result}, ensure_ascii=False))
+        except Exception as e:
+            print(f"[푸시 실패] {type(e).__name__}", file=sys.stderr)

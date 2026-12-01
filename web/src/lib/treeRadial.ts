@@ -72,7 +72,9 @@ function spread(targets: number[], sep: number): number[] {
 }
 
 /** 가운데 목표 직무, 고리 = 준비 단계(안쪽이 먼저), 방향 = 노드 분류 */
-export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment"): RadialLayout {
+export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", options: { spacing?: number; firstRadius?: number } = {}): RadialLayout {
+  const spacing = Math.max(R_SEP, options.spacing ?? R_SEP);
+  const firstRadius = Math.max(R_FIRST, options.firstRadius ?? R_FIRST);
   const positions = new Map<string, Point>();
   const angles = new Map<string, number>();
   const category = (node: TreeNode) => mode === "employment" ? employmentSection(node) : startupSection(node);
@@ -97,10 +99,10 @@ export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment"): R
       return nodes.map((node, index) => ({ node, target: sector.start + ((sector.end - sector.start) * (index + 0.5)) / nodes.length }));
     }).sort((a, b) => a.target - b.target);
     // 간격은 호가 아니라 현(직선 거리)으로 잰다. 작은 고리에서는 호 길이가 같아도 실제 거리가 더 짧다
-    const fit = items.length > 1 ? R_SEP / (2 * Math.sin(Math.PI / items.length)) : 0;
-    const r = Math.max(rings.length ? rings[rings.length - 1].r + R_GAP : R_FIRST, fit);
+    const fit = items.length > 1 ? spacing / (2 * Math.sin(Math.PI / items.length)) : 0;
+    const r = Math.max(rings.length ? rings[rings.length - 1].r + Math.max(R_GAP, spacing) : firstRadius, fit);
     rings.push({ stage, r });
-    spread(items.map((item) => item.target), 2 * Math.asin(Math.min(1, R_SEP / (2 * r)))).forEach((angle, index) => {
+    spread(items.map((item) => item.target), 2 * Math.asin(Math.min(1, spacing / (2 * r)))).forEach((angle, index) => {
       const { node } = items[index];
       angles.set(node.skill, angle);
       positions.set(node.skill, { x: Math.cos(angle) * r * RADIAL_RX, y: Math.sin(angle) * r * RADIAL_RY });

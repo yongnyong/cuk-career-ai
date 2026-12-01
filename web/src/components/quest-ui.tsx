@@ -39,13 +39,13 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact 
   if (compact) {
     const size = COMPACT_DIAMETER[weight ?? 2];
     return (
-      <div title={title} className="flex w-28 flex-col items-center text-center">
+      <div title={title} className="flex h-32 w-28 flex-col items-center text-center">
         <span style={{ width: size, height: size }} className={`relative grid place-items-center rounded-full border-2 ${st.box} ${st.badge} ${weight === 3 ? "ring-4 ring-gold/60" : ""} ${recommended ? "outline outline-2 outline-offset-4 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
           {weight === 3 ? <Star size={22} fill="currentColor" /> : <st.icon size={size / 2.4} />}
           {opps.length > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-gold text-on-gold"><KeyRound size={9} /></span>}
         </span>
-        <span className={`mt-1 line-clamp-2 leading-tight ${weight === 3 ? "text-[13px] font-bold text-gold" : weight === 1 ? "text-[11px] text-ink/75" : "text-xs font-semibold"}`}>{title}</span>
-        {node.credentialPriority && <span className="text-[10px] text-go">{node.credentialPriority.label}</span>}
+        <span className={`mt-1 min-h-8 w-full break-words line-clamp-2 leading-tight ${weight === 3 ? "text-[13px] font-bold text-gold" : weight === 1 ? "text-[11px] text-ink/75" : "text-xs font-semibold"}`}>{title}</span>
+        {node.credentialPriority && <span className="max-w-full break-words text-[10px] text-go">{node.credentialPriority.label}</span>}
         {recommended && <span className="text-[10px] font-bold leading-none text-go">추천 퀘스트</span>}
       </div>
     );
@@ -123,7 +123,10 @@ export function StatusWindow({ profile, children, treeProgress }: {
           <p className="flex flex-wrap items-center gap-1.5 text-sm text-ink/65">
             <EquippedTitle /> {dept?.name} {profile.grade}학년 · {profile.pseudoId}
           </p>
-          <h1 className="text-xl font-bold">{careerInterestOf(profile) === 'startup' ? '창업 준비' : `취업 · ${job?.name}`}</h1>
+          <h1 className="text-xl font-bold">
+            {careerInterestOf(profile) === 'startup' ? '창업 준비' : `취업 · ${job?.name}`}
+            {profile.targetCompany && <span className="ml-2 align-middle text-sm font-bold text-gold">목표 · {profile.targetCompany} 입사</span>}
+          </h1>
           <div className="mt-2 flex items-center gap-2">
             <div className="exp flex-1" role="progressbar" aria-valuenow={prog.pct} aria-valuemin={0} aria-valuemax={100} aria-label="경험치">
               <div className="h-full bg-gradient-to-r from-go to-edge transition-all" style={{ width: `${prog.pct}%` }} />

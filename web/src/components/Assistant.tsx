@@ -6,9 +6,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bot, Brain, MessageSquareText, Send, Trash2, X } from "lucide-react";
 import { useStore } from "@/lib/store";
-import type { Profile } from "@/lib/types";
+import type { Profile, SkillKind } from "@/lib/types";
 import { jobById } from "@/lib/data/catalog";
 import { careerInterestOf } from "@/lib/interest";
+import { LIMITS, newNode } from "@/lib/customTree";
+import { matchJobs } from "@/lib/engine";
 import { AiNotice } from "./ui";
 
 type OppRef = { id: string; title: string; mock: boolean; open: boolean };
@@ -17,7 +19,16 @@ type Attachment = { id: string; filename: string };
 export type AssistantMsg = { role: "user" | "bot"; text: string; opportunities?: OppRef[]; memoryUpdated?: boolean; needsConfirmation?: string[]; held?: boolean; document?: DocumentRef | null };
 type Fact = { id: string; kind: string; value: string; source: string; progress?: string | null };
 type ChatResult = { answer: string; memoryUpdated?: boolean; needsConfirmation?: string[]; opportunities?: OppRef[]; startupPlanUpdated?: boolean; document?: DocumentRef | null };
-type PendingChat = { owner: string | null; body: string };
+type PendingChat = { owner: string | null; body: string; act?: string; pseudoId?: string };
+// 비서가 제안하고 서버 규칙이 확정한 화면 동작. 실행과 저장은 여기(브라우저)에서 한다
+type AgentAction =
+  | { type: "add_node"; name: string; kind: SkillKind }
+  | { type: "complete_node"; id: string; name: string }
+  | { type: "set_target_company"; company: string }
+  | { type: "clear_target_company" }
+  | { type: "set_job"; id: string; name: string };
+// 화면을 바꿔 달라는 말일 수 있을 때만 동작 판정을 먼저 요청한다(그 밖의 질문은 바로 대화로 간다)
+const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|가고\s*싶|도전|지워|바꿔|바꾸|바꿀|변경|전환|직무|트리/;
 
 // 스킬트리에서 지금 열어 둔 노드. skillId는 비서 카탈로그(직무 기본 노드)에 있는 노드만 넣는다(없는 ID는 비서가 답을 멈춘다)
 export type AssistantNode = { name: string; skillId?: string; startupNodeId?: string; programId?: string };
@@ -186,12 +197,69 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       .catch(() => { if (activeOwner.current === owner) setMem({ owner, facts: [] }); });
   }, [call, owner]);
 
+  // 말로 시킨 동작: 서버가 확정한 동작 목록만 받아 온다. 동작이 없으면 null(평소 대화로 넘어간다)
+  const tree = s.careerPath?.tree;
+  const { profile, setProfile, setSkill } = s;
+  // 응답을 기다리는 사이 계정이나 프로필이 바뀔 수 있으므로, 반영할 때는 그 시점의 프로필을 다시 읽는다
+  const liveProfile = useRef(profile);
+  useEffect(() => { liveProfile.current = profile; }, [profile]);
+  const act = useCallback(async (message: string): Promise<{ reply: string; actions: AgentAction[] } | null> => {
+    if (!profile || !tree) return null;
+    try {
+      const r = await call("/act", { method: "POST", signal: AbortSignal.timeout(20_000), body: JSON.stringify({
+        message: message.slice(0, 300), targetCompany: profile.targetCompany ?? null,
+        nodes: tree.slice(0, 120).map((n) => ({ id: n.skill.slice(0, 80), name: n.name.slice(0, 80), done: n.state !== "none" })),
+        // 목표 직무 전환은 취업 트리에서, 이 학과에 맞는 직무 안에서만 고른다
+        jobId: profile.jobId,
+        jobs: careerInterestOf(profile) === "employment"
+          ? matchJobs(profile.skills, profile.departmentId).slice(0, 30).map((m) => ({ id: m.job.id, name: m.job.name.slice(0, 40) })) : [],
+      }) });
+      const d = r.ok ? await r.json() : null;
+      const actions: AgentAction[] = Array.isArray(d?.actions) ? d.actions : [];
+      return actions.length ? { reply: typeof d.reply === "string" && d.reply ? d.reply : "화면에 반영했어요.", actions } : null;
+    } catch {
+      return null;
+    }
+  }, [call, profile, tree]);
+
+  // 확정된 동작을 지금 화면의 프로필에 반영한다. 요청을 보낸 계정의 프로필이 아니면 아무것도 하지 않는다
+  const applyActions = useCallback((actions: AgentAction[], pseudoId: string) => {
+    const current = liveProfile.current;
+    if (!current || current.pseudoId !== pseudoId) return false;
+    let next: Profile = current;
+    const completed: string[] = [];
+    for (const a of actions) {
+      const mine = next.myNodes?.[next.jobId] ?? [];
+      if (a.type === "add_node") {
+        if (mine.length < LIMITS.nodes) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: [...mine, { ...newNode(a.name), kind: a.kind, weight: 3 }] } };
+      } else if (a.type === "complete_node") {
+        if (mine.some((n) => n.id === a.id)) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: mine.map((n) => (n.id === a.id ? { ...n, done: true } : n)) } };
+        else completed.push(a.id);
+      } else if (a.type === "set_target_company") next = { ...next, targetCompany: a.company };
+      else if (a.type === "clear_target_company") next = { ...next, targetCompany: undefined };
+      else if (a.type === "set_job" && jobById(a.id)) next = { ...next, jobId: a.id, interests: (next.interests ?? []).filter((x) => x !== a.id) };
+    }
+    if (next !== current) setProfile(next);
+    completed.forEach((id) => setSkill(id, "self"));
+    return true;
+  }, [setProfile, setSkill]);
+
   const send = useCallback(
     async (request: PendingChat) => {
       interaction.current++;
       lock.current = request;
       setPending(request);
       setFailed(null);
+      if (request.act && request.pseudoId) {
+        const done = await act(request.act);
+        if (lock.current !== request || activeOwner.current !== request.owner) return;
+        if (done && applyActions(done.actions, request.pseudoId)) {
+          setMsgs((m) => [...m, { role: "bot", text: done.reply }]);
+          lock.current = null;
+          setPending(null);
+          return;
+        }
+      }
       let reply: AssistantMsg;
       try {
         const r = await call("/chat", { method: "POST", body: request.body });
@@ -209,7 +277,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       lock.current = null;
       setPending(null);
     },
-    [setMsgs, call, owner, refreshStartupPlan, memory, loadMemory],
+    [setMsgs, call, owner, refreshStartupPlan, memory, loadMemory, act, applyActions],
   );
 
   const ask = useCallback((q: string, path: string, options?: { startupIntake?: boolean; node?: AssistantNode }) => {
@@ -217,7 +285,8 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     if (!message || busy || lock.current) return false;
     setMsgs((m) => [...m, { role: "user", text: message }]);
     const requestId = `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
-    void send({ owner, body: JSON.stringify({
+    const acting = !options?.startupIntake && !options?.node && ACTION_HINT.test(message) ? message : undefined;
+    void send({ owner, act: acting, pseudoId: s.profile?.pseudoId, body: JSON.stringify({
       message, conversationId: CONVERSATION, requestId, context: {
         ...screen(path, s.profile, options?.node ?? node),
         ...(!options?.startupIntake && attachment && { documentId: attachment.id }),
@@ -310,6 +379,12 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
 }
 
 const useAssistant = () => useContext(AssistantContext)!;
+
+/** 다른 화면이 비서에게 대신 질문을 보낼 때 쓴다(스킬트리에서 노드를 완료한 직후의 한마디) */
+export function useAssistantAsk() {
+  const { ask, setOpen, busy } = useAssistant();
+  return { ask, setOpen, busy };
+}
 
 // 스킬트리 화면이 열어 둔 노드를 비서에게 알린다(노드를 닫거나 화면을 떠나면 지운다)
 export function useAssistantNode(node: AssistantNode | null) {

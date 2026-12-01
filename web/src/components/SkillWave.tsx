@@ -97,8 +97,8 @@ export function SkillWave({ tree, weights, current, title, subtitle, recommended
   };
 
   return (
-    <div className="relative h-full overflow-hidden">
-      <div className={`wave-stage h-full ${zoom ? "wave-zoom" : ""}`} style={zoom ? { transformOrigin: zoom.origin } : undefined}>
+    <div className="relative flex h-full min-h-0 flex-col gap-2 overflow-hidden lg:flex-row">
+      <div className={`wave-stage min-h-0 min-w-0 flex-1 ${zoom ? "wave-zoom" : ""}`} style={zoom ? { transformOrigin: zoom.origin } : undefined}>
         <svg
           ref={svg}
           viewBox={`0 0 ${W} ${H}`}
@@ -180,7 +180,7 @@ export function SkillWave({ tree, weights, current, title, subtitle, recommended
         </svg>
       </div>
       {/* 바늘이 가리키는 학기의 노드 이름. 글씨는 여기서만 크게 읽는다 */}
-      <div className="absolute left-3 top-3 w-56 rounded-md border border-line bg-panel/90 p-3 text-xs backdrop-blur">
+      <div className="order-first max-h-40 w-full shrink-0 overflow-y-auto rounded-md border border-line bg-panel/90 p-3 text-xs lg:max-h-full lg:w-56">
         <p className="font-bold text-go">{termLabel(needle)}{needle === current && " · 지금"} <span className="font-normal text-ink/60">{inSlot.length}개</span></p>
         <p className="mt-0.5 text-[11px] text-ink/60">{mode === "startup" ? "제품과 팀 상황에 따라 필요한 퀘스트를 선택해요" : needle < current ? "지난 학기 권장 노드 · 주황은 밀린 노드(지금 해도 돼요)" : "이 시기에 권장하는 노드 · 시기는 준비 단계 순서로 추정"}</p>
         <ul className="mt-2 space-y-1">
