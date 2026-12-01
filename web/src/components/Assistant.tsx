@@ -617,30 +617,27 @@ export function AssistantHero() {
   );
 }
 
-// 다른 모든 페이지 왼쪽 아래의 챗봇 버튼
-/** rail: 2xl 이상에서 오른쪽 기둥에 붙는 패널. float: 그보다 좁은 화면에서 오른쪽 아래에 뜨는 창 */
-export function AssistantDock({ variant = "float" }: { variant?: "rail" | "float" }) {
+/** 게임의 채팅창처럼 화면 왼쪽 아래에 붙어 본문 위에 겹쳐 뜨는 챗봇 */
+export function AssistantDock() {
   const path = usePathname();
   const { profile } = useStore();
   const { open, setOpen } = useAssistant();
   // 프로필은 브라우저 저장소에서 읽으므로, 서버 렌더와 어긋나지 않게 브라우저에서만 그린다
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   if (!mounted) return null;
-  // 좁은 화면의 홈에는 본문에 큰 챗봇이 있어 떠 있는 창을 띄우지 않는다. 넓은 화면(2xl)의 오른쪽 기둥은 홈에서도 보인다
-  if (path === "/" && profile && variant !== "rail") return null;
+  // 좁은 화면의 홈에는 본문에 큰 챗봇이 있어 띄우지 않는다. 넓은 화면(2xl)의 홈에는 본문 챗봇이 없으니 띄운다
+  if (path === "/" && profile && !window.matchMedia("(min-width: 1536px)").matches) return null;
   if (path.startsWith("/print") || /^\/(signup|login|onboarding)(\/|$)/.test(path)) return null;
   // 직접 열거나 닫기 전에는 넓은 화면에서 열어 둔다. 휴대폰과 가입·온보딩 화면에서는 입력란을 가리므로 닫아 둔다.
   const shown = open ?? (window.matchMedia("(min-width: 640px)").matches && !/^\/(signup|login|onboarding)/.test(path));
-  const rail = variant === "rail";
   return (
-    <div className={rail ? "sticky top-20 print:hidden" : `fixed right-0 z-40 print:hidden ${shown ? "bottom-0" : "bottom-20 right-4 sm:bottom-6"}`}>
+    <div className={`fixed left-0 z-40 print:hidden ${shown ? "bottom-0" : "bottom-20 left-4 sm:bottom-6"}`}>
       {shown ? (
-        <div className={`chat-overlay flex flex-col overflow-hidden ${rail ? "h-[calc(100vh-6.5rem)] w-full" : "h-[min(40rem,calc(100vh-4.5rem))] w-[min(24rem,100vw)]"}`}>
-          {/* 게임 화면 위에 겹쳐 뜨는 채팅창처럼 반투명하게, 화면 오른쪽 끝에 붙인다 */}
-          <div className="flex items-center gap-2 border-b border-white/15 bg-black/35 px-3 py-1.5 text-white">
-            <Bot size={16} />
-            <span className="flex-1 text-sm font-bold">CUK Career AI</span>
-            <button onClick={() => setOpen(false)} aria-label="챗봇 닫기">
+        <div className="chat-overlay flex h-[min(27rem,58vh)] w-[min(31rem,100vw)] flex-col overflow-hidden">
+          <div className="flex items-center gap-3 border-b border-white/15 bg-black/45 px-3 py-1 text-sm">
+            <span className="chat-tab">[일반]</span>
+            <span className="flex flex-1 items-center gap-1 font-bold text-white/70"><Bot size={14} /> CUK Career AI</span>
+            <button className="text-white/80 hover:text-white" onClick={() => setOpen(false)} aria-label="챗봇 닫기">
               <X size={16} />
             </button>
           </div>

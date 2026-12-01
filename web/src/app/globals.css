@@ -427,15 +427,20 @@ body {
 .wanted-name { margin-top: 4px; text-align: center; font-family: "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-size: 1.1rem; font-weight: 900; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .wanted-bounty { flex-shrink: 0; font-family: Rockwell, Georgia, "Noto Serif KR", Batang, serif; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.04em; }
 
-/* 비서 대화: 게임 화면 위의 채팅창처럼 반투명한 창에 한 줄씩 쌓인다 */
+/* 비서 대화: 온라인 게임의 채팅창처럼 화면 왼쪽 아래에 반투명하게 겹쳐 뜨고, 굵은 외곽선 글자가 색깔별로 한 줄씩 쌓인다 */
 @keyframes chat-line { from { transform: translateX(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes chat-blink { 50% { opacity: 0.35; } }
-.chat-overlay { border: 1px solid rgb(140 160 235 / 0.35); border-radius: 6px 0 0 0; background: rgb(6 9 24 / 0.6); backdrop-filter: blur(3px); box-shadow: 0 0 24px rgb(0 0 0 / 0.5); }
-.chat-line { font-size: 0.84rem; line-height: 1.5; color: #eef0ff; text-shadow: 0 1px 2px #000, 0 0 3px #000; animation: chat-line 0.2s ease-out both; }
+.chat-overlay { border: 1px solid rgb(120 120 130 / 0.6); border-bottom: 0; border-left: 0; border-radius: 0 5px 0 0; background: rgb(0 0 0 / 0.55); backdrop-filter: blur(2px); box-shadow: 0 0 20px rgb(0 0 0 / 0.6); }
+.chat-tab { font-weight: 800; color: #ffe14d; text-shadow: 0 0 6px rgb(255 225 77 / 0.6); }
+.chat-line { font-size: 0.86rem; font-weight: 700; line-height: 1.45; color: #fff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 3px #000; animation: chat-line 0.2s ease-out both; }
 .chat-who { margin-right: 5px; font-weight: 800; }
-.chat-who-me { color: #6fd0ff; }
-.chat-who-sys { color: #f7c63d; }
-.chat-line-sys { border-left: 2px solid rgb(247 198 61 / 0.5); padding-left: 8px; }
-.chat-line-held { color: #a9adc8; font-style: italic; border-left-color: rgb(169 173 200 / 0.4); }
-.chat-line-busy { color: #f7e3a1; animation: chat-line 0.2s ease-out both, chat-blink 1s steps(2) infinite; }
+.chat-who-me { color: #ffb14a; }
+.chat-who-sys { color: #4dff7a; }
+.chat-line-sys { color: #9dffb0; }
+.chat-line-held { color: #ff7a66; }
+.chat-line-held .chat-who-sys { color: #ff5a44; }
+.chat-line-busy { color: #ffe14d; animation: chat-line 0.2s ease-out both, chat-blink 1s steps(2) infinite; }
+.chat-line-busy .chat-who-sys { color: #ffe14d; }
 @media (prefers-reduced-motion: reduce) { .chat-line, .chat-line-busy { animation: none; } }
+

@@ -29,22 +29,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={<div className="h-14 border-b-2 border-edge bg-panel" />}>
               <Header />
             </Suspense>
-            {/* 넓은 화면(2xl)은 왼쪽 하양이, 가운데 본문, 오른쪽 챗봇 세 칸으로 양옆 여백까지 쓴다 */}
-            <div className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:pb-8 2xl:grid 2xl:max-w-[1880px] 2xl:grid-cols-[240px_minmax(0,1fr)_380px] 2xl:gap-6">
+            {/* 넓은 화면(2xl)은 왼쪽 하양이, 오른쪽 본문 두 칸. 챗봇은 게임 채팅창처럼 화면 왼쪽 아래에 겹쳐 뜬다 */}
+            <div className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:pb-8 2xl:grid 2xl:max-w-[1880px] 2xl:grid-cols-[240px_minmax(0,1fr)] 2xl:gap-6">
               <aside className="hidden 2xl:block">
                 <Suspense fallback={null}><HayangRail /></Suspense>
               </aside>
               <main className="min-w-0">{children}</main>
-              <aside className="hidden 2xl:block">
-                <Suspense fallback={null}><AssistantDock variant="rail" /></Suspense>
-              </aside>
             </div>
             <Footer />
-            <div className="2xl:hidden">
-              <Suspense fallback={null}>
-                <AssistantDock />
-              </Suspense>
-            </div>
+            <Suspense fallback={null}>
+              <AssistantDock />
+            </Suspense>
           </AssistantProvider>
         </StoreProvider>
       </body>
