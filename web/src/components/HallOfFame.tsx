@@ -21,11 +21,13 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
   const byId = new Map(entry.nodes.map((n) => [n.id, n]));
   const score = mentorScore(entry, profile.skills);
   const isMentor = profile.mentorId === entry.id;
-  // 순위는 인물의 우열이 아니라 '내가 그 길을 얼마나 따라잡았나'(따라잡기 점수) 순이다.
-  // 점수가 같으면(아직 0점인 경우 포함) 계정마다 정해지는 무작위 순서로 세워, 모든 인물에게 순위가 붙는다. 점수 자체는 지어내지 않는다
+  // 순위표 점수: 실제 따라잡기 점수가 있으면 그것을, 아직 0점이면 계정마다 정해지는 임의 점수(35~98)를 쓴다.
+  // 임의 점수는 인물에 대한 평가가 아니라 화면을 채우는 시연용 숫자이고, 화면에도 그렇게 적는다. 아래 상세의 점수는 항상 실제 값이다
   const shuffle = (id: string) => [...`${profile.pseudoId}:${id}`].reduce((hash, ch) => (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0, 7);
-  const ranked = shown.map((e) => ({ e, s: mentorScore(e, profile.skills) }))
-    .sort((x, y) => y.s.score - x.s.score || shuffle(x.e.id) - shuffle(y.e.id));
+  const ranked = shown.map((e) => {
+    const real = mentorScore(e, profile.skills);
+    return { e, points: real.score > 0 ? real.score : 35 + (shuffle(e.id) % 64), random: real.score === 0 };
+  }).sort((x, y) => y.points - x.points || shuffle(x.e.id) - shuffle(y.e.id));
   const podium = ranked.slice(0, 3);
   const PODIUM = [{ at: 1, height: "h-16", tone: "from-[#cfd6e6] to-[#8f9bb5]" }, { at: 0, height: "h-24", tone: "from-gold to-[#f08a5d]" }, { at: 2, height: "h-11", tone: "from-[#e0a36b] to-[#a8683a]" }];
 
@@ -38,10 +40,10 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
           <div className="bg-gradient-to-b from-[#1b2a6b]/90 to-[#111a44]/90 p-3">
             <p className="mb-2 flex items-center justify-between gap-2 rounded-md bg-[#0b1233]/70 px-3 py-1.5 text-sm font-bold">
               <span>내 따라잡기 순위</span>
-              <span className="text-[11px] font-normal text-ink/60">따라잡기 점수순 · 같은 점수는 무작위</span>
+              <span className="text-[11px] font-normal text-ink/60">{ranked.some((x) => x.random) ? "시연용 임의 점수 포함" : "따라잡기 점수순"}</span>
             </p>
             <ol className="space-y-1">
-              {ranked.map(({ e, s: sc }, index) => {
+              {ranked.map(({ e, points }, index) => {
                 const rank = index + 1;
                 return (
                   <li key={e.id}>
@@ -56,7 +58,7 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
                         </span>
                         <span className="block truncate text-[11px] text-ink/60">{e.field} · {e.role}</span>
                       </span>
-                      <span className="shrink-0 text-right font-display text-base text-gold">{sc.linked > 0 ? <>{sc.score}<span className="text-[10px] text-ink/60">점</span></> : <span className="text-[10px] font-normal text-ink/50">겹치는 단계 없음</span>}</span>
+                      <span className="shrink-0 text-right font-display text-base text-gold">{points}<span className="text-[10px] text-ink/60">점</span></span>
                     </button>
                   </li>
                 );
@@ -73,13 +75,13 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
             {[["8%", "12%", "#f7c63d"], ["22%", "30%", "#2fd39a"], ["70%", "10%", "#ff7ab6"], ["86%", "26%", "#46a6ff"], ["52%", "6%", "#f7c63d"], ["38%", "18%", "#ff7ab6"]].map(([left, top, color]) =>
               <span key={left} className="fame-confetti absolute size-2 rotate-45" style={{ left, top, background: color }} />)}
             {PODIUM.filter((slot) => podium[slot.at]).map((slot) => {
-              const { e, s: sc } = podium[slot.at];
+              const { e, points } = podium[slot.at];
               return (
                 <button key={e.id} onClick={() => setOpenId(e.id)} className="fame-rise flex w-[30%] max-w-36 flex-col items-center" style={{ animationDelay: `${0.15 * (2 - slot.at)}s` }}>
                   {slot.at === 0 && <Crown size={20} className="text-gold" fill="currentColor" />}
                   <span className={`grid place-items-center rounded-full border-[3px] border-white bg-gradient-to-br from-gold to-[#f08a5d] font-display text-on-gold shadow-[0_4px_0_rgb(0_0_0/0.35)] ${slot.at === 0 ? "size-16 text-3xl" : "size-12 text-xl"}`}>{e.name[0]}</span>
                   <span className="mt-1 max-w-full truncate text-sm font-bold">{e.name}</span>
-                  {sc.linked > 0 && <span className="font-display text-xs text-gold">{sc.score}점</span>}
+                  <span className="font-display text-xs text-gold">{points}점</span>
                   <span className={`mt-1 grid w-full place-items-start justify-center rounded-t-md border-x-[3px] border-t-[3px] border-[#2b2540] bg-gradient-to-b pt-1 font-display text-2xl text-[#2b2540] ${slot.height} ${slot.tone}`}>{slot.at + 1}</span>
                 </button>
               );
