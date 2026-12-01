@@ -68,7 +68,7 @@ export function restoreDemoProfile(scenario: Profile, saved?: Profile | null): P
   let profile = { ...(saved ?? scenario), careerInterest: saved?.careerInterest ?? scenario.careerInterest };
   // 시나리오에 나중에 더한 완료 노드는 예전에 저장된 시연 프로필에도 채운다. 직접 취소한 노드("none")는 저장값이 이긴다
   if (saved && saved.jobId === scenario.jobId) {
-    profile = { ...profile, skills: { ...scenario.skills, ...saved.skills }, targetCompany: scenario.targetCompany };
+    profile = { ...profile, skills: { ...scenario.skills, ...saved.skills }, targetCompany: saved.targetCompany ?? scenario.targetCompany };
   }
   // Restore Haneul's employment scenario from the earlier startup demo assignment.
   if (scenario.pseudoId === "demo-haneul" && profile.jobId === "founder" && profile.careerInterest === "startup") {

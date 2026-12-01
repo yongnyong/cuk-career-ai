@@ -305,6 +305,11 @@ assistant_router, assistant_store, assistant_service = make_assistant(Base, Sess
 Base.metadata.create_all(engine)
 app.include_router(assistant_router)
 
+from .assistant.actions import make_actions_router  # noqa: E402
+
+# 말로 시키면 화면을 바꾸는 동작(노드 추가·목표 기업·완료 표시). 모델은 제안만 하고 실행 여부는 규칙이 확정한다
+app.include_router(make_actions_router(lambda: assistant_service.model, session_user))
+
 app.include_router(make_router(get_career_db, Posting))
 
 from .preparation import router as preparation_router  # noqa: E402
