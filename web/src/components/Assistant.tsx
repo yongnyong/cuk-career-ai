@@ -10,6 +10,7 @@ import type { Profile, SkillKind } from "@/lib/types";
 import { jobById } from "@/lib/data/catalog";
 import { careerInterestOf } from "@/lib/interest";
 import { LIMITS, newNode } from "@/lib/customTree";
+import { matchJobs } from "@/lib/engine";
 import { AiNotice } from "./ui";
 
 type OppRef = { id: string; title: string; mock: boolean; open: boolean };
@@ -24,9 +25,10 @@ type AgentAction =
   | { type: "add_node"; name: string; kind: SkillKind }
   | { type: "complete_node"; id: string; name: string }
   | { type: "set_target_company"; company: string }
-  | { type: "clear_target_company" };
+  | { type: "clear_target_company" }
+  | { type: "set_job"; id: string; name: string };
 // 화면을 바꿔 달라는 말일 수 있을 때만 동작 판정을 먼저 요청한다(그 밖의 질문은 바로 대화로 간다)
-const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|가고\s*싶|도전|지워/;
+const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|가고\s*싶|도전|지워|바꿔|바꾸|바꿀|변경|전환|직무|트리/;
 
 // 스킬트리에서 지금 열어 둔 노드. skillId는 비서 카탈로그(직무 기본 노드)에 있는 노드만 넣는다(없는 ID는 비서가 답을 멈춘다)
 export type AssistantNode = { name: string; skillId?: string; startupNodeId?: string; programId?: string };
@@ -207,6 +209,10 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       const r = await call("/act", { method: "POST", signal: AbortSignal.timeout(20_000), body: JSON.stringify({
         message: message.slice(0, 300), targetCompany: profile.targetCompany ?? null,
         nodes: tree.slice(0, 120).map((n) => ({ id: n.skill.slice(0, 80), name: n.name.slice(0, 80), done: n.state !== "none" })),
+        // 목표 직무 전환은 취업 트리에서, 이 학과에 맞는 직무 안에서만 고른다
+        jobId: profile.jobId,
+        jobs: careerInterestOf(profile) === "employment"
+          ? matchJobs(profile.skills, profile.departmentId).slice(0, 30).map((m) => ({ id: m.job.id, name: m.job.name.slice(0, 40) })) : [],
       }) });
       const d = r.ok ? await r.json() : null;
       const actions: AgentAction[] = Array.isArray(d?.actions) ? d.actions : [];
@@ -231,6 +237,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
         else completed.push(a.id);
       } else if (a.type === "set_target_company") next = { ...next, targetCompany: a.company };
       else if (a.type === "clear_target_company") next = { ...next, targetCompany: undefined };
+      else if (a.type === "set_job" && jobById(a.id)) next = { ...next, jobId: a.id, interests: (next.interests ?? []).filter((x) => x !== a.id) };
     }
     if (next !== current) setProfile(next);
     completed.forEach((id) => setSkill(id, "self"));

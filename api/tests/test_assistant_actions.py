@@ -88,12 +88,18 @@ def test_endpoint_returns_confirmed_actions_and_falls_back_quietly(monkeypatch):
     r = c.post("/api/assistant/act", json=body, headers={"x-demo-id": "demo-hoyong"}).json()
     assert r["actions"] == [{"type": "add_node", "name": "생성형 AI 경진대회 우승", "kind": "경험"}]  # 말하지 않은 기업은 빠진다
     assert r["reply"] == "스킬트리에 '생성형 AI 경진대회 우승' 노드를 추가했어요. 멋진 목표네요, 응원할게요!"
+    assert r["source"] == "model"
     assert fake.seen[0]["nodes"][1] == {"id": "my-1", "name": "정보처리기사", "done": False}
     # 모델이 동작을 제안하지 않거나 안 되면 빈 결과(브라우저는 평소 대화로 넘어간다)
     monkeypatch.setattr(main.assistant_service, "model", Fake({"reply": "", "actions": []}))
     assert c.post("/api/assistant/act", json=body, headers={"x-demo-id": "demo-hoyong"}).json() == {"reply": "", "actions": []}
+    # 모델이 안 되면 단순 규칙으로 처리하고, 그렇게 했다고 답에 적는다
     monkeypatch.setattr(main.assistant_service, "model", Fake(error=ModelUnavailable("x")))
-    assert c.post("/api/assistant/act", json=body, headers={"x-demo-id": "demo-hoyong"}).json() == {"reply": "", "actions": []}
+    ruled = c.post("/api/assistant/act", json=body, headers={"x-demo-id": "demo-hoyong"}).json()
+    assert ruled["actions"] == [{"type": "add_node", "name": "생성형 AI 경진대회 우승", "kind": "경험"}] and ruled["source"] == "rule"
+    assert ruled["reply"].endswith("(AI 응답이 늦어 규칙으로 처리했어요.)")
+    chat = {"message": "나한테 맞는 공고 있어?", "nodes": NODES}
+    assert c.post("/api/assistant/act", json=chat, headers={"x-demo-id": "demo-hoyong"}).json() == {"reply": "", "actions": []}
     assert c.post("/api/assistant/act", json={**body, "extra": 1}, headers={"x-demo-id": "demo-hoyong"}).status_code == 422
 
 
@@ -110,8 +116,64 @@ def test_model_input_is_redacted_and_demo_requests_share_a_cap(monkeypatch):
     # 시연 계정 이름을 바꿔 가며 보내도 시연 전체 상한에 걸린다
     monkeypatch.setattr(main.assistant_service, "model", fake)
     monkeypatch.setattr(actions, "DEMO_LIMIT", 3)
-    fresh = TestClient(main.app)
-    main.app.router.routes[:] = [r for r in main.app.router.routes if getattr(r, "path", "") != "/api/assistant/act"]
-    main.app.include_router(actions.make_actions_router(lambda: fake, main.session_user))
+    from fastapi import FastAPI
+
+    separate = FastAPI()  # 상한 기록이 다른 테스트와 섞이지 않게 따로 만든 앱
+    separate.include_router(actions.make_actions_router(lambda: fake, main.session_user))
+    fresh = TestClient(separate)
     codes = [fresh.post("/api/assistant/act", json={"message": "목표 추가", "nodes": []}, headers={"x-demo-id": f"demo-x{i}"}).status_code for i in range(5)]
     assert codes == [200, 200, 200, 429, 429]
+
+
+def test_job_switch_only_within_offered_jobs_and_with_clear_intent():
+    jobs = [{"id": "ai-engineer", "name": "AI 엔지니어"}, {"id": "ai-research", "name": "AI 연구원"}, {"id": "ai-data", "name": "데이터과학 연구원"}]
+    ask = lambda message: actions.ActRequest(message=message, nodes=NODES, jobs=jobs, jobId="ai-engineer")  # noqa: E731
+    said = "나 AI 연구원으로 바꿀래"
+    assert actions.confirm(ask(said), [prop("set_job", job_id="ai-research", quote="AI 연구원으로 바꿀래")]) == [
+        {"type": "set_job", "id": "ai-research", "name": "AI 연구원"}]
+    assert actions.confirm(ask(said), [prop("set_job", job_id="nurse", quote="바꿀래")]) == []  # 목록에 없는 직무
+    assert actions.confirm(ask(said), [prop("set_job", job_id="ai-engineer", quote="바꿀래")]) == []  # 이미 그 직무
+    assert actions.confirm(ask(said), [prop("set_job", job_id="ai-data", quote="바꿀래")]) == []  # 말하지 않은 직무
+    # 낱말 일부만 말해도, 그 말에 걸리는 직무가 하나뿐이면 받는다
+    assert actions.confirm(ask("데이터과학 쪽으로 바꿔 줘"), [prop("set_job", job_id="ai-data", quote="데이터과학 쪽으로")])[0]["id"] == "ai-data"
+    assert actions.confirm(ask("연구원 쪽으로 바꿔 줘"), [prop("set_job", job_id="ai-data", quote="연구원 쪽으로")]) == []  # 두 직무에 걸려 모호하다
+    # 바꾸겠다는 말이 없으면 트리를 바꾸지 않는다
+    assert actions.confirm(ask("AI 연구원은 뭐 하는 직업이야?"), [prop("set_job", job_id="ai-research", quote="AI 연구원")]) == []
+    assert actions.summary([{"type": "set_job", "id": "ai-research", "name": "AI 연구원"}]) == \
+        "목표 직무를 'AI 연구원'(으)로 바꿨어요. 스킬트리를 그 직무에 맞춰 다시 그렸어요."
+
+
+def test_rule_fallback_understands_the_stage_phrases_and_nothing_else():
+    jobs = [{"id": "ai-engineer", "name": "AI 엔지니어"}, {"id": "ai-research", "name": "AI 연구원"}, {"id": "ai-robot", "name": "로봇·자율주행"}]
+    mine = NODES + [{"id": "my-9", "name": "생성형 AI 경진대회 우승", "done": False}]
+
+    def ruled(message, nodes=NODES, company=None):
+        request = actions.ActRequest(message=message, nodes=nodes, jobs=jobs, jobId="ai-engineer", targetCompany=company)
+        return actions.confirm(request, actions.by_rule(request))
+
+    assert ruled("내 목표는 생성형 AI 경진대회 우승하기") == [{"type": "add_node", "name": "생성형 AI 경진대회 우승", "kind": "경험"}]
+    assert ruled("내 노드중에 생성형 ai 경진대회 노드 추가해줘") == [{"type": "add_node", "name": "생성형 ai 경진대회", "kind": "경험"}]
+    assert ruled("나 삼성 입사하기") == [{"type": "set_target_company", "company": "삼성"}]
+    assert ruled("생성형 AI 경진대회 우승 완료로 표시해 줘", mine) == [{"type": "complete_node", "id": "my-9", "name": "생성형 AI 경진대회 우승"}]
+    assert ruled("나 AI 연구원으로 바꿀래") == [{"type": "set_job", "id": "ai-research", "name": "AI 연구원"}]
+    assert ruled("로봇 쪽으로 스킬트리 바꿔줘") == [{"type": "set_job", "id": "ai-robot", "name": "로봇·자율주행"}]
+    assert ruled("목표 기업 지워 줘", company="삼성") == [{"type": "clear_target_company"}]
+    for chat in ("나한테 맞는 공고 있어?", "다음에 뭐 준비하면 돼?", "AI 연구원은 뭐 하는 직업이야?", "나 요즘 정보처리기사 준비하고 있어"):
+        assert ruled(chat) == [], chat
+
+
+def test_slow_model_does_not_hold_the_screen(monkeypatch):
+    import time as clock
+
+    class Slow:
+        def generate(self, instruction, data, schema):
+            clock.sleep(1.5)
+            return {"reply": "", "actions": []}
+
+    monkeypatch.setattr(actions, "WAIT", 0.2)
+    monkeypatch.setattr(main.assistant_service, "model", Slow())
+    c = TestClient(main.app)
+    started = clock.monotonic()
+    r = c.post("/api/assistant/act", json={"message": "나 삼성 입사하기", "nodes": NODES}, headers={"x-demo-id": "demo-slow"}).json()
+    assert clock.monotonic() - started < 1.2
+    assert r["actions"] == [{"type": "set_target_company", "company": "삼성"}] and r["source"] == "rule"
