@@ -111,6 +111,7 @@ def confirm(request: ActRequest, proposals: list[dict]) -> list[dict]:
             continue  # 근거가 사용자의 말에 없으면 버린다
         if kind_of == "add_node":
             name = re.sub(r"\s+", " ", str(p.get("name") or "")).strip()
+            name = re.sub(r"(?<=\S\S)\s*하기$", "", name)  # "우승하기" → "우승". 노드 이름은 명사로 둔다
             if not 2 <= len(name) <= 40 or name != redact(name) or not _grounded(name, message):
                 continue
             if _norm(name) in names or any(a["type"] == "add_node" and _norm(a["name"]) == _norm(name) for a in done):
@@ -263,6 +264,10 @@ def make_actions_router(model_of, session_user):
         proposals = proposed.get("actions") if isinstance(proposed, dict) else None
         actions = confirm(body, proposals if isinstance(proposals, list) else [])
         if not actions:
+            # 모델이 아무것도 제안하지 않았어도, 화면에 있는 노드 이름을 그대로 말하며 끝냈다고 한 것은 규칙으로 받는다
+            actions = confirm(body, [a for a in by_rule(body) if a["type"] == "complete_node"])
+            if actions:
+                return {"reply": summary(actions), "actions": actions, "source": "rule"}
             return {"reply": "", "actions": []}
         comment = redact(re.sub(r"\s+", " ", str(proposed.get("reply") or "")).strip())[:120]
         return {"reply": (summary(actions) + (" " + comment if comment else "")).strip(), "actions": actions, "source": "model"}
