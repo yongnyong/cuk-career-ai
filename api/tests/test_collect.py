@@ -58,6 +58,25 @@ def test_deadline_change_adds_version():
     assert len(same["versions"]) == 1
 
 
+def test_unchanged_posting_only_refreshes_checked_time():
+    from types import SimpleNamespace
+
+    commits = []
+    db = SimpleNamespace(commit=lambda: commits.append(1))
+    data = collect.with_history(collect.build(ITEM, "본문", G, NOW),
+                                collect.build(ITEM, "본문 정정", {**G, "deadline": "2026-11-24T17:00"}, NOW))
+    row = SimpleNamespace(data=data, checked_at=111, raw_hash="h")
+    later = datetime(2026, 12, 1, 9, 0, tzinfo=collect.KST)
+    collect.touch(db, row, later)
+    assert [v["checkedAt"] for v in row.data["versions"]] == [NOW.isoformat(timespec="seconds"), "2026-12-01T09:00:00+09:00"]
+    assert row.data["versions"][1]["version"] == 2 and row.data["versions"][1]["changes"]  # 버전·마감·변경 내역은 그대로
+    assert row.data["versions"][1]["deadline"] == "2026-11-24T17:00:00+09:00"
+    assert (row.checked_at, row.raw_hash, commits) == (111, "h", [1])  # 표가 바뀌었다는 신호는 올리지 않는다
+    empty = SimpleNamespace(data=None, checked_at=1, raw_hash="h")
+    collect.touch(db, empty, later)  # 모집 공고가 아니라 비워 둔 행은 건드리지 않는다
+    assert empty.data is None and commits == [1]
+
+
 KST_ITEM = {"pbanc_sn": 9, "biz_pbanc_nm": "창업 캠프", "pbanc_ntrp_nm": "기관", "aply_trgt": "대학생,일반인",
             "aply_trgt_ctnt": "예비창업자 / 문의 010-1234-5678", "pbanc_ctnt": "모집합니다", "supt_regin": "서울",
             "pbanc_rcpt_bgng_dt": "20261116", "pbanc_rcpt_end_dt": "20261210", "detl_pg_url": "https://www.k-startup.go.kr/x"}

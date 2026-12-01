@@ -570,6 +570,7 @@ def run_work24() -> None:
                 digest = hashlib.sha256(b"w5" + ET.tostring(x)).hexdigest()
                 row = db.get(Posting, pid)
                 if row and row.raw_hash == digest:
+                    touch(db, row, datetime.now(KST))
                     continue  # 목록 내용이 그대로면 상세를 다시 부르지 않는다
                 time.sleep(1)
                 try:
@@ -616,6 +617,17 @@ def save(db, Posting, pid: str, digest: str, data: dict | None, now: datetime, s
     db.commit()
 
 
+def touch(db, row, now: datetime) -> None:
+    """내용이 그대로인 공고: 다시 확인한 시각만 남긴다(화면의 "확인 ○월 ○일"이 처음 수집한 날에 멈추지 않게).
+    checked_at 열은 그대로 둔다. 표가 바뀌었다는 신호라서, 올리면 6시간마다 검색 색인을 다시 만들게 된다.
+    목록 응답은 5분마다 다시 만들어지므로 그 안에 반영된다."""
+    if not row.data:
+        return
+    versions = row.data["versions"]
+    row.data = {**row.data, "versions": versions[:-1] + [{**versions[-1], "checkedAt": now.isoformat(timespec="seconds")}]}
+    db.commit()
+
+
 def kstartup_digest(x: dict) -> str:
     """공고 내용이 바뀌었는지 판단하는 값. "id"는 응답 안에서의 순번이라 공고가 그대로여도 매번 달라지므로 뺀다.
     (이 값을 넣었을 때는 6시간마다 모든 공고의 상세 화면을 다시 읽었다.)"""
@@ -642,6 +654,7 @@ def run_kstartup() -> None:
             digest = kstartup_digest(x)
             row = db.get(Posting, data["id"])
             if row and row.raw_hash == digest:
+                touch(db, row, now)
                 continue
             # 지원 내용·우대 사항은 API 요약에 없어 공고 상세 화면에서 읽는다(robots.txt 허용 범위, 요청 간격 준수)
             url = data["applyUrl"]
@@ -679,6 +692,7 @@ def run() -> None:
                     row = db.get(Posting, f"cuk-{item['no']}")
                     now = datetime.now(KST)
                     if row and row.raw_hash == digest:
+                        touch(db, row, now)
                         continue  # 바뀌지 않은 공지는 AI를 다시 부르지 않는다
                     data = build(item, body, gemini(prompt(item, body)), now) if len(body) >= 30 else None
                     save(db, Posting, f"cuk-{item['no']}", digest, data, now, stats)
