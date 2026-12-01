@@ -8,9 +8,11 @@ import { useMounted } from "@/lib/useMounted";
 import { buildCareerPath, dday } from "@/lib/engine";
 import { DEPARTMENTS } from "@/lib/data/departments";
 import { PERSONAS } from "@/lib/data/personas";
+import { jobById } from "@/lib/data/catalog";
 import { recommendedTitle } from "@/lib/questOutcome";
 import { questProgress } from "@/lib/quest";
-import { Legend, NodeBox, StatusWindow } from "@/components/quest-ui";
+import { StatusWindow } from "@/components/quest-ui";
+import { LandingTree } from "@/components/LandingTree";
 import { OppCard } from "@/components/OppCard";
 import { AiNotice, DDay } from "@/components/ui";
 import { AssistantHero } from "@/components/Assistant";
@@ -30,11 +32,9 @@ function Landing() {
   const [demoBusy, setDemoBusy] = useState(false);
   const [demoError, setDemoError] = useState("");
   const now = s.nowDate;
-  const rows = useMemo(() => {
+  const previewTree = useMemo(() => {
     const { tree } = buildCareerPath(demo.profile, s.opportunities, now, []);
-    const byDepth: (typeof tree)[] = [];
-    for (const n of tree) (byDepth[n.depth] ??= []).push(n);
-    return byDepth;
+    return tree;
   }, [demo, now, s.opportunities]);
 
   return (
@@ -68,23 +68,12 @@ function Landing() {
           {demoError && <p role="alert" className="mt-2 text-sm text-danger">{demoError}</p>}
         </div>
 
-        <div className="window overflow-hidden">
-          <div className="flex items-center justify-between border-b-2 border-edge bg-navy px-4 py-2 text-sm text-white">
+        <div className="window min-w-0 overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b-2 border-edge bg-navy px-4 py-2 text-sm text-white">
             <span className="font-bold">{demo.label}의 스킬트리</span>
             <span className="text-white/70">{demo.desc}</span>
           </div>
-          <div className="space-y-3 overflow-x-auto bg-paper p-4">
-            {rows.map((row, i) => (
-              <div key={i} className="flex flex-wrap justify-center gap-3">
-                {row.map((n) => (
-                  <NodeBox key={n.skill} node={n} now={now} />
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className="border-t-2 border-edge px-4 py-2">
-            <Legend />
-          </div>
+          <LandingTree tree={previewTree} goal={jobById(demo.profile.jobId)?.name ?? "목표 직무"} />
         </div>
       </section>
 

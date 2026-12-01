@@ -108,6 +108,19 @@ def build_posting(post, catalog, previous=None):
         'facts': [{'label': '모집 경력', 'value': post['career_label']}, {'label': '상세 확보 상태', 'value': label}],
         'versions': [{'version': 1, 'checkedAt': post.get('detail_checked_at') or post['last_seen_at'], 'deadline': deadline}],
     }
+    # New collectors may preserve HTML. Keep role extraction as a separate
+    # preview until source samples and a versioned index are validated.
+    if post.get('detail_html') or post.get('detail_sources'):
+        from .career.role_sections import extract_role_tables, role_chunks, PARSER_VERSION
+        sources = post.get('detail_sources') or [dict(url=url, html=post['detail_html'])]
+        tables = []
+        for index, source in enumerate(sources):
+            source_url = source.get('url', '')
+            if not re.fullmatch(r'https://www\.jobkorea\.co\.kr/[^\s]*', source_url):
+                continue
+            tables.extend(extract_role_tables(source['html'], id_prefix=f'f{index}:', source_url=source_url))
+        posting['roleExtraction'] = dict(parserVersion=PARSER_VERSION, status='preview',
+            tables=tables, chunks=role_chunks(tables))
     return attach_preparation_evidence(posting, raw, multi_role=multi)
 
 

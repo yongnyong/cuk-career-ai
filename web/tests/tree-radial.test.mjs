@@ -57,6 +57,17 @@ test('every track lays out radially with later stages further out and no overlap
   }
 });
 
+test('original radial cards reserve their full text bounds', () => {
+  for (const persona of PERSONAS) {
+    const tree = buildCareerPath(persona.profile, data.opportunities, now, [], data).tree;
+    const wide = layoutRadial(tree, 'employment', { spacing: 180, firstRadius: 180 });
+    const points = [...wide.positions.values()];
+    for (let i = 0; i < points.length; i++) for (const b of points.slice(i + 1)) {
+      assert.ok(Math.abs(points[i].x - b.x) >= 112 || Math.abs(points[i].y - b.y) >= 128, persona.id);
+    }
+  }
+});
+
 test('focus view shows what a node unlocks and where it helps, without virtual postings', () => {
   const tree = [
     node('A', { evidence: [{ basis: 'preferred', reference: { id: 'old', organization: '옛 회사', historical: true } }],

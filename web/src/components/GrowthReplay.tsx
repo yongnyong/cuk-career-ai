@@ -6,8 +6,7 @@ import { useStore } from "@/lib/store";
 import { jobById } from "@/lib/data/catalog";
 import { careerInterestOf } from "@/lib/interest";
 import { outfitFor, stageTitle } from "@/lib/hayang";
-import { layoutRadial, nodeWeights, RADIAL_RX, RADIAL_RY, ringOf } from "@/lib/treeRadial";
-import { progressionStage } from "@/lib/treeProgression";
+import { layoutRadial, nodeWeights, RADIAL_RX, RADIAL_RY } from "@/lib/treeRadial";
 import { recommendedTitle } from "@/lib/questOutcome";
 import { BIG_BEAT, creationScript, replayScript, replayState } from "@/lib/growthReplay";
 import type { TreeNode } from "@/lib/engine";
@@ -29,7 +28,7 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
   const { proofs, evolution: now } = useTitles();
   const events = useMemo(() => create ? creationScript(tree, now.stage) : replayScript(tree, full, full || proofs >= HOME_PROOFS),
     [tree, full, proofs, create, now.stage]);
-  const layout = useMemo(() => layoutRadial(tree), [tree]);
+  const layout = useMemo(() => layoutRadial(tree, mode), [tree, mode]);
   const weights = useMemo(() => nodeWeights(tree), [tree]);
   const state = replayState(events, index);
   const lit = new Set(state.lit);
@@ -59,14 +58,15 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
   const step = state.current.type === "node" || state.current.type === "spawn" ? state.current : null;
   const big = step && step.ms >= BIG_BEAT ? step : null;
   const bigDone = !big || big.type === "node" || big.done;
-  const bigNode = big && tree.find((n) => n.skill === big.skill);
+  const goalTitle = jobById(p.jobId)?.name ?? "목표 직무";
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex flex-col bg-paper/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="성장 재생">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
         <p className="font-display leading-none"><span className="text-sm">Lv.</span><span className="text-4xl">{1 + Math.floor(exp / 40)}</span></p>
         <div className="min-w-40 flex-1">
-          <p className="text-sm font-bold">{create ? "스킬트리 생성" : full ? "완성 미리보기" : "지금까지의 성장"} · {jobById(p.jobId)?.name ?? "목표 직무"}</p>
+          <p className="text-xs font-semibold text-ink/60">{create ? "스킬트리 생성" : full ? "완성 미리보기" : "지금까지의 성장"}</p>
+          <p className="mt-1 text-lg font-bold leading-tight sm:text-2xl">{goalTitle}</p>
           <div className="exp mt-1"><div className="h-full bg-gradient-to-r from-go to-gold transition-all duration-300" style={{ width: `${pct}%` }} /></div>
           <p className="mt-0.5 text-[11px] text-ink/60">{create ? `노드 ${shown.size}/${tree.length} · 내 학과와 목표 직무에 맞춰 트리를 만들고 있어요` : `노드 ${lit.size}/${tree.length} · 준비 단계 순서로 재생해요(실제 완료한 날짜 순서가 아니에요)`}</p>
         </div>
@@ -75,10 +75,9 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
 
       <div className="relative min-h-0 flex-1">
         <svg viewBox={`${-w} ${-h} ${2 * w} ${2 * h}`} className="h-full w-full" aria-hidden>
-          {layout.rings.map((ring, i) => state.rings.includes(ring.stage) && (
+          {layout.rings.map(ring => state.rings.includes(ring.stage) && (
             <g key={ring.stage} className="grow-ring">
               <ellipse rx={ring.r * RADIAL_RX} ry={ring.r * RADIAL_RY} fill="rgb(124 108 255 / 0.05)" stroke="#4a5596" strokeDasharray="4 6" />
-              <text y={-ring.r * RADIAL_RY - 6} textAnchor="middle" fontSize={12} fontWeight={700} fill="#b9c2ff">{i + 1}단계 · {progressionStage(ring.stage, mode).title}</text>
             </g>
           ))}
           {tree.flatMap((n) => n.prereq.map((parent) => {
@@ -107,8 +106,8 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
             );
           })}
           <g>
-            <ellipse rx={66} ry={26} fill="#07081a" stroke="#46a6ff" strokeWidth={2.5} />
-            <text y={5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#ecebff">{jobById(p.jobId)?.name ?? "목표 직무"}</text>
+            <ellipse rx={Math.max(100, goalTitle.length * 14)} ry={40} fill="#07081a" stroke="#46a6ff" strokeWidth={2.5} />
+            <text y={9} textAnchor="middle" fontSize={26} fontWeight={700} fill="#ffffff">{goalTitle}</text>
           </g>
         </svg>
 
@@ -122,7 +121,6 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
             <div className="flex max-w-[90%] flex-col items-center gap-3 rounded-2xl bg-paper/80 px-8 py-6 text-center">
               <span className={`grid size-28 place-items-center rounded-full border-4 text-5xl font-bold ${bigDone ? "border-ok bg-ok/20 text-ok" : "border-go bg-go/20 text-go"}`}>{bigDone ? "✓" : "＋"}</span>
               <p className="text-3xl font-bold leading-tight sm:text-4xl">{big.name}</p>
-              {bigNode && <p className="text-sm font-bold text-ink/70">{progressionStage(ringOf(bigNode.depth), mode).title}{bigDone ? " · 완료" : ""}</p>}
             </div>
           </div>
         )}

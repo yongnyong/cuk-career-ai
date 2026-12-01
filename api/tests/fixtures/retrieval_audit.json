@@ -1,0 +1,5242 @@
+[
+  {
+    "case": "ai-01",
+    "posting_id": "hist-1aedbad7fcde9fb5ce31",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 0
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-2a63ae72455b745fad0a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 1
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-9c1d3cbeafefebb0e83e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 2
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-bebba310aff3a678e42a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 3
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-d0e7f5169046f19d8296",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 4
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-0a4a51cf2e501c3d934a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 5
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-ef872a712d0d81d87f1c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 6
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-c296084d0467472cc11e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 7
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-16f8a59e4c2fd2dfcab8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 8
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-283367412f1c470b1d33",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 9
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-43442aea339292f294db",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 10
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-supp-gangnamunni-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 11
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-e19bbf532033ea0c88a3",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 12
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-85ab00f527b56b360128",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 13
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 14
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 15
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-96caed3498d5f937582c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 16
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-f7f283db247b770b855f",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 17
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-99302a3f382a59fdbd1d",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 18
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-d3c405eea699031a2ac2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 19
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-d15e3e0074900f7cf8fb",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 20
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-7d9d45cab32847f2d925",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 21
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-f97c79096e87aae44441",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 22
+  },
+  {
+    "case": "ai-01",
+    "posting_id": "hist-6feb111596dbcf9f1c6b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 23
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-7d9d45cab32847f2d925",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 24
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-88b9532de9b0e6bedfa5",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 25
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-9152fe78a23332ef2f90",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 26
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-bea4f5d7d76c2f4b75d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 27
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-43442aea339292f294db",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 28
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-6d370a02437af3bd922a",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 29
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-f97c79096e87aae44441",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 30
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-5cb4766003b5149220a4",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 31
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-5774b2fb99409cf1547a",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 32
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-9b9baddfd38db3750f37",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 33
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-a4fdac9ae03fc94dab81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 34
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-02f7b969734deb6355ba",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 35
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-aeff831a3ae107665fa8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 36
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-29c0147eebae2943f618",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 37
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-37a12cc858363b32f4d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 38
+  },
+  {
+    "case": "ai-02",
+    "posting_id": "hist-7a26be32d7a7f95f846d",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 39
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 40
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-gangnamunni-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 41
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-d15e3e0074900f7cf8fb",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 42
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-5d7ae9836afeed94d98e",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 43
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-85ab00f527b56b360128",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 44
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 45
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-166dd5a82b9cbdca689a",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 46
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-31c630b9af996b4c4b17",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 47
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-601fd80cc3a8ab304669",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 48
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-supp-wins-eval-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 49
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-fe5ae55467409d6c5f66",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 50
+  },
+  {
+    "case": "ai-03",
+    "posting_id": "hist-96caed3498d5f937582c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 51
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-5cb4766003b5149220a4",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 52
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 53
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-ba9cd6f309527d734dc3",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 54
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 55
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-2391a3976adefc505d6c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 56
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-a471eb29dccb6bfa383c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 57
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-07519cd104aa5c22b6cb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 58
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-115919aa381f0cf7b50f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 59
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-27f4dbfa7e586dd9fb95",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 60
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-47a2246ebea9f28a3288",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 61
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-bea4f5d7d76c2f4b75d0",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 62
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-baacb681075d4b2462b8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 63
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-f7f283db247b770b855f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 64
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-9ad01f0c6ef6a8dcaf31",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 65
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-5d7ae9836afeed94d98e",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 66
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-7dfd589b6d7c8e897b65",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 67
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-bc9d746b04db52a3b14e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 68
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 69
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-711a7001a2f7c1f9a26e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 70
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-3a555a978193c15f8b61",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 71
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-04073d915a5f3a406637",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 72
+  },
+  {
+    "case": "ai-04",
+    "posting_id": "hist-8a8a014e86c560fe6613",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 73
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-2a63ae72455b745fad0a",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 74
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-cf56e53de781f073e10e",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 75
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-63f45e4c2a74de6d12ea",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 76
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-2ac9608ed2da5df1dbf4",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 77
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-39481efa4fcb9cc60795",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 78
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-5019ebff71a9319654a8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 79
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-06fc0dd1ff4ad5f73ea8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 80
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-48f541faaedab78096cb",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 81
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-9ff6600309eea9d9e6f0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 82
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-b9ad6d3e467f5a690d6f",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 83
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-48ab9d12d218a81137a5",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 84
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-21e31d0c2433724bec1c",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 85
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-e19bbf532033ea0c88a3",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 86
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 87
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-da46c69502e546fae117",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 88
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-5cb4766003b5149220a4",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 89
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-43442aea339292f294db",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 90
+  },
+  {
+    "case": "ai-05",
+    "posting_id": "hist-1fbcd458b99b07d05261",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 91
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-22787028046bc19d95df",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 92
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-07519cd104aa5c22b6cb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 93
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-57e7fe87892c99186a4f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 94
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-baacb681075d4b2462b8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 95
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-6ab4c60e282966f490db",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 96
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-1a588ce5ee1c91619bdf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 97
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-388b5c8e031bb4cf0e81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 98
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-4ac2cbcc72ef975c1c17",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 99
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-a667f31c64b7787030a4",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 100
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-d41b905cfa5f32a19f8b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 101
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 102
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-supp-naver-product-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 103
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-da46c69502e546fae117",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 104
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-f7f283db247b770b855f",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 105
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-e19bbf532033ea0c88a3",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 106
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-96caed3498d5f937582c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 107
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-8a8a014e86c560fe6613",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 108
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-94c7131f6c19c4efdaf2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 109
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-bea4f5d7d76c2f4b75d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 110
+  },
+  {
+    "case": "ai-06",
+    "posting_id": "hist-e84cd7384117b86de4cf",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 111
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-1583b929b1765defe5fb",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 112
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-3028717c833b36261b66",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 113
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-9fd7ed248470741a14ce",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 114
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-cce29c266ab0a92c362c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 115
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-3462bb9de149e1ca0d0e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 116
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-ea6c44c086e978a92140",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 117
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-e6136ff7f98515b9376d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 118
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-ee70bb10d7658da319f6",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 119
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 120
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-2913c8b2cf84553cb0a9",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 121
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-c651c86d745509749681",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 122
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-139d899b3cd4a72994f5",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 123
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-6d370a02437af3bd922a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 124
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-e2261e741fc51a55fb29",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 125
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-cdc8198a1fae0c4749d9",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 126
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-e19bbf532033ea0c88a3",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 127
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-77393ae1338682c48728",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 128
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-e9474e5357091dffaa16",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 129
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-5d7ae9836afeed94d98e",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 130
+  },
+  {
+    "case": "ai-07",
+    "posting_id": "hist-bea4f5d7d76c2f4b75d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 131
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-cf93c0eba1b9406e2e96",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 132
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-98bf94b2de0005d8ed13",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 133
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-00e0a554bb07e287b4b5",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 134
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-3aa9f39ca08efce01d92",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 135
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-95d70bfc0d862948cff7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 136
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-509105b5f30a1787e96f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 137
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-4f04246e2dc1779a4e9d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 138
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-32c391fed61f021db90e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 139
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-9a9adab607316c4eecc7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 140
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-c73e253a1cc3acab7d15",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 141
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-650e558f0f338483d80f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 142
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-d8cbf45fc8e79db49a4e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 143
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-5774b2fb99409cf1547a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 144
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-2b8186bda72c4785cdb7",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 145
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-275161f3911a62ad3b30",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 146
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-0272ebde8955b4f7c0f8",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 147
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-b17762884eea2a4e1f5c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 148
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-43442aea339292f294db",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 149
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-37a12cc858363b32f4d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 150
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-d4c4b39ac8c40cfe60b2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 151
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-6d662913725e8469c96e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 152
+  },
+  {
+    "case": "ai-08",
+    "posting_id": "hist-f039464d1c306f5fa8b9",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 153
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 154
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-6d370a02437af3bd922a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 155
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-001e35935e353fde09ee",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 156
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-201533e0fa11339d4a5b",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 157
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-cd7f2bae3ad61b1717d7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 158
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-d5744422d45b7c7dfa98",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 159
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-0e82c3d28de83181199a",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 160
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-0faaf7582281be186f62",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 161
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-30c1e8757b55ff704da9",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 162
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-558331f5553208d2fc2c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 163
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-43442aea339292f294db",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 164
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-b88cb0d1bf106aaa7664",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 165
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-06fc0dd1ff4ad5f73ea8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 166
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-94c7131f6c19c4efdaf2",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 167
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-518ec86f0b5c91aa40f4",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 168
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 169
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 170
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-242f4fdb20f3515cb67d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 171
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-3fd89efb183009e42e4a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 172
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-bea4f5d7d76c2f4b75d0",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 173
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-b8459c085c29fb4eaf51",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 174
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-83da636b367561590874",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 175
+  },
+  {
+    "case": "ai-09",
+    "posting_id": "hist-70f97f1ed2fab9343bda",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 176
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-08beaa68d6f3876ad156",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 177
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-947baaba9f044e443206",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 178
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-92a7d4b9d857d44426fe",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 179
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-be4ac1476622b00acdca",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 180
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-a0c1e1978f781662efae",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 181
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-e0d4f6b4236426b6d2d1",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 182
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-5127dc76eb327eff2eb8",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 183
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-4401249d8593a3909554",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 184
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-625f4e942d9f2bc04451",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 185
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-a6b31bddde5ba30ab195",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 186
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-80456af97d7fcb393b7f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 187
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-5cb2dbe7277ade437e6e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 188
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-5ba845f01878cb9f1a95",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 189
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-02ced22691f82eae1b8a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 190
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-1ea42793c290e03684c5",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 191
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-c73e253a1cc3acab7d15",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 192
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-03abb6f1843d68ef2ae5",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 193
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-7111a6aa13aefb157fec",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 194
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-48df8c688ec6393a6af4",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 195
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-a471eb29dccb6bfa383c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 196
+  },
+  {
+    "case": "ai-10",
+    "posting_id": "hist-a8130b1be1645e9c1eca",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 197
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 198
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 199
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 200
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 201
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 202
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 203
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3245c487aa01296a0d73",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 204
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-be9b19d6822b986ff37b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 205
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-1657073fd6a3d681210f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 206
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-68f17532e13db13cfe29",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 207
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-95fe85d845488aac2936",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 208
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-1432baab8d907b9bc33c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 209
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-8420b8686fdcb85bf204",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 210
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-a4fdac9ae03fc94dab81",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 211
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-1bc96afea9eef6284265",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 212
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-f84ef9b84bc36ec46cf2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 213
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-9763cf77dd271ce665aa",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 214
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-ade3cbd7e46117f3cc6e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 215
+  },
+  {
+    "case": "psych-01",
+    "posting_id": "hist-3895b15aa2502bb5d7cc",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 216
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 217
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 218
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 219
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-a471eb29dccb6bfa383c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 220
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 221
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 222
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 223
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-00a986a49312884720de",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 224
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-bd95627c2a3b4a2558d1",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 225
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 226
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-95fe85d845488aac2936",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 227
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-33a5eb839fef4dc961a0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 228
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-92f529f2dc293d16cf7f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 229
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-7d83e480e1f4c79feeb4",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 230
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-b17762884eea2a4e1f5c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 231
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-dd41cb8474174f7bfd6d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 232
+  },
+  {
+    "case": "psych-02",
+    "posting_id": "hist-174482e7739aa62dd758",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 233
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-d840345d57755366ccef",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 234
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 235
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 236
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 237
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 238
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 239
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 240
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-2b3adef08b01d9fcd263",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 241
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-1b60d0a702520dbe4176",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 242
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-35bb2c784876a56ae6da",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 243
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-95fe85d845488aac2936",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 244
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-99982728232b438e031e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 245
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-dcf446c30eff65c5b5eb",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 246
+  },
+  {
+    "case": "psych-03",
+    "posting_id": "hist-1c544845818e4e1bcc6a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 247
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 248
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 249
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 250
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 251
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 252
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-4282c7ae313bdd938443",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 253
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-338f6dfa53b3500f2dd8",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 254
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-7a16d5ecfb88f38a7f07",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 255
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-seoul-daycare-202609",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 256
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 257
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-1c3e83bc06a0e0401dfe",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 258
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-a4fdac9ae03fc94dab81",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 259
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-3fd89efb183009e42e4a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 260
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-242f4fdb20f3515cb67d",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 261
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-8302f13f0b543203c227",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 262
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-aeff831a3ae107665fa8",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 263
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-5774b2fb99409cf1547a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 264
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-95fe85d845488aac2936",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 265
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-dd41cb8474174f7bfd6d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 266
+  },
+  {
+    "case": "psych-04",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 267
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-companion-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 268
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-b0d4132456399ca7676c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 269
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-eunpyeong-counsel-202609",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 270
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-cyber-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 271
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-50090abeb785ef55bce3",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 272
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-supp-seoul-1388-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 273
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-3245c487aa01296a0d73",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 274
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-be9b19d6822b986ff37b",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 275
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-1657073fd6a3d681210f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 276
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-68f17532e13db13cfe29",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 277
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-0272ebde8955b4f7c0f8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 278
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-78cacb588db1efcec468",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 279
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 280
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-dd7570fc8e97388c5fa2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 281
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-b5b04a1887ae1ae3f744",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 282
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-7d206d6885fb7e33fa2e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 283
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-cab7363d50ef5a756410",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 284
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-d6f2aa804ca46e28d46f",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 285
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 286
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 287
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-80f9304c738518f857cd",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 288
+  },
+  {
+    "case": "psych-05",
+    "posting_id": "hist-3895b15aa2502bb5d7cc",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 289
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-1be4ecbd567d8006f499",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 290
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 291
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-948697f8de9d3eb8b8c7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 292
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 293
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-87014a32396637c1b18e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 294
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-8adc19546787897c54fa",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 295
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-a9ec15bcd2cdb8d5c832",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 296
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-ea13ee8ba0d2a41af689",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 297
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-67037a5c4dd05b5534ad",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 298
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-a73e698d8946aa2dbf3e",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 299
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 300
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-06fc0dd1ff4ad5f73ea8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 301
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-508d0c11c9024c2f3381",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 302
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-3030ebb28bef43947137",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 303
+  },
+  {
+    "case": "psych-06",
+    "posting_id": "hist-99a488d099814acfcdf1",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 304
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 305
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 306
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-fe409a8beaeee7becc84",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 307
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 308
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 309
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 310
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-b21cb4b87261d55ca49a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 311
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 312
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-31720221e75c52e1b77e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 313
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-c254670e0e917e9aff44",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 314
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-d6f2aa804ca46e28d46f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 315
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-4a9798a2002a05f0cbeb",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 316
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-f0444cc1f6c4c7a757ba",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 317
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-2b8a9c858aed21a23d41",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 318
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-26be7b4a04e3cf22e1da",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 319
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-asan-nurse-2027extra",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 320
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-0842be289fb6fa8d8c63",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 321
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-0f3736bc8448ce0aec55",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 322
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-43950109a3cfeba6dbc6",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 323
+  },
+  {
+    "case": "psych-07",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 324
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-9fb13857c06f0c0562d0",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 325
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-0fe558086d13e447699c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 326
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-3e35792d7251c54b416e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 327
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-hrc-ux-202608",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 328
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-pbcg-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 329
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-d56806e893c918defc13",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 330
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-fdb247d6ea7014eff0ac",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 331
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-d6f2aa804ca46e28d46f",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 332
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-chungbuk-child-2026012",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 333
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-95fe85d845488aac2936",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 334
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-1bc96afea9eef6284265",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 335
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-eunpyeong-counsel-202609",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 336
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-0272ebde8955b4f7c0f8",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 337
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-supp-seoul-1388-202611",
+    "status": "excluded",
+    "grade": null,
+    "reason": "synthetic_or_virtual_requires_provenance",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 338
+  },
+  {
+    "case": "psych-08",
+    "posting_id": "hist-78cacb588db1efcec468",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 339
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-6dc303854e5023b8d0b2",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 340
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-2125303c503cef581049",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 341
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-9d47cd0de21797293498",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 342
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-36d7032d616d2c65d55e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 343
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-2ad87fb2f48025966c30",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 344
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-eb2afac63447ad1feabb",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 345
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-093ae3ab6b2e3fd58451",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 346
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-266a407673c3bb4ccad7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 347
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-1b173610892029478df7",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 348
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-8c72d718e3cce398ce9e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 349
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-1432baab8d907b9bc33c",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 350
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-1bc96afea9eef6284265",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 351
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-0272ebde8955b4f7c0f8",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 352
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-83cb364570f09f0c04f6",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "missing_source_body",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 353
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-a0a872de854e504b1c40",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 354
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-d028af0c299925e44356",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 355
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-96981523a68f0dcc616c",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 356
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-9b7374a2555da5c0649a",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 357
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-be7fa818bdcb6ebcdb25",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 358
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-78cacb588db1efcec468",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 359
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-bfe8bb33df6755df6b0e",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 360
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-9b21f437507206fa14c2",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 361
+  },
+  {
+    "case": "psych-09",
+    "posting_id": "hist-d5225a4b6089282422dd",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 362
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-e9cb3b4d07813a8d0200",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 363
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-a471eb29dccb6bfa383c",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 364
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-f2b7b7d958d1e62ea77e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 365
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-519b7769e6aa768a1ec7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 366
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-f9ada80d6277bbb36996",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 367
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-88b766757635a53c3b98",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 368
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-7bbe1fd89470d758865e",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 369
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-0bd8b5817fec5a0ea3e7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 370
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-dae95784fdd91a164047",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 371
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-e0d4f6b4236426b6d2d1",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 372
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-88e64f3f766598e68420",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 373
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-2e33f237dd0c556f1a7d",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 374
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-99dc3eb6a20fd561b65b",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 375
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-0fe1d37cd5514c0f335a",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 376
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-4576d462544efb121162",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 377
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-266a407673c3bb4ccad7",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 378
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-4725d7f2b30d5418a3f5",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 379
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-ed1f967f6ec9c402aae6",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 380
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-6d0aabb35004389b9f63",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 381
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-6149fe2bbb9a93233261",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 382
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-54a8c63551c42be4ca0b",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 383
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-f180cfccaac61585645f",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 384
+  },
+  {
+    "case": "psych-10",
+    "posting_id": "hist-955dfcbefec6b9889450",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 385
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-biz-PBLN_000000000120276",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 386
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-biz-PBLN_000000000119021",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 387
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 388
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-179839",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 389
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-cuk-276869",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 390
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-179863",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 391
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-cuk-277825",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 392
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-177328",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 393
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-176076",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 394
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-176938",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 395
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 396
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-cuk-270315",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 397
+  },
+  {
+    "case": "startup-01",
+    "posting_id": "startup-kstartup-175783",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 398
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000119859",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 399
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000120276",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 400
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-179860",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 401
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-176076",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 402
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-175783",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 403
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-179839",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 404
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 405
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-cuk-276869",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 406
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-176286",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 407
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000121634",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 408
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-176938",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 409
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-kstartup-177328",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 410
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 411
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 412
+  },
+  {
+    "case": "startup-02",
+    "posting_id": "startup-biz-PBLN_000000000126774",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 413
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179851",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 414
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179773",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 415
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179852",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 416
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179839",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 417
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179875",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 418
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-cuk-276113",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 419
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179840",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 420
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179783",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 421
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 422
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179863",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 423
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179856",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 424
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179866",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 425
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179879",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 426
+  },
+  {
+    "case": "startup-03",
+    "posting_id": "startup-kstartup-179885",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 427
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179841",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 428
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179871",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 429
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-cuk-277684",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 430
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 431
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179886",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 432
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-cuk-277825",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 433
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179773",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 434
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-cuk-276869",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 435
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-cuk-270222",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 436
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 437
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-kstartup-179869",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 438
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-cuk-270315",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 439
+  },
+  {
+    "case": "startup-04",
+    "posting_id": "startup-biz-PBLN_000000000121634",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 440
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179803",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 441
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179871",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 442
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-biz-PBLN_000000000121634",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 443
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 444
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179835",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 445
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-cuk-276869",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 446
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179853",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 447
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179773",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 448
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-biz-PBLN_000000000126774",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 449
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-177328",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 450
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-176938",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 451
+  },
+  {
+    "case": "startup-05",
+    "posting_id": "startup-kstartup-179868",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 452
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179841",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 453
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179860",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 454
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179874",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 455
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179873",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 456
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179852",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 457
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179803",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 458
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-cuk-277684",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 459
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179871",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 460
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-178802",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 461
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179868",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 462
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179851",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 463
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-176076",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 464
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 465
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179875",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 466
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-kstartup-179883",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 467
+  },
+  {
+    "case": "startup-06",
+    "posting_id": "startup-cuk-277825",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 468
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179868",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 469
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179844",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 470
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 471
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-cuk-277684",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 472
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179852",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 473
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179875",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 474
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179886",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 475
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-cuk-277825",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 476
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179851",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 477
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-176076",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 478
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 479
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-177328",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 480
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-176938",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 481
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179873",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 482
+  },
+  {
+    "case": "startup-07",
+    "posting_id": "startup-kstartup-179820",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 483
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-175783",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 484
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179866",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 485
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179803",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 486
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000119021",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 487
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179835",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 488
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 489
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000123273",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 490
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-cuk-276113",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 491
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 492
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179839",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 493
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-176938",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 494
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-177328",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 495
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-176076",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 496
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-176286",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 497
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-kstartup-179885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 498
+  },
+  {
+    "case": "startup-08",
+    "posting_id": "startup-biz-PBLN_000000000123352",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 499
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000122308",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 500
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179803",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 501
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000120276",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 502
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-cuk-276113",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 503
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179873",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 504
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179839",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 505
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179783",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 506
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000119859",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 507
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000119021",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 508
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 509
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179856",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 510
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179852",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 511
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179851",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 512
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-176938",
+    "status": "unjudgeable",
+    "grade": null,
+    "reason": "insufficient_or_summary_only_evidence",
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 513
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179863",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 514
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-kstartup-179879",
+    "status": "graded",
+    "grade": 1,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 515
+  },
+  {
+    "case": "startup-09",
+    "posting_id": "startup-biz-PBLN_000000000126774",
+    "status": "graded",
+    "grade": 2,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 516
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-179875",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 517
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-179783",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 518
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-biz-PBLN_000000000124885",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 519
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-179866",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 520
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-179773",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 521
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-179849",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 522
+  },
+  {
+    "case": "startup-10",
+    "posting_id": "startup-kstartup-176286",
+    "status": "graded",
+    "grade": 0,
+    "reason": null,
+    "reviewer": "agent_excerpt_review",
+    "scope": "stored_retrieved_excerpts",
+    "pool_index": 523
+  }
+]

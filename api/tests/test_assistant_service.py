@@ -146,6 +146,14 @@ def test_rule_engine_focus_limits_which_postings_are_recommended(fake):
 
 
 def test_rag_endpoints_share_rank_and_verified_evidence_with_chat(fake):
+    original_generate = fake.generate
+    def generate(instruction, data, schema):
+        if "evidence" in data and "items" in schema.get("properties", {}):
+            return {"items": [{"postingId": row["postingId"],
+                "relevantEvidenceIds": [row["evidenceId"]], "checkEvidenceIds": []}
+                for row in data["evidence"] if row["basis"] == "source"]}
+        return original_generate(instruction, data, schema)
+    fake.generate = generate
     rows = []
     for number in (1, 2):
         row = {**OPP, "id": f"rag-{number}", "title": f"LLM 응답 평가 {number}",
@@ -204,7 +212,8 @@ def test_rag_endpoints_share_rank_and_verified_evidence_with_chat(fake):
         "context": {"page": "opportunities", "opportunityId": unknown["id"]}})
     assert unverified.status_code == 200, unverified.text
     assert "원문에서 확인" in unverified.json()["answer"]
-    assert "LLM 응답 비교 평가" in unverified.json()["answer"]
+    # A generic "explain this" message is not evidence of a matching goal.
+    assert "LLM 응답 비교 평가" not in unverified.json()["answer"]
     assert "unverified_opportunity_deadline" in unverified.json()["contextIssues"]
 
 

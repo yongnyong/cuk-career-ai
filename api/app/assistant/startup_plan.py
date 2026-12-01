@@ -260,7 +260,7 @@ def _rule_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool =
                 node.goal_id = _key(result.project_id + "|" + plan.goal)
                 if node.action in {"demo", "prototype", "customer", "preorder", "launch", "choose_opportunity"}:
                     task = task_for(plan, node.action)
-                    node.output = task.output
+                    node.output = "interview_guide" if node.action == "customer" else task.output
                     node.stage = task.stage
 
     if result.goal != previous_goal or new_project:
@@ -327,11 +327,11 @@ def _rule_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool =
         if result.opportunity:
             scope += "|" + result.opportunity.id + "|" + str(result.opportunity.version)
         existing = next((node for node in old_nodes if node.project_id == result.project_id
-                         and node.goal_id == scope and node.action == task.action), None)
+                         and node.goal_id == scope and node.action == task.action and node.output == task.output), None)
         if existing:
             node = existing
         else:
-            node = PlanNode(id="SUP-" + _key(result.project_id + "|" + scope + "|" + task.action),
+            node = PlanNode(id="SUP-" + _key(result.project_id + "|" + scope + "|" + task.action + "|" + task.output),
                             action=task.action, title=task.title, completion=task.completion, reason="",
                             project_id=result.project_id, goal_id=scope, output=task.output, stage=task.stage)
         node.active = True

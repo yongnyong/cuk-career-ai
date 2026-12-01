@@ -4,16 +4,34 @@ import re
 from .embeddings import EmbeddingUnavailable
 
 
-def explain(search, model, query, posting_ids, *, include_evidence_ids=False):
+def explain(search, model, query, posting_ids, *, index_version=None, focus="", include_evidence_ids=False, source_only=False):
     from ..assistant.errors import ModelUnavailable
     from ..assistant.model import generate_for
     from ..assistant.privacy import redact
     query = redact(query).strip()[:600]
     posting_ids = list(dict.fromkeys(posting_ids))[:3]
-    retrieved = search.evidence(posting_ids, query)
+    search.refresh()
+    snapshot = search.fingerprint
+    def stale_result():
+        return dict(query=query, mode="extractive", indexVersion=search.fingerprint,
+                    items=[dict(postingId=pid, related=[], checks=[], status="stale",
+                                reason="index_changed") for pid in posting_ids])
+    if index_version is not None and index_version != snapshot:
+        return stale_result()
+    # Explicit notice reading is distinct from claiming relevance to a goal.
+    # It supplies current source context to main's consultation without a search.
+    if source_only:
+        current, _ = search.refresh()
+        retrieved = [s for pid in posting_ids for s in
+                     [s for s in current if s.posting_id == pid and not s.section_id.startswith("title:")][:2]]
+    else:
+        retrieved = search.evidence(posting_ids, query, focus=focus)
     by_id = {section.id: section for section in retrieved}
     selected = {}
     mode = "extractive"
+    reason = "model_unavailable" if model is None else "no_supported_evidence"
+    if source_only:
+        selected = {pid: ([], [s.id for s in retrieved if s.posting_id == pid]) for pid in posting_ids}
     if retrieved and model is not None:
         schema = {
             "type": "object", "properties": {"items": {"type": "array", "items": {
@@ -46,14 +64,15 @@ def explain(search, model, query, posting_ids, *, include_evidence_ids=False):
                             selected[item["postingId"]] = (relevant, checks)
             mode = "model" if selected else "extractive"
         except (ModelUnavailable, EmbeddingUnavailable, ValueError, OSError):
-            pass
+            reason = "model_unavailable"
     # A posting can be corrected or removed while the generation request is running.
     current, _ = search.refresh()
+    if index_version is not None and search.fingerprint != snapshot:
+        return stale_result()
     valid = {section.id for section in current}
     items = []
     for pid in posting_ids:
-        default = [section.id for section in retrieved if section.posting_id == pid][:2]
-        relevant, checks = selected.get(pid, (default, []))
+        relevant, checks = selected.get(pid, ([], []))
 
         def citations(ids):
             return [{**by_id[key].citation(), **({"evidenceId": key} if include_evidence_ids else {})}
@@ -62,11 +81,13 @@ def explain(search, model, query, posting_ids, *, include_evidence_ids=False):
 
         related = citations(relevant)
         checked = citations(checks)
-        if not related:
-            related = citations(default)
-        if related or checked:
-            items.append(dict(postingId=pid, related=related, checks=checked))
-    return dict(query=query, mode=mode, items=items)
+        stale = any(section.posting_id == pid and section.id not in valid for section in retrieved)
+        status = "stale" if stale else "supported" if related else "insufficient"
+        if stale:
+            related, checked = [], []
+        items.append(dict(postingId=pid, related=related, checks=checked, status=status,
+                          reason="posting_changed" if stale else None if related else reason))
+    return dict(query=query, mode=mode, indexVersion=search.fingerprint, items=items)
 
 
 def analyze(search, model, query, opportunities, facts, explanation):

@@ -304,7 +304,7 @@ class AssistantService:
         if detail and search:
             from ..career.opportunity_rag import analyze, explain, format_explanation
             result = explain(search, None, message, [item.id for item in opportunities],
-                             include_evidence_ids=bool(analysis_question))
+                             include_evidence_ids=bool(analysis_question), source_only=True)
             source_urls = {item.id: item.source_url for item in opportunities}
             grounded = {item["postingId"]: format_explanation({"items": [item]}, omit_urls={source_urls.get(item["postingId"])})
                         for item in result["items"]}

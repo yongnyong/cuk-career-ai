@@ -4,6 +4,19 @@ import sqlite3
 from app.import_jobkorea import deadline_of, is_entry, sync
 
 
+def test_preserved_html_import_keeps_role_preview_separate_from_live_sections():
+    from app.import_jobkorea import build_posting
+    post = dict(title='신입 공고', company='예시', original_url='https://www.jobkorea.co.kr/Recruit/GI_Read/1',
+        career_label='신입', list_tags=[], list_text='~12/15', last_seen_at='2026-11-25T11:00:00+00:00',
+        detail_status='table_review_needed', detail_html='''<table><tr><th>직무</th><th>자격요건</th></tr>
+        <tr><td>생산관리</td><td>보세사 필수</td></tr><tr><td>설비전기</td><td>전기기사 우대</td></tr></table>''')
+    result = build_posting(post, {'jobs': [], 'skills': [], 'departments': []})
+    preview = result['roleExtraction']
+    assert preview['status'] == 'preview'
+    assert len(preview['chunks']) == 2
+    assert all('보세사' not in s['text'] and '전기기사' not in s['text'] for s in result['sections'])
+
+
 def test_entry_labels_and_calendar_rollover():
     for label in ('신입', '경력무관', '신입·경력3년↑'):
         assert is_entry({'career_label': label})

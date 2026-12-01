@@ -5,6 +5,7 @@ import os
 import tempfile
 import io
 import json
+from pathlib import Path
 
 # Configure isolated stores before importing modules that create the default engines.
 for key, name in (("DATABASE_URL", "accounts.db"), ("CAREER_DATABASE_URL", "career.db")):
@@ -38,6 +39,53 @@ def test_exact_credentials_are_not_expanded_to_a_different_qualification(index):
     rows.append(posting("sqld", "SQLD 자격증 우대", "SQLD 자격증 소지자를 우대합니다."))
     ids = [hit["postingId"] for hit in search.search("SQLD", "employment")["hits"]]
     assert ids == ["sqld"]
+
+
+def test_main_scope_and_no_embedding_option_with_qwen(index):
+    search, rows, _ = index
+    rows.append(posting("sqld", "SQLD 자격증 우대", "SQLD 자격증 소지자를 우대합니다."))
+    class NeverEncode:
+        default_retrieval = "semantic"
+        def scores(self, *args, **kwargs):
+            pytest.fail("allow_embeddings=False must not encode")
+    search.embeddings = NeverEncode()
+    result = search.search("SQLD", "employment", allow_embeddings=False, posting_ids={"sqld"})
+    assert result["mode"] == "keyword"
+    assert [h["postingId"] for h in result["hits"]] == ["sqld"]
+    assert search.search("SQLD", "employment", allow_embeddings=False,
+                         posting_ids={"sales"})["hits"] == []
+
+
+def test_explicit_source_reading_is_not_a_recommendation_claim(index, monkeypatch):
+    search, _, _ = index
+    def no_search(*args, **kwargs):
+        pytest.fail("Explicit source reading should not run a new recommendation search")
+    monkeypatch.setattr(search, "search", no_search)
+    result = explain(search, None, "원문 확인", ["evaluation"], source_only=True, include_evidence_ids=True)
+    item = result["items"][0]
+    assert item["related"] == []
+    assert item["checks"] and all(s["evidenceId"] for s in item["checks"])
+
+
+def test_local_cache_index_resumes_and_preserves_gemini_vectors(index, tmp_path):
+    from app.career.qwen_embeddings import QwenEmbeddings
+    search, _, sessions = index
+    class FakeQwen(QwenEmbeddings):
+        def embed(self, texts):
+            return [[1., 0.] for _ in texts]
+        def query(self, text):
+            return [1., 0.]
+    search.embeddings = FakeQwen(tmp_path / "cache.db")
+    sections, _ = search.refresh()
+    with sessions() as db, db.begin():
+        row = db.get(SearchSection, sections[0].id)
+        row.embedding, row.embedding_model, row.embedding_dimensions = [0., 1.], "gemini-test", 2
+    assert search.index_embeddings(2) == len(sections)
+    assert search.index_embeddings(2) == 0
+    with sessions() as db:
+        assert db.get(SearchSection, sections[0].id).embedding_model == "gemini-test"
+    hits = search.search("unseen semantic intent", "employment", retrieval="semantic")["hits"]
+    assert hits and all(h["postingId"] in {"evaluation", "sales"} for h in hits)
 
 
 def posting(pid, title, body, kind="employment", version=1):
@@ -151,6 +199,57 @@ def test_invalid_embedding_configuration_never_uses_old_vectors(index):
     assert search.search("SQL", "employment")["mode"] == "keyword"
 
 
+def test_qwen_default_avoids_lexical_homonym_and_retains_exact_evidence(index):
+    search, rows, _ = index
+    rows.append(posting('restaurant', '홀 서빙', '음식 서빙 업무'))
+    sections, _ = search.refresh()
+    class Local:
+        default_retrieval = 'semantic'
+        def scores(self, ids, query):
+            return {s.id: .7 for s in sections if s.posting_id == 'evaluation'}
+    search.embeddings = Local()
+    result = search.search('모델 서빙', 'employment')
+    assert result['mode'] == 'semantic'
+    assert [h['postingId'] for h in result['hits']] == ['evaluation']
+    assert result['hits'][0]['evidence'][0]['quote'] in str(rows[0])
+
+
+def test_qwen_default_outage_recomputes_keyword_fallback(index):
+    from app.career.embeddings import EmbeddingUnavailable
+    search, _, _ = index
+    class Local:
+        default_retrieval = 'semantic'
+        def scores(self, ids, query):
+            raise EmbeddingUnavailable('offline')
+    search.embeddings = Local()
+    result = search.search('SQL', 'employment')
+    assert result['mode'] == 'keyword_fallback'
+    assert result['hits'][0]['postingId'] == 'evaluation'
+
+
+def test_exact_credential_evidence_precedes_semantic_near_miss(index):
+    search, rows, _ = index
+    rows.append(posting('sqld', '데이터 운영', 'SQLD 자격증 소지자 우대'))
+    sections, _ = search.refresh()
+    class Local:
+        default_retrieval = 'semantic'
+        def scores(self, ids, query):
+            return {s.id: .9 for s in sections if s.posting_id == 'sales'}
+    search.embeddings = Local()
+    result = search.search('SQLD 자격증 우대 데이터 업무', 'employment')
+    assert result['hits'][0]['postingId'] == 'sqld'
+    assert 'SQLD' in result['hits'][0]['evidence'][0]['quote']
+    assert [hit['postingId'] for hit in result['hits']] == ['sqld']
+
+
+def test_explicit_credential_without_original_match_has_no_semantic_substitute(index):
+    search, _, _ = index
+    sections, _ = search.refresh()
+    search.embeddings = SimpleNamespace(default_retrieval='semantic',
+        scores=lambda ids, query: {s.id: .9 for s in sections})
+    assert search.search('SQLD 우대 공고', 'employment')['hits'] == []
+
+
 def test_embedding_outage_retains_keyword_evidence(index):
     from app.career.embeddings import EmbeddingUnavailable
     search, _, _ = index
@@ -194,8 +293,69 @@ def test_rag_model_cannot_invent_quotes_conditions_or_other_posting_evidence(ind
     result = explain(search, SimpleNamespace(generate=generate), "SQL 분석", ["evaluation"])
     assert result["items"]
     assert "SQLD 필수" not in str(result)
-    assert all("SQL 활용 우대" in source["quote"] for source in result["items"][0]["related"])
+    assert result["items"][0]["related"] == []
     assert result["items"][0]["checks"] == []
+
+
+def test_unrelated_multirole_posting_never_becomes_goal_evidence(index):
+    search, rows, _ = index
+    rows.append(posting("multirole", "신입 및 경력 수시채용",
+        "설비 전기: 전기기능사 우대\n생산관리: 공정관리\n해외영업: 어학능력 우대"))
+    assert search.evidence(["multirole"], "심리검사 내담자 상담") == []
+    result = explain(search, None, "심리검사 내담자 상담", ["multirole"])
+    assert not any(item["related"] for item in result["items"])
+
+
+def test_empty_model_selection_must_not_be_replaced_by_default_quotes(index):
+    search, _, _ = index
+    model = SimpleNamespace(generate=lambda *args: {"items": []})
+    result = explain(search, model, "SQL", ["evaluation"])
+    assert not any(item["related"] for item in result["items"])
+
+
+def test_actual_husteel_source_does_not_support_counseling_goal(index):
+    fixture = json.loads((Path(__file__).parent / "fixtures/husteel_explanation.json").read_text(encoding="utf-8"))
+    search, rows, _ = index
+    rows.append(fixture["posting"])
+    result = explain(search, None, fixture["query"], [fixture["posting"]["id"]])
+    assert result["items"][0]["status"] == "insufficient"
+    assert result["items"][0]["related"] == []
+
+
+def test_selected_quote_is_current_owned_source(index):
+    search, _, _ = index
+    def generate(instruction, data, schema):
+        evidence = next(row for row in data["evidence"] if row["basis"] == "source")
+        return {"items": [{"postingId": "evaluation", "relevantEvidenceIds": [evidence["evidenceId"]],
+                           "checkEvidenceIds": []}]}
+    result = explain(search, SimpleNamespace(generate=generate), "SQL", ["evaluation"])
+    item = result["items"][0]
+    assert item["status"] == "supported"
+    assert item["related"][0]["quote"].endswith("SQL 활용 우대.")
+
+
+def test_old_search_index_is_rejected_before_model_call(index):
+    search, rows, _ = index
+    result = search.search("SQL", "employment")
+    rows[0]["versions"][-1]["version"] += 1
+    def generate(*args):
+        pytest.fail("stale request must not spend model calls")
+    response = explain(search, SimpleNamespace(generate=generate), "SQL", ["evaluation"],
+                       index_version=result["indexVersion"])
+    assert response["items"][0]["status"] == "stale"
+    assert response["items"][0]["related"] == []
+
+
+def test_startup_focus_is_forwarded_to_actual_ranking(index):
+    search, _, _ = index
+    calls = []
+    original = search.search
+    def ranked(query, kind, **kwargs):
+        calls.append(kwargs.get("focus"))
+        return original(query, kind, **kwargs)
+    search.search = ranked
+    explain(search, None, "AI", ["prototype"], focus="시제품 제작비")
+    assert calls == ["시제품 제작비"]
 
 
 def test_corrected_posting_during_generation_cannot_return_old_evidence(index):
@@ -207,7 +367,8 @@ def test_corrected_posting_during_generation_cannot_return_old_evidence(index):
         return dict(items=[dict(postingId="evaluation",
             relevantEvidenceIds=[data["evidence"][0]["evidenceId"]], checkEvidenceIds=[])])
     result = explain(search, SimpleNamespace(generate=generate), "SQL", ["evaluation"])
-    assert result["items"] == []
+    assert result["items"][0]["status"] == "stale"
+    assert result["items"][0]["related"] == []
 
 
 def test_duplicate_reposts_do_not_multiply_results(index):

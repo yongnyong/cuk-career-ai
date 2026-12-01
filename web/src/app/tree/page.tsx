@@ -68,7 +68,7 @@ function HubNode({ data }: NodeProps<Node<{ title: string; detail: string }>>) {
   </div>;
 }
 function SectorNode({ data }: NodeProps<Node<{ kind: string; count: number }>>) {
-  return <span className="chip border border-line bg-panel px-2 py-1 text-xs text-ink/80">{data.kind} {data.count}</span>;
+  return <span className="block w-44 rounded-lg border border-line bg-panel px-3 py-2 text-center text-xs leading-relaxed text-ink/80">{data.kind} · {data.count}</span>;
 }
 function AdvantageNode({ data }: NodeProps<Node<Advantage>>) {
   return <div className="w-48 rounded-md border-2 border-gold/70 bg-panel p-2 text-left">
@@ -310,7 +310,7 @@ function TreeView() {
   const trail = useMemo(() => focusPath.filter((id) => tree.some((n) => n.skill === id)), [focusPath, tree]);
   const focus = trail.length ? trail[trail.length - 1] : undefined;
   const weights = useMemo(() => nodeWeights(tree), [tree]);
-  const radial = useMemo(() => layoutRadial(tree, mode), [tree, mode]);
+  const radial = useMemo(() => layoutRadial(tree, mode, { spacing: 180, firstRadius: 180 }), [tree, mode]);
   const focusLayout = useMemo(() => focus ? layoutFocus(tree, focus, s.opportunities, now, p.jobId) : null, [tree, focus, s.opportunities, now, p.jobId]);
   const centered = view === "radial" || !!focusLayout;
   const openFocus = (skill: string) => { setFocusPath((path) => [...path.filter((id) => id !== skill), skill]); setSel(skill); };
@@ -381,7 +381,7 @@ function TreeView() {
       nodes.push({ id: "hub", type: "hub", position: { x: 0, y: 0 }, selectable: false, data: { title: jobById(p.jobId)?.name ?? "목표 직무", detail: mode === "startup" ? "창업 준비" : "목표 직무" } });
       nodes.push(...radial.sectors.map((sector) => {
         const angle = (sector.start + sector.end) / 2;
-        return { id: `sector-${sector.kind}`, type: "sector", position: { x: Math.cos(angle) * (radial.outer + 100) * RADIAL_RX, y: Math.sin(angle) * (radial.outer + 100) * RADIAL_RY }, selectable: false, data: { kind: sector.kind, count: sector.count } };
+        return { id: `sector-${sector.kind}`, type: "sector", position: { x: Math.cos(angle) * (radial.outer + 160) * RADIAL_RX, y: Math.sin(angle) * (radial.outer + 160) * RADIAL_RY }, selectable: false, data: { kind: sector.kind, count: sector.count } };
       }));
     } else {
       nodes.push(...layout.bands.map(band => ({ id: `stage-${band.depth}`, type: "stage", position: { x: "x" in band ? band.x as number : 0, y: band.y }, selectable: false, data: { ...(mode === "employment" && "title" in band ? { title: band.title, detail: "목표에 맞는 항목을 선택해 준비하세요." } : progressionStage(band.depth, mode)), width: band.width, count: band.skills.length } })));
@@ -403,7 +403,12 @@ function TreeView() {
       kept.push(...focusLayout.advantages.map((a) => ({ id: `adv-${a.id}`, source: focusLayout.center, target: `adv-${a.id}`, style: { stroke: "#f5c451", strokeWidth: 1.5, strokeDasharray: "5 4" } })));
     }
     for (const edge of kept) {
-      if (centered) edge.type = "straight";
+      if (centered) {
+        edge.type = "straight";
+        // Repeated labels at edge midpoints pile up around language/portfolio hubs.
+        // The node details explain the choice; keep the relationships as lines.
+        edge.label = undefined;
+      }
       else edge.markerEnd = { type: MarkerType.ArrowClosed, color: "#7c6cff" };
       edge.style = { ...edge.style, opacity: sel ? (edge.source === sel || edge.target === sel ? 1 : 0.12) : 0.4 };
     }
@@ -430,7 +435,7 @@ function TreeView() {
           </Link>
         )}
       </StatusWindow>
-      {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.application?.project_id ?? s.startupPlan?.idea ?? "new"}`} />}
+      {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.project_id ?? "new"}`} />}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className={`relative flex ${view !== "steps" || focusLayout ? "h-[760px]" : "h-auto"} min-w-0 flex-col overflow-hidden rounded-lg border-2 border-edge bg-panel`}>

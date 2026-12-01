@@ -4,6 +4,8 @@ sqlalchemy==2.0.36
 psycopg[binary]==3.2.3
 argon2-cffi==23.1.0
 defusedxml==0.7.1
+beautifulsoup4>=4.12,<5
+requests>=2.32,<3
 # 창업 공고 첨부 PDF 읽기, 개인 진로 비서의 PDF 양식 읽기
 pypdf==7.1.1
 # 개인 진로 비서(app/assistant)

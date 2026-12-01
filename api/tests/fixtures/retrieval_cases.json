@@ -1,0 +1,557 @@
+[
+  {
+    "id": "ai-01",
+    "group": "ai",
+    "topic": "모델개발",
+    "query": "머신러닝 모델 학습과 성능 평가를 담당하는 신입 개발자",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "experience": "entry_level",
+      "education": "undergraduate_expected"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 15,
+      "unjudgeable": 7,
+      "excluded": 2
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-02",
+    "group": "ai",
+    "topic": "데이터분석",
+    "query": "SQL로 데이터를 추출하고 분석하는 데이터 분석가",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 14,
+      "unjudgeable": 2,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-03",
+    "group": "ai",
+    "topic": "평가",
+    "query": "LLM 답변 품질과 AI 에이전트 평가 인턴",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 4,
+      "unjudgeable": 5,
+      "excluded": 3
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-04",
+    "group": "ai",
+    "topic": "검색",
+    "query": "문서 검색과 RAG 시스템 개발",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 17,
+      "unjudgeable": 5,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-05",
+    "group": "ai",
+    "topic": "비전",
+    "query": "이미지 인식과 객체 탐지 머신비전 개발",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 14,
+      "unjudgeable": 4,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-06",
+    "group": "ai",
+    "topic": "추천",
+    "query": "개인화 추천 모델과 추천 시스템 개발",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 7,
+      "excluded": 1
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-07",
+    "group": "ai",
+    "topic": "배포",
+    "query": "모델 서빙과 MLOps 운영",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 16,
+      "unjudgeable": 4,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-08",
+    "group": "ai",
+    "topic": "자격증",
+    "query": "SQLD 자격증 소지자 우대 데이터 직무",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 18,
+      "unjudgeable": 4,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-09",
+    "group": "ai",
+    "topic": "조건",
+    "query": "경력 없는 학부 졸업예정자가 지원할 수 있는 AI 연구 개발",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "experience": "entry_level",
+      "education": "undergraduate_expected"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 17,
+      "unjudgeable": 5,
+      "excluded": 1
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "ai-10",
+    "group": "ai",
+    "topic": "무관",
+    "query": "심해 잠수 용접사 자격을 요구하는 수중 작업",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed",
+    "review_counts": {
+      "graded": 21,
+      "unjudgeable": 0,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-01",
+    "group": "psych",
+    "topic": "상담",
+    "query": "내담자의 심리 상담을 진행하는 상담사",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 8,
+      "unjudgeable": 8,
+      "excluded": 3
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-02",
+    "group": "psych",
+    "topic": "검사",
+    "query": "심리검사 실시와 해석 업무",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 5,
+      "excluded": 2
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-03",
+    "group": "psych",
+    "topic": "연애",
+    "query": "연애 관계 문제에 대한 심리 상담",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 2,
+      "excluded": 2
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-04",
+    "group": "psych",
+    "topic": "연구",
+    "query": "설문조사 자료 분석 심리 연구 보조",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 6,
+      "excluded": 2
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-05",
+    "group": "psych",
+    "topic": "청소년",
+    "query": "청소년 상담사 자격증을 우대하는 상담 업무",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 8,
+      "excluded": 4
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-06",
+    "group": "psych",
+    "topic": "UX",
+    "query": "사용자 인터뷰와 UX 리서치",
+    "kind": "employment",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 4,
+      "excluded": 1
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-07",
+    "group": "psych",
+    "topic": "임상",
+    "query": "임상심리사 자격증을 요구하는 심리 평가",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 6,
+      "excluded": 2
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-08",
+    "group": "psych",
+    "topic": "학교",
+    "query": "학교에서 학생 심리상담 지원",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 9,
+      "unjudgeable": 2,
+      "excluded": 4
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-09",
+    "group": "psych",
+    "topic": "신입",
+    "query": "상담 경력이 없는 신입이 지원할 수 있는 상담 직무",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "experience": "entry_level",
+      "education": "undergraduate_expected"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 15,
+      "unjudgeable": 8,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "psych-10",
+    "group": "psych",
+    "topic": "무관",
+    "query": "항공기 엔진 정비 면허가 필요한 정비 작업",
+    "kind": "employment",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed",
+    "review_counts": {
+      "graded": 23,
+      "unjudgeable": 0,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-01",
+    "group": "startup",
+    "topic": "시제품",
+    "query": "시제품 제작비 지원 제조 창업",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 1,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-02",
+    "group": "startup",
+    "topic": "사업화",
+    "query": "예비창업자 사업화 자금 지원",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "stage": "pre_startup"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 14,
+      "unjudgeable": 1,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-03",
+    "group": "startup",
+    "topic": "공간",
+    "query": "창업팀 입주 사무실 공간 제공",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 13,
+      "unjudgeable": 1,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-04",
+    "group": "startup",
+    "topic": "경진",
+    "query": "대학생 창업 아이디어 경진대회",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 3,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-05",
+    "group": "startup",
+    "topic": "멘토링",
+    "query": "초기 창업팀 전문가 멘토링",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 0,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-06",
+    "group": "startup",
+    "topic": "투자",
+    "query": "투자 유치 IR 발표 지원",
+    "kind": "startup",
+    "split": "dev",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 14,
+      "unjudgeable": 2,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-07",
+    "group": "startup",
+    "topic": "해외",
+    "query": "해외 시장 진출 지원",
+    "kind": "startup",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 12,
+      "unjudgeable": 3,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-08",
+    "group": "startup",
+    "topic": "여성",
+    "query": "여성 창업자 대상 지원사업",
+    "kind": "startup",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "founder_gender": "female"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 3,
+      "unjudgeable": 13,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-09",
+    "group": "startup",
+    "topic": "지역",
+    "query": "경기도 소재 기업만 지원할 수 있는 사업",
+    "kind": "startup",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {
+      "region": "경기도"
+    },
+    "judgment_status": "reviewed_with_source_gaps",
+    "review_counts": {
+      "graded": 10,
+      "unjudgeable": 7,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  },
+  {
+    "id": "startup-10",
+    "group": "startup",
+    "topic": "무관",
+    "query": "창업과 무관한 개인 자동차 운전면허 갱신",
+    "kind": "startup",
+    "split": "validation",
+    "as_of": "2026-11-30",
+    "intent": "preparation",
+    "constraints": {},
+    "judgment_status": "reviewed",
+    "review_counts": {
+      "graded": 7,
+      "unjudgeable": 0,
+      "excluded": 0
+    },
+    "rubric": "stored_excerpt_support_v1"
+  }
+]

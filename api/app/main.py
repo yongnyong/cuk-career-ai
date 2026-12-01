@@ -12,6 +12,8 @@ import os
 import re
 import secrets
 import time
+from contextlib import asynccontextmanager
+import asyncio
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
@@ -76,7 +78,19 @@ class Setting(Base):
 
 Base.metadata.create_all(engine)
 migrate_legacy_postings(DATABASE_URL)
-app = FastAPI(title="CUK Career AI API")
+@asynccontextmanager
+async def lifespan(application):
+    from .career.search_startup import prepare_search
+    application.state.search_readiness = await asyncio.to_thread(prepare_search, assistant_service.data.search)
+    yield
+
+
+app = FastAPI(title="CUK Career AI API", lifespan=lifespan)
+
+
+@app.get("/ready")
+def readiness():
+    return getattr(app.state, "search_readiness", {"status": "starting"})
 
 
 def get_db():

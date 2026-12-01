@@ -9,7 +9,10 @@ from urllib.request import Request, urlopen
 
 
 class EmbeddingUnavailable(Exception):
-    pass
+    def __init__(self, message, *, status=None, retry_after=None, quotas=None):
+        super().__init__(message)
+        self.status, self.retry_after = status, retry_after
+        self.quotas = quotas or []
 
 
 def normalize(values, dimensions):
@@ -52,7 +55,26 @@ class GeminiEmbeddings:
             if len(embeddings) != len(texts):
                 raise EmbeddingUnavailable("임베딩 응답 개수가 달라요.")
             return [normalize(item["values"], self.dimensions) for item in embeddings]
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError):
+        except HTTPError as error:
+            retry_after = error.headers.get("Retry-After", "") if error.headers else ""
+            delay = float(retry_after) if retry_after.isdigit() else 0
+            quotas = []
+            try:
+                payload = json.loads(error.read(32768))
+                for detail in payload.get("error", {}).get("details", []):
+                    if detail.get("@type", "").endswith("RetryInfo"):
+                        value = detail.get("retryDelay", "")
+                        if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?s", value):
+                            delay = max(delay, float(value[:-1]))
+                    if detail.get("@type", "").endswith("QuotaFailure"):
+                        for item in detail.get("violations", []):
+                            # Only known quota metadata, never free-text errors or credentials.
+                            quotas.append({k: item[k] for k in ("quotaMetric", "quotaId", "quotaValue") if k in item})
+            except (ValueError, TypeError, AttributeError, OSError):
+                pass
+            raise EmbeddingUnavailable("임베딩 API 요청이 실패했어요.", status=error.code,
+                retry_after=delay or None, quotas=quotas) from None
+        except (URLError, TimeoutError, OSError, ValueError, KeyError, TypeError):
             raise EmbeddingUnavailable("임베딩 서비스를 사용할 수 없어요.") from None
 
     @lru_cache(maxsize=128)
@@ -61,6 +83,11 @@ class GeminiEmbeddings:
 
 
 def configured_embeddings():
+    if os.environ.get("CAREER_EMBEDDING_PROVIDER") == "keyword":
+        return None
+    if os.environ.get("CAREER_EMBEDDING_PROVIDER") == "qwen":
+        from .qwen_embeddings import QwenEmbeddings
+        return QwenEmbeddings()
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None

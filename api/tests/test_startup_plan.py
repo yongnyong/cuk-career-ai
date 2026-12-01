@@ -51,10 +51,10 @@ def test_product_types_and_missing_inputs_change_real_deliverables():
     assert any(n.active and n.action == "demo" and missing.nodes[0].id in n.reuse for n in missing.nodes)
     interview = update_plan(StartupPlan(), dict(idea="재고 예측 소프트웨어",
         customer="서점주", goal="고객 인터뷰"))
-    assert interview.nodes[0].output == "interview_guide"
+    assert interview.nodes[0].output == "customer_findings"
     interview.nodes[0].completed = True
     launch = update_plan(interview, dict(goal="출시"))
-    assert interview.nodes[0].id not in launch.nodes[0].reuse
+    assert interview.nodes[0].id in launch.nodes[0].reuse
 
 
 def test_reuse_requires_matching_result_and_same_project():
