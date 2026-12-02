@@ -18,6 +18,7 @@ import type { RecommendedQuest, TreeSignal } from "@/lib/types";
 import { formatScore, jobById, meetsTarget, scaleOf, skillById } from "@/lib/data/catalog";
 import { AskNodeButton, useAssistantAsk, useAssistantNode } from "@/components/Assistant";
 import { NextMoves } from "@/components/NextMoves";
+import { LandingTree } from "@/components/LandingTree";
 import { StampBurst } from "@/components/StampBurst";
 import { coachQuestion, nextMoves } from "@/lib/nextMoves";
 import { StepsRoadmap } from "@/components/StepsRoadmap";
@@ -447,6 +448,14 @@ function TreeView() {
       </StatusWindow>
       {mode === "startup" && <StartupGeneration key={p.pseudoId} />}
       {mode === "startup" && <StartupApplication key={`${p.pseudoId}-${s.startupPlan?.project_id ?? "new"}`} />}
+      {mode === "employment" && tree.length > 0 && (
+        <section aria-label="나의 전체 트리">
+          <h2 className="text-lg font-bold">나의 전체 트리{moves.length > 0 && <span className="ml-2 text-xs font-semibold text-gold">빛나는 노드가 추천 · 숫자는 우선순위</span>}</h2>
+          <div className="window mx-auto mt-3 max-w-2xl overflow-hidden">
+            <LandingTree tree={tree} goal={jobById(p.jobId)?.name ?? "목표 직무"} owner="나" ranks={moveIds} />
+          </div>
+        </section>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div className={`relative flex ${view !== "steps" || focusLayout ? "h-[760px]" : "h-auto"} min-w-0 flex-col overflow-hidden rounded-lg border-2 border-edge bg-panel`}>
