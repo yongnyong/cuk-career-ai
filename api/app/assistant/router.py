@@ -240,8 +240,12 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
 
     @router.get("/startup-application/template")
     def download_startup_template(user_id: str = Depends(owner)):
-        from .startup_application_export import TEMPLATE
-        return Response(TEMPLATE.read_bytes(), media_type="application/x-hwp",
+        from .startup_application_export import HwpExportUnavailable, template_bytes
+        try:
+            contents = template_bytes()
+        except HwpExportUnavailable as error:
+            raise HTTPException(503, str(error)) from None
+        return Response(contents, media_type="application/x-hwp",
                         headers={"Content-Disposition": 'attachment; filename="cuk-global-2026-template.hwp"',
                                  "Cache-Control": "no-store"})
 
