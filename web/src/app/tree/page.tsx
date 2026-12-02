@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Background, Controls, Handle, MarkerType, Position, ReactFlow, type Edge, type Node, type NodeProps, type ReactFlowInstance } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { AudioWaveform, Award, Check, ChevronRight, KeyRound, Network, Pencil, Plus, Printer, Rows3, Swords, Trash2, X, ZoomIn } from "lucide-react";
+import { Award, Check, ChevronRight, KeyRound, Network, Pencil, Plus, Printer, Rows3, Swords, Trash2, X, ZoomIn } from "lucide-react";
 import { RequireProfile } from "@/components/RequireProfile";
 import { OppCard } from "@/components/OppCard";
 import { ProofField } from "@/components/ProofField";
@@ -21,7 +21,6 @@ import { NextMoves } from "@/components/NextMoves";
 import { StampBurst } from "@/components/StampBurst";
 import { coachQuestion, nextMoves } from "@/lib/nextMoves";
 import { StepsRoadmap } from "@/components/StepsRoadmap";
-import { SkillWave } from "@/components/SkillWave";
 import { questProgress } from "@/lib/quest";
 import { questOutcome, recommendedTitle } from "@/lib/questOutcome";
 import { careerInterestOf } from "@/lib/interest";
@@ -30,7 +29,7 @@ import { GrowthReplayButton } from "@/components/GrowthReplay";
 import { MyNodeForm } from "@/components/MyNodeForm";
 import { nodeIdeas, removeNode } from "@/lib/customTree";
 import type { CustomNode } from "@/lib/types";
-import { currentSemester, descendantRings, layoutFocus, layoutRadial, nodeWeights, overviewTree, RADIAL_RX, RADIAL_RY, stageParents, type Advantage, type WeightTier } from "@/lib/treeRadial";
+import { descendantRings, layoutFocus, layoutRadial, nodeWeights, overviewTree, RADIAL_RX, RADIAL_RY, stageParents, type Advantage, type WeightTier } from "@/lib/treeRadial";
 
 type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean; recommended: boolean; weight: WeightTier; radial: boolean; compact: boolean; more: number };
 // 방사형에서는 간선을 노드 중심끼리 직선으로 잇는다
@@ -303,7 +302,7 @@ function TreeView() {
     return () => observer.disconnect();
   }, []);
   const layout = useMemo(() => mode === "employment" ? layoutEmployment(tree) : layoutProgression(tree, columns), [tree, columns, mode]);
-  const [view, setView] = useState<"wave" | "radial" | "steps">("wave");
+  const [view, setView] = useState<"radial" | "steps">("radial");
   // 자세히 보기로 들어간 노드들. 마지막이 지금 가운데에 있는 노드
   const [focusPath, setFocusPath] = useState<string[]>([]);
   const trail = useMemo(() => focusPath.filter((id) => tree.some((n) => n.skill === id)), [focusPath, tree]);
@@ -473,12 +472,11 @@ function TreeView() {
             </> : <>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex overflow-hidden rounded-md border border-line text-xs" role="group" aria-label="트리 보기 방식">
-                  <button className={`flex items-center gap-1 px-2 py-1 ${view === "wave" ? "bg-go text-white" : ""}`} aria-pressed={view === "wave"} onClick={() => setView("wave")}><AudioWaveform size={12} /> 파형</button>
                   <button className={`flex items-center gap-1 px-2 py-1 ${view === "radial" ? "bg-go text-white" : ""}`} aria-pressed={view === "radial"} onClick={() => setView("radial")}><Network size={12} /> 방사형</button>
                   <button className={`flex items-center gap-1 px-2 py-1 ${view === "steps" ? "bg-go text-white" : ""}`} aria-pressed={view === "steps"} onClick={() => setView("steps")}><Rows3 size={12} /> 단계별</button>
                 </div>
                 <p className="text-xs text-ink/70">
-                  {view === "wave" ? mode === "startup" ? "시계방향으로 공통 역량부터 출시·지원까지 · 막대 길이는 중요도" : "12시 1학년부터 시계방향으로 졸업까지 · 막대 길이는 중요도" : view === "radial" ? "가운데에서 바깥으로 기초 → 심화 · 방향은 분류" : mode === "startup" ? "준비 단계별로 필요한 항목을 선택하세요." : "분야별로 준비할 항목을 선택하고, 완성한 작업물을 포트폴리오로 모아요."}
+                  {view === "radial" ? "가운데에서 바깥으로 기초 → 심화 · 방향은 분류" : mode === "startup" ? "준비 단계별로 필요한 항목을 선택하세요." : "분야별로 준비할 항목을 선택하고, 완성한 작업물을 포트폴리오로 모아요."}
                   {view !== "steps" && <>{mode === "startup" && " · 점선은 권장 흐름"} · <span className="text-gold">큰 노드(★ 핵심)부터 찍으면 돼요</span></>}
                 </p>
               </div>
@@ -492,17 +490,7 @@ function TreeView() {
             <MyNodeForm tree={tree} mine={myNodes} ideas={ideas} onSave={saveEdited} onCancel={() => setEditing(null)} />
           </div>}
           <div ref={canvas} className="min-h-0 flex-1">
-            {tree.length === 0 ? <p className="p-5 text-sm text-ink/70">이 직무에 연결된 자격이나 작업물 퀘스트를 준비 중이에요.</p> : view === "steps" && !focusLayout ? <StepsRoadmap tree={tree} mode={mode} selected={sel} recommended={questSkill} onPick={setSel} /> : view === "wave" && !focusLayout ? <SkillWave
-              key={mode}
-              tree={tree}
-              weights={weights}
-              current={mode === "startup" ? 0 : currentSemester(p.grade, now)}
-              mode={mode}
-              title={jobById(p.jobId)?.name ?? "목표 직무"}
-              subtitle={mode === "startup" ? "창업 준비" : "목표 직무"}
-              recommended={questSkill}
-              onPick={openFocus}
-            /> : <ReactFlow
+            {tree.length === 0 ? <p className="p-5 text-sm text-ink/70">이 직무에 연결된 자격이나 작업물 퀘스트를 준비 중이에요.</p> : view === "steps" && !focusLayout ? <StepsRoadmap tree={tree} mode={mode} selected={sel} recommended={questSkill} onPick={setSel} /> : <ReactFlow
               key={mode + columns + view + (focus ?? "") + nodes.map((node) => node.id).sort().join("|")}
               nodes={nodes}
               edges={edges}

@@ -29,8 +29,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     const error = signup ? await s.signup(loginId, pw, interest as CareerInterest) : await s.login(loginId, pw);
     setBusy(false);
     if (error) return setErr(error);
-    // 가입 직후에는 기본 정보 입력으로, 로그인은 스킬트리로(프로필이 없으면 가드가 온보딩으로 보낸다)
-    router.push(signup ? "/onboarding" : "/tree");
+    // 가입 직후에는 기본 정보 입력으로, 로그인은 홈으로(프로필이 없으면 가드가 온보딩으로 보낸다)
+    router.push(signup ? "/onboarding" : "/");
   };
 
   return (
@@ -119,7 +119,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                 const error = await s.loginDemo(x.id, x.profile);
                 setBusy(false);
                 if (error) return setErr(error);
-                router.push("/tree");
+                router.push("/");
               }}
             >
               {x.label} <span className="text-xs text-slate-400">{x.desc}</span>
