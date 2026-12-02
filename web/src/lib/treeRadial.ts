@@ -132,11 +132,14 @@ export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", op
   return { positions, rings, sectors, outer: rings[rings.length - 1]?.r ?? R_FIRST };
 }
 
-/** 전체 보기에 내놓는 준비 단계 수(안쪽 고리부터). 그 밖의 노드는 노드를 눌러 들어가서 본다 */
+/**
+ * 전체 보기에 내놓는 준비 단계 수(안쪽 고리부터). 그 밖의 노드는 노드를 눌러 들어가서 본다.
+ * 어학 시험처럼 묶음에 든 노드는 접어 두고(묶음 노드를 누르면 나온다), 포트폴리오 완성 노드는 단계와 상관없이 내놓는다
+ */
 export const OVERVIEW_STAGES = 2;
 export function overviewTree(tree: TreeNode[]): TreeNode[] {
   const stages = [...new Set(tree.map((node) => ringOf(node.depth)))].sort((a, b) => a - b).slice(0, OVERVIEW_STAGES);
-  return tree.filter((node) => stages.includes(ringOf(node.depth)));
+  return tree.filter((node) => !node.groupParent && (stages.includes(ringOf(node.depth)) || !!node.portfolioSources));
 }
 
 /**
@@ -178,8 +181,10 @@ export function descendantRings(tree: TreeNode[], skill: string, maxRings = 2, p
   const seen = new Set([skill]);
   const rings: TreeNode[][] = [];
   let frontier = [skill];
+  // 포트폴리오 완성 노드는 모을 작업물(프로젝트)을 첫 고리에 보여 준다
+  const sources = tree.find((node) => node.skill === skill)?.portfolioSources ?? [];
   while (frontier.length && rings.length < maxRings) {
-    const next = tree.filter((node) => !seen.has(node.skill) && (parents ? frontier.includes(parents.get(node.skill) ?? "") : parentsOf(node).some((parent) => frontier.includes(parent))));
+    const next = tree.filter((node) => !seen.has(node.skill) && ((!rings.length && sources.includes(node.skill)) || (parents ? frontier.includes(parents.get(node.skill) ?? "") : parentsOf(node).some((parent) => frontier.includes(parent)))));
     next.forEach((node) => seen.add(node.skill));
     if (next.length) rings.push(next);
     frontier = next.map((node) => node.skill);

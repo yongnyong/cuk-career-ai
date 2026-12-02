@@ -125,7 +125,10 @@ test('overview shows two stages and every other node is reached by drilling into
     const tree = buildCareerPath(persona.profile, data.opportunities, now, [], data).tree;
     if (!tree.length) continue;
     const overview = overviewTree(tree);
-    assert(new Set(overview.map(n => ringOf(n.depth))).size <= 2, persona.id);
+    // 포트폴리오 완성 노드는 단계와 상관없이 전체 보기에 나오고, 묶음(어학)에 든 노드는 접혀 있다
+    assert(new Set(overview.filter(n => !n.portfolioSources).map(n => ringOf(n.depth))).size <= 2, persona.id);
+    assert(overview.every(n => !n.groupParent), persona.id);
+    assert.deepEqual(overview.filter(n => n.portfolioSources).map(n => n.skill), tree.filter(n => n.portfolioSources).map(n => n.skill), persona.id);
     const parents = stageParents(tree);
     const stage = new Map(tree.map(n => [n.skill, ringOf(n.depth)]));
     // 부모는 항상 더 안쪽 단계이고, 가장 안쪽 단계만 부모가 없다
