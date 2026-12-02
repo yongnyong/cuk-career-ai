@@ -7,7 +7,7 @@ import { spacePreview } from "@/lib/landingTreeLayout";
 // Node and browser trig implementations may differ at the last decimal place.
 const coordinate = (value: number) => Number(value.toFixed(3));
 
-export function LandingTree({ tree, goal, owner = "민지" }: { tree: TreeNode[]; goal: string; owner?: string }) {
+export function LandingTree({ tree, goal, owner = "민지", ranks }: { tree: TreeNode[]; goal: string; owner?: string; ranks?: Map<string, number> }) {
   const [selected, setSelected] = useState<string | null>(null);
   const graph = useMemo(() => {
     const layout = layoutRadial(tree);
@@ -63,13 +63,15 @@ export function LandingTree({ tree, goal, owner = "민지" }: { tree: TreeNode[]
         onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelected(p.node.skill); } }}>
         <title>{p.node.name}</title>
         <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
+        {ranks?.has(p.node.skill) && <circle className="recommend-halo" cx={p.x} cy={p.y} r={p.tier * 2 + 9} fill="#f5c451" />}
         <circle cx={p.x} cy={p.y} r={p.tier * 2 + 3}
           fill={p.node.state !== "none" ? '#2fd39a' : '#171a35'}
-          stroke={selected === p.node.skill ? '#f5c451' : p.node.state !== "none" ? '#2fd39a' : '#8d80ff'} strokeWidth={selected === p.node.skill ? 3 : 1.5} />
+          stroke={selected === p.node.skill || ranks?.has(p.node.skill) ? '#f5c451' : p.node.state !== "none" ? '#2fd39a' : '#8d80ff'} strokeWidth={selected === p.node.skill ? 3 : ranks?.has(p.node.skill) ? 2.5 : 1.5} />
+        {ranks?.has(p.node.skill) && <text x={p.x} y={p.y - p.tier * 2 - 9} textAnchor="middle" fill="#f5c451" fontSize="12" fontWeight="700">추천 {ranks.get(p.node.skill)}</text>}
       </g>)}
     </svg>
     <div className="min-h-16 border-t border-line px-4 py-3 text-sm" aria-live="polite">
-      {chosen ? <><strong>{chosen.name}</strong><span className="ml-2 text-xs text-ink/60">{chosen.state === 'none' ? '준비 전' : '완료'}</span></>
+      {chosen ? <><strong>{chosen.name}</strong><span className="ml-2 text-xs text-ink/60">{chosen.state === 'none' ? '준비 전' : '완료'}</span>{ranks?.has(chosen.skill) && <span className="ml-2 text-xs font-bold text-gold">추천 {ranks.get(chosen.skill)}순위</span>}</>
         : <span className="text-xs text-ink/60">노드를 가리키거나 누르면 이름을 확인할 수 있어요.</span>}
     </div>
   </div>;

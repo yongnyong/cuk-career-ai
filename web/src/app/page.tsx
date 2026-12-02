@@ -10,6 +10,9 @@ import { DEPARTMENTS } from "@/lib/data/departments";
 import { PERSONAS } from "@/lib/data/personas";
 import { jobById } from "@/lib/data/catalog";
 import { recommendedTitle } from "@/lib/questOutcome";
+import { nextMoves } from "@/lib/nextMoves";
+import { careerInterestOf } from "@/lib/interest";
+import { unifiedTree } from "@/lib/treeProgression";
 import { questProgress } from "@/lib/quest";
 import { StatusWindow } from "@/components/quest-ui";
 import { LandingTree } from "@/components/LandingTree";
@@ -101,6 +104,10 @@ function Today() {
   const urgent = [...recs].sort((a, b) => dday(a.opp, now) - dday(b.opp, now)).slice(0, 3);
   const { recommendedQuest: next, treeProgress, tree } = s.careerPath!;
   const nextNode = next && tree.find(n => n.skill === next.skillId);
+  // 스킬트리 화면의 ‘지금 찍으면 좋은 노드’와 같은 규칙으로 추천 순위를 매긴다
+  const mode = careerInterestOf(p);
+  const moves = useMemo(() => nextMoves(unifiedTree(tree, mode, next?.skillId), { recommended: next?.skillId }), [tree, mode, next?.skillId]);
+  const ranks = useMemo(() => new Map(moves.map((move, index) => [move.skill, index + 1])), [moves]);
   const quests = s.followed
     .map((id) => s.opportunities.find((o) => o.id === id))
     .filter((o) => o !== undefined && dday(o, now) >= 0)
@@ -136,11 +143,11 @@ function Today() {
 
       <section aria-label="내 스킬트리">
         <div className="flex items-baseline justify-between border-b-2 border-edge pb-2">
-          <h2 className="text-lg font-bold">내 스킬트리</h2>
+          <h2 className="text-lg font-bold">내 스킬트리{moves.length > 0 && <span className="ml-2 text-xs font-semibold text-gold">빛나는 노드가 추천 · 숫자는 우선순위</span>}</h2>
           <Link href="/tree" className="text-sm font-semibold underline">크게 보기</Link>
         </div>
         <div className="window mx-auto mt-4 max-w-2xl overflow-hidden">
-          <LandingTree tree={tree} goal={jobById(p.jobId)?.name ?? "목표 직무"} owner="나" />
+          <LandingTree tree={tree} goal={jobById(p.jobId)?.name ?? "목표 직무"} owner="나" ranks={ranks} />
         </div>
       </section>
 

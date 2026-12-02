@@ -31,7 +31,7 @@ import { nodeIdeas, removeNode } from "@/lib/customTree";
 import type { CustomNode } from "@/lib/types";
 import { descendantRings, layoutFocus, layoutRadial, nodeWeights, overviewTree, RADIAL_RX, RADIAL_RY, stageParents, type Advantage, type WeightTier } from "@/lib/treeRadial";
 
-type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean; recommended: boolean; weight: WeightTier; radial: boolean; compact: boolean; more: number };
+type SkillNodeData = { node: TreeNode; isNew: boolean; now: Date; proof: boolean; recommended: boolean; rank?: number; weight: WeightTier; radial: boolean; compact: boolean; more: number };
 // 방사형에서는 간선을 노드 중심끼리 직선으로 잇는다
 const CENTER_HANDLE = { top: "50%", left: "50%", opacity: 0 };
 
@@ -43,7 +43,7 @@ function SkillNode({ data }: NodeProps<Node<SkillNodeData>>) {
   return (
     <>
       <Handle type="target" position={Position.Top} className="!border-0 !bg-edge" style={handle} />
-      <NodeBox node={data.node} isNew={data.isNew} now={data.now} proof={data.proof} recommended={data.recommended} weight={data.weight} compact={data.compact} more={data.more} />
+      <NodeBox node={data.node} isNew={data.isNew} now={data.now} proof={data.proof} recommended={data.recommended} rank={data.rank} weight={data.weight} compact={data.compact} more={data.more} />
       <Handle type="source" position={Position.Bottom} className="!border-0 !bg-edge" style={handle} />
     </>
   );
@@ -342,7 +342,7 @@ function TreeView() {
   };
   const [burst, setBurst] = useState<{ id: number; name: string } | null>(null);
   const moves = useMemo(() => nextMoves(tree, { lastDone, recommended: questSkill }), [tree, lastDone, questSkill]);
-  const moveIds = useMemo(() => new Set(moves.map((move) => move.skill)), [moves]);
+  const moveIds = useMemo(() => new Map(moves.map((move, index) => [move.skill, index + 1])), [moves]);
   const coach = useAssistantAsk();
   const coached = useRef<string | null>(null);
   useEffect(() => {
@@ -372,7 +372,7 @@ function TreeView() {
         id: n.skill,
         type: "skill",
         position: positionOf(n.skill)!,
-        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill || moveIds.has(n.skill), weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: centered,
+        data: { node: n, isNew: n.opportunities.some((o) => newSet.has(o.id)), now, proof: !!proofs[n.skill], recommended: n.skill === questSkill || moveIds.has(n.skill), rank: moveIds.get(n.skill), weight: weights.get(n.skill)?.tier ?? 2, radial: centered, compact: centered,
           more: centered && n.skill !== focus ? descendantRings(tree, n.skill, 2, parents).flat().filter((child) => !positionOf(child.skill)).length : 0 },
       };
     });

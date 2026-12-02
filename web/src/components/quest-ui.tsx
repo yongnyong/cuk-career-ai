@@ -35,8 +35,8 @@ const KIND_ART: Record<string, { icon: typeof Star; tint: string; ink: string }>
   경험: { icon: Briefcase, tint: "#ffdfc0", ink: "#b65c0c" },
 };
 
-export function NodeBox({ node, isNew, now, proof, recommended, weight, compact, more }: {
-  node: TreeNode; isNew?: boolean; now: Date; proof?: boolean; recommended?: boolean; weight?: 1 | 2 | 3; compact?: boolean; more?: number;
+export function NodeBox({ node, isNew, now, proof, recommended, rank, weight, compact, more }: {
+  node: TreeNode; isNew?: boolean; now: Date; proof?: boolean; recommended?: boolean; rank?: number; weight?: 1 | 2 | 3; compact?: boolean; more?: number;
 }) {
   const st = STATUS[nodeStatus(node)];
   const outcome = questOutcome(node);
@@ -53,7 +53,7 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact,
     const glow = status === "done" ? "0 0 14px rgb(47 211 154 / 0.55)" : status === "go" ? "0 0 14px rgb(70 166 255 / 0.6)" : "none";
     return (
       <div title={`${title} · 중요도 ${stars}/3${node.credentialPriority ? ` · ${node.credentialPriority.label}` : ""}`} style={{ width: COMPACT_CARD.w, height: COMPACT_CARD.h, boxShadow: glow }}
-        className={`retro-frame relative ${status === "lock" ? "grayscale" : ""} ${recommended ? "outline outline-2 outline-offset-2 outline-go" : ""} ${isNew ? "unlock" : ""}`}>
+        className={`retro-frame relative ${status === "lock" ? "grayscale" : ""} ${recommended ? "recommend-glow outline outline-2 outline-offset-2 outline-gold" : ""} ${isNew ? "unlock" : ""}`}>
         {/* 레트로 게임 패널: 어두운 외곽선, 분류 색 굵은 테, 크림색 종이 패널 */}
         <div className="retro-frame-color h-full" style={{ background: art.ink }}>
           <div className="paper-card flex h-full flex-col rounded-[4px] p-1.5 text-left text-[#241c2e]" style={{ background: `linear-gradient(165deg, #fbf6e6 0%, ${art.tint} 100%)` }}>
@@ -81,12 +81,12 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact,
             </span>
           </div>
         </div>
-        {recommended && <span className="absolute -top-2 right-2 rounded bg-go px-1 text-[9px] font-bold leading-4 text-white">추천</span>}
+        {recommended && <span className="absolute -top-2 right-2 rounded bg-gold px-1 text-[9px] font-bold leading-4 text-on-gold">추천{rank ? ` ${rank}순위` : ""}</span>}
       </div>
     );
   }
   return (
-    <div className={`${WEIGHT_BOX[weight ?? 2]} overflow-hidden rounded-md border-2 bg-panel text-left ${st.box} ${isNew ? "unlock" : ""}`}>
+    <div className={`${WEIGHT_BOX[weight ?? 2]} overflow-hidden rounded-md border-2 bg-panel text-left ${st.box} ${recommended ? "recommend-glow" : ""} ${isNew ? "unlock" : ""}`}>
       <div className={`flex items-center gap-2 px-2 ${weight === 3 ? "py-3" : "py-2"}`}>
         <span className={`grid size-7 shrink-0 place-items-center rounded ${st.badge}`}>
           <st.icon size={15} />
@@ -94,7 +94,7 @@ export function NodeBox({ node, isNew, now, proof, recommended, weight, compact,
         <span className="min-w-0">
           <span title={title} className={`block font-bold leading-tight ${weight === 3 ? "text-base" : "text-sm"}`}>{title}</span>
           {weight === 3 && <span className="flex items-center gap-0.5 text-[11px] font-bold text-gold"><Star size={11} fill="currentColor" /> 핵심 노드</span>}
-          {recommended && <span className="block text-[11px] font-bold text-go">추천 퀘스트</span>}
+          {recommended && <span className="block text-[11px] font-bold text-go">추천{rank ? ` ${rank}순위` : " 퀘스트"}</span>}
           {node.state === "none" && node.credentialEligibility &&
             <span className="block text-[11px] text-go">{node.credentialEligibility.label}</span>}
           <span className="block text-[11px] opacity-70">

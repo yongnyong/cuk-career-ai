@@ -128,8 +128,40 @@ body {
 @utility unlock {
   animation: unlock 1.6s ease-out infinite;
 }
+/* 추천 노드: 금빛으로 숨 쉬듯 빛난다 */
+@keyframes recommend-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 6px 1px rgb(245 196 81 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 22px 7px rgb(245 196 81 / 0.95);
+  }
+}
+.recommend-glow {
+  animation: recommend-glow 1.6s ease-in-out infinite;
+}
+@keyframes recommend-halo {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.25);
+  }
+}
+.recommend-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: blur(3px);
+  animation: recommend-halo 1.6s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .unlock {
+  .unlock,
+  .recommend-glow,
+  .recommend-halo {
     animation: none;
   }
 }
