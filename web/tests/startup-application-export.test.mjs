@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { registerHooks } from 'node:module';
+registerHooks({ resolve(s, c, next) {
+  return next(c.parentURL?.endsWith('.ts') && s.startsWith('.') && !s.endsWith('.ts') ? s + '.ts' : s, c);
+} });
 const { startupApplicationText } = await import('../src/lib/startupApplicationExport.ts');
 
 test('exports saved facts with missing fields and changed evidence visible', () => {

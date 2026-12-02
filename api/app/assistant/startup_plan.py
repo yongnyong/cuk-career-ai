@@ -317,7 +317,7 @@ def _rule_plan(plan: StartupPlan, fields: dict[str, str], *, new_project: bool =
                 f"{result.customer}에게 현재 서비스 사용의 어려움을 확인하고 들은 반응을 신청서 초안의 고객 피드백에 저장하세요.",
                 "customer_findings", 2))
         tasks.append(Task("application_draft", "글로벌 창업경진대회 신청서 초안 작성",
-            "아이템명·아이템 개요·문제 인식의 초안을 작성하고 팀 자료와 대조해 저장하세요.",
+            "아이템 개요·문제 인식·실현 가능성·성장전략·팀 구성의 초안을 검토하고 원본 서식 HWP로 내려받아 빈 항목을 보완하세요.",
             "application_draft", 4))
 
     old_nodes = result.nodes
