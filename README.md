@@ -28,7 +28,7 @@ Windows에서 웹·API를 모두 PC 안에서 개발하려면 [로컬 개발 안
 
 ## 1. 지금 되는 것 / 안 되는 것
 
-2026-11-23 기준.
+2026-12-02 기준. 운영 서버의 공고는 5,555건이다(잡코리아 4,824 · 고용24 392 · K-Startup 211 · 가톨릭대 83 · 기타 45).
 
 | 기능 | 상태 | 비고 |
 |---|---|---|
@@ -38,10 +38,10 @@ Windows에서 웹·API를 모두 PC 안에서 개발하려면 [로컬 개발 안
 | 스킬트리, 기회 카드, 추천 | ✅ 브라우저 | 규칙 기반 |
 | **학과별 테크트리** | ✅ 39개 학과 182개 테크 | 학과 홈페이지의 진로·로드맵과 커리어넷 근거, 노드에 출처 링크. 1차 8개 학과는 `deptTracks.ts`, 2차 31개 학과는 `scripts/gen_dept_tracks.py` 명세에서 생성한 `deptTracks2.ts`. **순서는 조사자 초안이며 재학생 확인은 심리·사복만 진행 중**. 자료가 없는 10곳(프랑스어문화, 바이오로직스, 예술미디어융합, 의학·간호·신학, 자유전공·광역·융합)은 공통 직무만 |
 | 공고 상세: 조건 3값 판정, 지원 퀘스트 | ✅ 브라우저 | 충족 / 미충족 / 확인 필요 |
-| **실제 공고 수집** | ✅ 서버 | 학교 공지(취창업·장학), K-Startup, 고용24 공채속보. 6시간마다 자동 |
+| **실제 공고 수집** | ✅ 서버 | 학교 공지(취창업·장학), K-Startup, 고용24 공채속보. 6시간마다 자동. 잡코리아 공고는 PC에서 수집해 서버로 올린다(자동 아님, 4번의 공고 출처 참고) |
 | **AI 공고 구조화** | ✅ 서버 | 학교 공지 본문 → Gemini → 마감·대상·자격·직무 |
 | **AI 근거 챗봇(공고 상세)** | ✅ 서버 | 공고 한 건의 문단만 근거로 답, 근거 번호를 서버가 대조, 없으면 보류 |
-| **개인 진로 비서(전역 챗봇)** | ✅ 서버 | 홈과 모든 페이지 왼쪽 아래 버튼에서 같은 대화가 이어진다. 학과·학년·목표·완료 노드와 대화에서 직접 말한 내용(자격증 준비, 공부 시간 등)을 기억하고 **AI가 기억하는 나**에서 확인·삭제. 공고 추천은 웹 규칙 엔진이 고른 공고 안에서 서버가 조건을 다시 판정. 1~14일 학습 계획. 로그인 계정은 Postgres, 시연 계정은 서버 메모리(재시작 시 삭제). 엔진은 김수민, 서비스 연결은 `api/app/assistant/service_data.py`·`wiring.py` |
+| **개인 진로 비서(전역 챗봇)** | ✅ 서버 | 화면 왼쪽 아래에 게임 채팅창 모양으로 떠 있고, 모든 페이지에서 같은 대화가 이어진다. 학과·학년·목표·완료 노드와 대화에서 직접 말한 내용(자격증 준비, 공부 시간 등)을 기억하고 **AI가 기억하는 나**에서 확인·삭제. 공고 추천은 웹 규칙 엔진이 고른 공고 안에서 서버가 조건을 다시 판정. 1~14일 학습 계획. 로그인 계정은 Postgres, 시연 계정은 서버 메모리(재시작 시 삭제). 엔진은 김수민, 서비스 연결은 `api/app/assistant/service_data.py`·`wiring.py` |
 | **말로 시키는 화면 동작** | ✅ 서버 | `api/app/assistant/actions.py`. 비서에게 "내 목표는 ○○ 대회 우승하기"라고 하면 스킬트리에 내 노드를 추가하고, "○○ 입사하기"라고 하면 목표 기업으로 정하고, "○○ 완료로 표시해 줘"라고 하면 그 노드를 완료하고, "AI 연구원으로 바꿀래"라고 하면 목표 직무를 바꿔 스킬트리 전체를 그 직무의 트리로 다시 그린다(그 학과의 직무 안에서만). Gemini는 동작을 제안만 하고, 이름이 사용자의 말에 있는 낱말인지·화면에 있는 노드인지를 규칙이 확인해 통과한 것만 실행한다(한 번에 최대 2개). Gemini가 8초 안에 답하지 않으면 정해진 말투만 알아듣는 단순 규칙으로 처리하고 그렇게 했다고 답에 적는다. 서버는 저장하지 않고 브라우저가 실행한다 |
 | 지원서 초안(PDF·DOCX 양식 채우기) | ⚠️ API만 | `/api/assistant/documents`. 화면 없음 |
 | **공고 핵심 정보** | ✅ 서버 | 지원금·혜택, 우대 사항, 창업 단계, 제출 서류. 학교 공지는 Gemini 추출, K-Startup은 API + 공고 상세 화면. 공고문에 없으면 "원문에서 확인"으로 표시 |
@@ -54,12 +54,14 @@ Windows에서 웹·API를 모두 PC 안에서 개발하려면 [로컬 개발 안
 | 가상 공고 29건 | ✅ 브라우저 | 시연용 계정에서만 보인다. 공고 상세 챗봇은 규칙 기반, 개인 진로 비서는 가상 공고를 추천하지 않음 |
 | 알림(D-7·3·1, 정정 재계산) | ⚠️ 화면 내 알림함만 | 이메일·문자·카카오톡 없음 |
 | **핸드폰 푸시 알림(새 공고·마감 정정·마감 임박)** | ✅ 서버 | `api/app/push.py`. 알림 화면의 '이 기기에서 알림 켜기'로 기기를 등록한다. 수집이 끝날 때마다 기기별로 학적·학년·계열·학과·목표 직무를 규칙으로 판정해 맞는 공고만 한 통으로 묶어 보낸다(AI 미사용). 제목은 가장 급한 것 순서: 마감이 정정된 공고 > 48시간 안에 마감(아침 수집에서 하루 한 번) > 새 공고. 전화번호는 받지 않는다. 홈 화면에 추가하면 앱처럼 설치된다(`web/public/manifest.webmanifest`, `sw.js`) |
-| 관리자 공고 등록 | ⚠️ 브라우저에만 저장 | 정규식 파서. 서버 저장·Gemini 미연결 |
+| 관리자 공고 등록 | ⚠️ | 관리자 화면의 직접 등록 양식(`ManualPostingForm`)은 서버 공고 DB에 저장한다(`/api/admin/postings`). 시연 계정에서 보여 주는 가상 공고 등록·정정은 브라우저 안에서만 동작한다 |
 | 공고 옆 패널 | ❌ | 화면 구성안에만 있음 |
-| 임베딩 검색(pgvector) | ❌ | 공고 상세 챗봇은 공고 한 건의 문단 전체를 그대로 넣는다 |
+| **임베딩 공고 검색** | ✅ 서버 | `api/app/career/`, `/api/assistant/opportunity-search`. 기본은 Gemini 임베딩(`gemini-embedding-001`)이고 `CAREER_EMBEDDING_PROVIDER=qwen`이면 Qwen, `keyword`면 낱말 검색만 쓴다. 운영 서버는 이 값을 정하지 않아 Gemini 임베딩으로 돈다(12/1 확인). 지원 자격은 검색이 아니라 규칙이 판정한다. 공고 상세 챗봇은 검색 없이 공고 한 건의 문단 전체를 넣는다 |
+| **창업 스킬트리·신청서 초안** | ✅ 서버 | 창업이 목표인 계정은 아이디어 한 줄에서 퀘스트를 만들고(`/api/assistant/startup-plan`), 등록해 둔 내용으로 창업 공고 신청서 초안을 채운다(`/api/assistant/startup-application`). 창업 공고 표본은 `docs/STARTUP_DB.md` |
+| **하양이 진화·다음 수 추천·명예의 전당** | ✅ 브라우저 | 완료한 노드 비율이 15·35·60·90%를 넘을 때마다 하양이가 진화한다. 스킬트리 위쪽에 다음에 할 준비를 추천한다(`NextMoves`). `/hayang`의 명예의 전당은 공개 정보와 출처만 쓴다. 하양이 직업 착장은 학교 허락을 받은 2차 창작이다(`docs/HAYANG_OUTFITS.md`) |
 | GitHub push → 자동 배포 | ❌ | 웹·서버 모두 수동 배포 (8번 참고) |
 
-실제 공고와 가상 공고가 보이는 규칙: **가입한 계정**은 실제 공고만, **시연용 계정**(민지·서연·도윤)은 둘 다 본다.
+실제 공고와 가상 공고가 보이는 규칙: **가입한 계정**은 실제 공고만, **시연용 계정**은 둘 다 본다.
 
 ---
 
@@ -68,8 +70,8 @@ Windows에서 웹·API를 모두 PC 안에서 개발하려면 [로컬 개발 안
 ```
 cuk-career-ai/
 ├─ web/                  Next.js 16 (화면)
-│  ├─ src/app/           페이지: / · login · signup · onboarding · tree · opportunities · notifications · profile · admin · sources
-│  ├─ src/components/    Header, quest-ui(노드·상태창), ChatPanel(공고 상세 챗봇), Assistant(개인 진로 비서 화면), OppCard, AuthForm, ui
+│  ├─ src/app/           페이지: / · login · signup · onboarding · tree · opportunities · notifications · profile · hayang · print · admin · sources
+│  ├─ src/components/    Header, quest-ui(노드·상태창), ChatPanel(공고 상세 챗봇), Assistant(개인 진로 비서 화면), OppCard(수배서 카드), Hayang, HallOfFame, NextMoves, PushCard, StartupGeneration, AuthForm, ui
 │  └─ src/lib/
 │     ├─ types.ts        프론트·백엔드 공통 데이터 계약
 │     ├─ engine.ts       규칙 엔진·추천·스킬트리·알림·(가상 공고용) 챗봇
@@ -79,6 +81,10 @@ cuk-career-ai/
 │  ├─ app/main.py        계정·세션·내 데이터·공고 목록 API
 │  ├─ app/collect.py     공고 수집기 (학교 공지 + Gemini, K-Startup, 고용24)
 │  ├─ app/chat.py        공고 상세 근거 챗봇 API와 프롬프트
+│  ├─ app/push.py        핸드폰 푸시 알림
+│  ├─ app/career/        공고 검색·임베딩·추천 근거
+│  ├─ app/collect_jobkorea.py · import_jobkorea.py · push_postings.py   잡코리아 수집(PC) → 서버로 올리기
+│  ├─ app/startup_*.py   창업 공고 DB와 창업 스킬트리
 │  ├─ app/assistant/     개인 진로 비서: 엔진(service.py·memory.py·prompts.py 등, 김수민), 서비스 연결(service_data.py·wiring.py), 설계 문서 INTEGRATION.md
 │  ├─ app/catalog.json   직무·역량 id 목록 (web의 catalog.ts에서 뽑은 것)
 │  └─ tests/             pytest
@@ -86,6 +92,7 @@ cuk-career-ai/
 ├─ docs/DEPLOY.md        배포 구성 메모
 ├─ docs/DEPT_TECH_TREES.md  학과별 테크트리 설계안 (학과 홈페이지 조사, 미반영)
 ├─ docs/EVALUATION.md    검증 계획(기획서 4.8 지표 6개 + AI·준수 지표 4개), 정답표 양식은 docs/eval/templates/
+├─ docs/                 그 밖의 작업 기록 (비서 품질 점검, 검색 평가, 창업 DB, 로컬 실행, 회의록)
 ├─ docker-compose.yml    서버용 (Postgres + API + Caddy)
 └─ Caddyfile             HTTPS 리버스 프록시
 ```
@@ -177,6 +184,12 @@ PR을 올리기 전에 모두 통과시킨다.
 | GET·DELETE | `/api/assistant/conversations/{id}` | 대화 불러오기·지우기 (웹은 계정마다 `main` 하나) |
 | GET·POST·PATCH·DELETE | `/api/assistant/memory[/{id}]` | AI가 기억하는 내용 보기·추가·고치기·지우기 |
 | POST·GET·PATCH | `/api/assistant/documents…`, `/api/assistant/narrative` | 지원서 양식 업로드·초안 (화면 없음, 자세한 계약은 `api/app/assistant/INTEGRATION.md`) |
+| POST | `/api/assistant/act` | 말로 시키는 화면 동작. 실행할 동작 목록을 돌려주고 브라우저가 실행한다 |
+| POST | `/api/assistant/opportunity-search`, `/api/assistant/opportunity-explanation` | 공고 검색, 추천 근거 설명 |
+| GET·PATCH·POST | `/api/assistant/startup-plan[/generate]`, `/api/assistant/startup-application` | 창업 퀘스트 만들기·고치기, 신청서 초안 |
+| GET·POST | `/api/push/key`, `/api/push/subscribe`, `/api/push/unsubscribe`, `/api/push/preview` | 푸시 알림 공개키, 기기 등록·해제, 지금 한 통 받아 보기 |
+| GET | `/api/startup/catalog` | 창업 퀘스트 사전 |
+| POST·DELETE | `/api/admin/postings`, `/api/admin/postings/import`, `/api/admin/postings/{id}` | 공고 직접 등록, 로컬 공고 DB 반영(`app.push_postings`가 호출), 삭제 (관리자만) |
 
 - 아이디: 영문 소문자·숫자·밑줄 4~16자. 비밀번호: 6자 이상.
 - 로그인 실패는 아이디당 5분에 5회로 제한한다. 틀린 비밀번호와 없는 아이디는 같은 응답을 준다.
@@ -191,6 +204,10 @@ PR을 올리기 전에 모두 통과시킨다.
 | 가톨릭대 공지사항(취창업·장학) | `cuk-` | 목록·본문 읽기 → Gemini 구조화 | 명단·결과 발표 제외, 마감일 없는 글 제외 |
 | K-Startup (공공데이터포털) | `kst-` | 공식 API, AI 미사용 | 신청 대상에 대학생 포함 + 전국·서울·경기·인천 |
 | 고용24 공채속보 | `w24-` | 공식 API, 직무 연결만 Gemini | 신입·경력무관 모집만 |
+| 잡코리아 | `hist-` | `collect_jobkorea.py`로 PC에서 수집 → `import_jobkorea.py` → `push_postings`로 서버에 올림(자동 아님) | robots.txt 확인(`career/robots_policy.py`) |
+| 창업 공고 표본(K-Startup·기업마당·가톨릭대) | `startup-` | `startup_collect.py`, 자세한 내용은 `docs/STARTUP_DB.md` | 2026년 모집 공고 |
+
+잡코리아 공고는 이용약관상 재게시가 가능한지 확인하지 못했다. 제휴를 맺은 것이 아니며, 대회 이후의 연계는 계획 단계다.
 
 현장실습지원센터(co-op.catholic.ac.kr)는 공고 본문이 로그인 뒤에 있어 수집하지 않는다. 고용24의 일반 채용정보 목록은 개인 인증키로 쓸 수 없다.
 
@@ -205,7 +222,19 @@ PR을 올리기 전에 모두 통과시킨다.
 
 ---
 
-## 5. 시연 순서 (기획서 4.8)
+## 5. 시연 순서
+
+### 본선 발표 (12/4)
+
+로그인 화면 아래의 시연용 계정 **호용**과 **서준**을 쓴다.
+
+1. **호용 (인공지능학과 4학년, 취업 · AI 엔지니어)** — 스킬트리(이미 딴 자격증에 불이 들어와 있음, 위쪽 추천) → 기회(수배서 카드, 조건마다 충족·확인 필요) → 알림(지금 맞춤 공고 받아 보기 → 핸드폰 푸시) → 비서 창에 "로봇 쪽으로 스킬트리 바꿔줘" → "다시 AI 엔지니어로 바꿔줘"
+2. **서준 (경영학과 4학년, 창업)** — 아이디어에서 만든 퀘스트 → 단계별 보기 → 추천 퀘스트 → 기회 → 신청서 초안
+3. **마무리 (호용)** — 비서 창에 "내 목표는 생성형 AI 경진대회 우승하기" → "생성형 AI 경진대회 우승 완료로 표시해 줘" → 하양이 진화
+
+마무리 전에 호용 계정에 다른 노드를 추가하면 완료 비율이 달라져 진화 장면이 나오지 않는다. 알림의 "지금 맞춤 공고 받아 보기"는 브라우저 알림을 허용한 기기에서만 보인다.
+
+### 그 밖의 시연 계정 (기획서 4.8)
 
 로그인 화면 아래의 **시연용 계정**(민지·지우·유나·하늘)은 비밀번호 없이 바로 시작된다. 시연 학과는 팀 소속인 인공지능학과와, 실제 재학생에게 내용을 확인받을 수 있는 심리학과·사회복지학과다.
 
@@ -314,7 +343,7 @@ git merge main          # 충돌이 나면 파일을 열어 고친 뒤 git add �
 
 ## 7. 앞으로 할 일
 
-위에서부터 우선순위가 높다. 12/1에 기능을 동결한다.
+위에서부터 우선순위가 높다. 12/1에 기능을 동결했다. 12/2 제출 뒤에는 5번의 본선 시연 흐름이 달라지는 변경을 넣지 않는다.
 
 0. **창업 조건의 남은 부분** — 사업자 등록 여부·업종은 자동 판정하지 않는다. 가입 단계에서 창업 정보를 묻지 않는다(내 정보에서만 입력)
 1. **개인 진로 비서 마무리** — 배포 후 실제 Gemini로 답변 품질 확인(`api/app/assistant/ASSISTANT_AUDIT_REPORT.md`의 NEEDS_LIVE 질문), 지원서 초안 화면, 운영 DB의 옛 `chat_messages` 테이블 정리
@@ -364,7 +393,7 @@ cd api
 .\.venv\Scripts\python.exe -m app.push_postings --server https://43-200-13-8.sslip.io --user 내아이디
 ```
 
-비밀번호는 실행 중에 묻는다. 같은 공고는 바뀐 것만 반영되고, 서버에만 있는 다른 공고(고용24·K-Startup·직접 등록)는 건드리지 않는다. `--prefix jk-`처럼 id 앞글자로 범위를 좁힐 수 있다. 올린 뒤 검색 색인은 다음 검색 때 자동으로 갱신된다.
+비밀번호는 실행 중에 묻는다. 같은 공고는 바뀐 것만 반영되고, 서버에만 있는 다른 공고(고용24·K-Startup·직접 등록)는 건드리지 않는다. `--prefix hist-`처럼 id 앞글자로 범위를 좁힐 수 있다. 올린 뒤 검색 색인은 다음 검색 때 자동으로 갱신된다.
 
 ### 서버 배포 (AWS Lightsail)
 
