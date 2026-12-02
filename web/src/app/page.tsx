@@ -141,7 +141,8 @@ function Today() {
         </section>
       )}
 
-      <section aria-label="내 스킬트리">
+      {/* 창업 계정의 퀘스트는 직무용 방사형 그림에 맞지 않아 홈에서는 보여 주지 않는다 */}
+      {mode !== "startup" && <section aria-label="내 스킬트리">
         <div className="flex items-baseline justify-between border-b-2 border-edge pb-2">
           <h2 className="text-lg font-bold">내 스킬트리{moves.length > 0 && <span className="ml-2 text-xs font-semibold text-gold">빛나는 노드가 추천 · 숫자는 우선순위</span>}</h2>
           <Link href="/tree" className="text-sm font-semibold underline">크게 보기</Link>
@@ -149,7 +150,7 @@ function Today() {
         <div className="window mx-auto mt-4 max-w-2xl overflow-hidden">
           <LandingTree tree={tree} goal={jobById(p.jobId)?.name ?? "목표 직무"} owner="나" ranks={ranks} />
         </div>
-      </section>
+      </section>}
 
       <Duel />
 
