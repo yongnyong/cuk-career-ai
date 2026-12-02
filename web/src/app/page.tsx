@@ -134,6 +134,16 @@ function Today() {
         </section>
       )}
 
+      <section aria-label="내 스킬트리">
+        <div className="flex items-baseline justify-between border-b-2 border-edge pb-2">
+          <h2 className="text-lg font-bold">내 스킬트리</h2>
+          <Link href="/tree" className="text-sm font-semibold underline">크게 보기</Link>
+        </div>
+        <div className="window mx-auto mt-4 max-w-2xl overflow-hidden">
+          <LandingTree tree={tree} goal={jobById(p.jobId)?.name ?? "목표 직무"} owner="나" />
+        </div>
+      </section>
+
       <Duel />
 
       <div className="grid gap-8 lg:grid-cols-2">

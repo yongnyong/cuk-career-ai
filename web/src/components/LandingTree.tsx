@@ -7,7 +7,7 @@ import { spacePreview } from "@/lib/landingTreeLayout";
 // Node and browser trig implementations may differ at the last decimal place.
 const coordinate = (value: number) => Number(value.toFixed(3));
 
-export function LandingTree({ tree, goal }: { tree: TreeNode[]; goal: string }) {
+export function LandingTree({ tree, goal, owner = "민지" }: { tree: TreeNode[]; goal: string; owner?: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const graph = useMemo(() => {
     const layout = layoutRadial(tree);
@@ -34,9 +34,9 @@ export function LandingTree({ tree, goal }: { tree: TreeNode[]; goal: string }) 
   const chosen = tree.find(node => node.skill === selected);
   return <div className="bg-paper">
     <div className="flex items-center justify-between border-b border-line px-4 py-2 text-xs text-ink/60">
-      <span>민지의 전체 트리</span><span>{tree.length}개 노드</span>
+      <span>{owner}의 전체 트리</span><span>{tree.length}개 노드</span>
     </div>
-    <svg viewBox="0 10 640 540" className="block w-full" aria-label={`민지의 ${goal} 전체 방사형 스킬트리`}>
+    <svg viewBox="0 10 640 540" className="block w-full" aria-label={`${owner}의 ${goal} 전체 방사형 스킬트리`}>
       {graph.layout.sectors.map(sector => {
         const angle = (sector.start + sector.end) / 2;
         return <text key={sector.kind}
