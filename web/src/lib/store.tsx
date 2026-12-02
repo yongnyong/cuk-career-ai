@@ -208,7 +208,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const r = await call("/assistant/startup-application", "POST", { ...body, revision }, state.session);
     if (!r?.ok) {
       if (r?.status === 409) throw new Error("다른 창에서 변경됐어요. 팀 정보를 다시 불러온 뒤 수정 내용을 확인해 주세요.");
-      throw new Error("초안을 저장하지 못했어요. 팀 아이디어·대상 고객과 서버 연결을 확인해 주세요.");
+      throw new Error(typeof r?.data?.detail === "string" ? r.data.detail : "초안을 저장하지 못했어요. 팀 아이디어·대상 고객과 서버 연결을 확인해 주세요.");
     }
     if (activeSession.current === state.session) {
       setOwnedPlan(previous => previous.owner === state.session && previous.revision > r.data.revision

@@ -163,6 +163,12 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
             focus = FOCUS.set(tuple(pid for pid in ids if header_ids is None or pid in header_ids))
         try:
             state = service.store.get_state(user_id)
+            if body.context.application_field:
+                prior = AssistantService._prior_response(state.conversations.get(body.conversation_id), body, fingerprint)
+                if prior:
+                    return prior
+                from .startup_application_chat import chat_application
+                return chat_application(service, user_id, body, state)
             quests = (body.mode == "startup_intake" or state.startup_plan) and wants_personal_quests(body.message)
             if body.mode == "startup_intake" and not quests and is_intake_advice(body.message):
                 return service.chat(user_id, body, state=state)
@@ -226,10 +232,34 @@ def make_router(current_user: Callable, service: AssistantService) -> APIRouter:
             plan = apply_request(plan.model_copy(deep=True), body)
         except ValueError as error:
             raise HTTPException(422, str(error)) from None
-        state.startup_plan = update_plan(plan, {}, model=getattr(service, "model", None))
+        # Editing a document must not trigger another quest generation request.
+        state.startup_plan = update_plan(plan, {})
         service.store.save_state(user_id, state)
         return {"revision": state.revision + 1, "plan": state.startup_plan,
                 "application_stale": application_view(state.startup_plan)}
+
+    @router.get("/startup-application/template")
+    def download_startup_template(user_id: str = Depends(owner)):
+        from .startup_application_export import TEMPLATE
+        return Response(TEMPLATE.read_bytes(), media_type="application/x-hwp",
+                        headers={"Content-Disposition": 'attachment; filename="cuk-global-2026-template.hwp"',
+                                 "Cache-Control": "no-store"})
+
+    @router.get("/startup-application/download")
+    def download_startup_application(revision: int, user_id: str = Depends(owner)):
+        from .startup_application_export import export_hwp, HwpExportUnavailable
+        state = service.store.get_state(user_id)
+        if state.revision != revision:
+            raise Conflict("초안이 변경됐어요. 최신 내용을 불러온 후 내려받으세요.")
+        try:
+            contents = export_hwp(state.startup_plan)
+        except ValueError as error:
+            raise HTTPException(422, str(error)) from None
+        except HwpExportUnavailable as error:
+            raise HTTPException(503, str(error)) from None
+        return Response(contents, media_type="application/x-hwp",
+                        headers={"Content-Disposition": 'attachment; filename="cuk-global-2026-draft.hwp"',
+                                 "Cache-Control": "no-store"})
 
     @router.patch("/startup-plan")
     def patch_startup_plan(body: PlanPatch, user_id: str = Depends(limited_owner)):

@@ -178,7 +178,7 @@ class RoutedModel:
 
     def generate(self, instruction: str, data: dict, schema: dict) -> dict:
         stage = _STAGE.get()
-        if stage in {"consultation", "consultation_with_memory", "startup_quests", "opportunity_analysis"}:
+        if stage in {"consultation", "consultation_with_memory", "startup_quests", "opportunity_analysis", "startup_application"}:
             model = self.consultation
         elif stage in {"memory", "startup_fields", "field_matching", "search_query"}:
             model = self.extraction

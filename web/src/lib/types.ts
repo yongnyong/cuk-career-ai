@@ -270,7 +270,8 @@ export interface StartupPlan {
   goal_id?: string;
   application?: {
     template_id: "cuk-global-2026"; source_url: string; project_id: string; goal_id: string; feedback: string;
-    fields: Partial<Record<"name" | "overview" | "problem", {
+    messages?: { role: string; field: string; text: string }[];
+    fields: Partial<Record<import("./startupApplicationFields").ApplicationFieldId, {
       value: string; status: "draft" | "edited" | "missing"; sources: string[];
       input_snapshot: Record<string, string>;
     }>>;
