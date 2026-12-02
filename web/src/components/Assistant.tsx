@@ -12,6 +12,10 @@ import { careerInterestOf } from "@/lib/interest";
 import { LIMITS, newNode } from "@/lib/customTree";
 import { matchJobs } from "@/lib/engine";
 import { AiNotice } from "./ui";
+import type { ApplicationFieldId } from "@/lib/startupApplicationFields";
+
+type ApplicationContext = { field: ApplicationFieldId; revision: number };
+type AskOptions = { startupIntake?: boolean; node?: AssistantNode; application?: ApplicationContext };
 
 type OppRef = { id: string; title: string; mock: boolean; open: boolean };
 type DocumentRef = { id: string; revision: number };
@@ -102,7 +106,7 @@ function errorText(d: unknown): string {
 
 type Ctx = {
   msgs: AssistantMsg[]; busy: boolean; saved: boolean;
-  ask: (q: string, path: string, options?: { startupIntake?: boolean; node?: AssistantNode }) => boolean;
+  ask: (q: string, path: string, options?: AskOptions) => boolean;
   retry: (() => void) | null; clear: () => void; actionError: string;
   attachment: Attachment | null; attach: (file: File) => void; detach: () => void;
   memory: Fact[] | null; loadMemory: () => void; forget: (id: string) => void;
@@ -279,18 +283,19 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     [setMsgs, call, owner, refreshStartupPlan, memory, loadMemory, act, applyActions],
   );
 
-  const ask = useCallback((q: string, path: string, options?: { startupIntake?: boolean; node?: AssistantNode }) => {
+  const ask = useCallback((q: string, path: string, options?: AskOptions) => {
     const message = q.trim().slice(0, 500);
     if (!message || busy || lock.current) return false;
     setMsgs((m) => [...m, { role: "user", text: message }]);
     const requestId = `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
-    const acting = !options?.startupIntake && !options?.node && ACTION_HINT.test(message) ? message : undefined;
+    const acting = !options?.application && !options?.startupIntake && !options?.node && ACTION_HINT.test(message) ? message : undefined;
     void send({ owner, act: acting, pseudoId: s.profile?.pseudoId, body: JSON.stringify({
       message, conversationId: CONVERSATION, requestId, context: {
-        ...screen(path, s.profile, options?.node ?? node),
-        ...(!options?.startupIntake && attachment && { documentId: attachment.id }),
+        ...(options?.application ? { page: "tree", applicationField: options.application.field, applicationRevision: options.application.revision }
+          : screen(path, s.profile, options?.node ?? node)),
+        ...(!options?.application && !options?.startupIntake && attachment && { documentId: attachment.id }),
       },
-      ...(options?.startupIntake ? { mode: "startup_idea" } :
+      ...(options?.application ? {} : options?.startupIntake ? { mode: "startup_idea" } :
         { retrieval: { query: s.opportunitySearch.query, postingIds: focus, scope: "suggested" } }),
     }) });
     return true;
@@ -446,8 +451,9 @@ const PLAN_FIELDS = [
   ["strengths", "보유 역량"], ["gaps", "보완할 역량"], ["support", "필요한 지원"],
 ] as const;
 
-export function AssistantChat({ large = false, startupIntake = false, onBusyChange }: {
+export function AssistantChat({ large = false, startupIntake = false, onBusyChange, application, disabled = false }: {
   large?: boolean; startupIntake?: boolean; onBusyChange?: (busy: boolean) => void;
+  application?: ApplicationContext; disabled?: boolean;
 }) {
   const { msgs, busy, saved, ask, retry, clear, actionError, attachment, attach, detach, loadMemory, node } = useAssistant();
   const { profile, startupPlan, startupPlanError, editStartupPlan } = useStore();
@@ -456,13 +462,13 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
   const [showMemory, setShowMemory] = useState(false);
   const [savingPlan, setSavingPlan] = useState(false);
   const conversation = useRef<HTMLDivElement>(null);
-  const planVisible = startupIntake || !!(profile && careerInterestOf(profile) === "startup");
+  const planVisible = !application && (startupIntake || !!(profile && careerInterestOf(profile) === "startup"));
   useEffect(() => {
     if (msgs.length && conversation.current) conversation.current.scrollTop = conversation.current.scrollHeight;
   }, [msgs, busy]);
   useEffect(() => { onBusyChange?.(busy || savingPlan); }, [busy, onBusyChange, savingPlan]);
   const send = (text: string) => {
-    if (ask(text, path, { startupIntake })) setQ("");
+    if (!disabled && ask(text, path, { startupIntake, application })) setQ("");
   };
 
   return (
@@ -512,7 +518,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
                 <div key={i} className={`chat-line chat-line-sys ${m.held ? "chat-line-held" : ""}`}>
                   <span className="chat-who chat-who-sys">[시스템] 하양이 비서:</span>
                   {answerBlocks(m.text)}
-                  {m.held && i === msgs.length - 1 && retry && <button type="button" className="btn-ghost mt-2" disabled={busy} onClick={retry}>다시 시도</button>}
+                  {m.held && i === msgs.length - 1 && retry && <button type="button" className="btn-ghost mt-2" disabled={busy || disabled} onClick={retry}>다시 시도</button>}
                   {!!m.needsConfirmation?.length && (
                     <ul className="mt-2 list-disc pl-4 text-xs text-ink/70">
                       {m.needsConfirmation.map((x) => <li key={x}>{x}</li>)}
@@ -546,7 +552,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
         )}
       </div>
       <div className="border-t border-line p-3">
-        {saved && !startupIntake && !showMemory && (
+        {saved && !startupIntake && !application && !showMemory && (
           <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
             <label className="btn-ghost cursor-pointer !py-1">
               지원서 양식 첨부 (PDF·DOCX·JSON)
@@ -559,7 +565,7 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
             {attachment && <span className="wrap-anywhere">{attachment.filename} <button className="underline" disabled={busy} onClick={detach}>선택 해제</button></span>}
           </div>
         )}
-        {node && path.startsWith("/tree") && !showMemory && (
+        {node && !application && path.startsWith("/tree") && !showMemory && (
           <p className="mb-2 truncate text-[11px] text-ink/60">지금 보는 노드: <strong>{node.name}</strong> · 이 노드 기준으로 답해요</p>
         )}
         {!showMemory && startupIntake && !msgs.length && (
@@ -576,11 +582,12 @@ export function AssistantChat({ large = false, startupIntake = false, onBusyChan
             value={q}
             onChange={(e) => setQ(e.target.value)}
             maxLength={500}
-            placeholder={startupIntake ? "만들고 있는 제품이나 서비스를 설명해 주세요" : "진로·공고·공부 계획을 물어보세요"}
+            placeholder={application ? "기억하는 내 정보를 바탕으로 이 문항을 보완해줘" : startupIntake ? "만들고 있는 제품이나 서비스를 설명해 주세요" : "진로·공고·공부 계획을 물어보세요"}
+            disabled={disabled}
             aria-label="챗봇에게 질문"
             className="min-w-0 flex-1 rounded-md border border-line bg-panel px-3 py-2 text-sm"
           />
-          <button className="btn-primary !px-3" disabled={busy || !q.trim()} aria-label="보내기">
+          <button className="btn-primary !px-3" disabled={busy || disabled || !q.trim()} aria-label="보내기">
             <Send size={16} />
           </button>
         </form>

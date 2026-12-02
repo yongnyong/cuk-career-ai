@@ -98,6 +98,8 @@ class CareerRole(Contract):
 
 
 class Screen(Contract):
+    application_field: str | None = Field(default=None, pattern=r"^(name|overview|problem|solution|growth|team|team_name|representative|department|phone|email|images)$", exclude_if=lambda value: value is None)
+    application_revision: int | None = Field(default=None, ge=0, exclude_if=lambda value: value is None)
     startup_node_id: Identifier | None = None
     page: Identifier = "home"
     job_id: Identifier | None = None
