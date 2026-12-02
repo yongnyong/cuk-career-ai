@@ -311,7 +311,6 @@ function TreeView() {
   const weights = useMemo(() => nodeWeights(tree), [tree]);
   // 전체 보기는 안쪽 두 단계만. 나머지는 노드를 눌러 그 노드 중심의 하위 트리로 들어가서 본다
   const parents = useMemo(() => stageParents(tree, mode), [tree, mode]);
-  const radial = useMemo(() => layoutRadial(overviewTree(tree), mode, { box: { w: COMPACT_CARD.w + CARD_GAP, h: COMPACT_CARD.h + CARD_GAP } }), [tree, mode]);
   const focusLayout = useMemo(() => focus ? layoutFocus(tree, focus, s.opportunities, now, p.jobId, parents) : null, [tree, focus, s.opportunities, now, p.jobId, parents]);
   const centered = view === "radial" || !!focusLayout;
   const openFocus = (skill: string) => { setFocusPath((path) => [...path.filter((id) => id !== skill), skill]); setSel(skill); };
@@ -344,6 +343,7 @@ function TreeView() {
   const [burst, setBurst] = useState<{ id: number; name: string } | null>(null);
   const moves = useMemo(() => nextMoves(tree, { lastDone, recommended: questSkill }), [tree, lastDone, questSkill]);
   const moveIds = useMemo(() => new Map(moves.map((move, index) => [move.skill, index + 1])), [moves]);
+  const radial = useMemo(() => layoutRadial(overviewTree(tree, moveIds), mode, { box: { w: COMPACT_CARD.w + CARD_GAP, h: COMPACT_CARD.h + CARD_GAP } }), [tree, mode, moveIds]);
   const coach = useAssistantAsk();
   const coached = useRef<string | null>(null);
   useEffect(() => {

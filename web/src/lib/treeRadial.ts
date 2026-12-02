@@ -137,9 +137,10 @@ export function layoutRadial(tree: TreeNode[], mode: TreeMode = "employment", op
  * 어학 시험처럼 묶음에 든 노드는 접어 두고(묶음 노드를 누르면 나온다), 포트폴리오 완성 노드는 단계와 상관없이 내놓는다
  */
 export const OVERVIEW_STAGES = 2;
-export function overviewTree(tree: TreeNode[]): TreeNode[] {
+export function overviewTree(tree: TreeNode[], keep?: { has(skill: string): boolean }): TreeNode[] {
   const stages = [...new Set(tree.map((node) => ringOf(node.depth)))].sort((a, b) => a - b).slice(0, OVERVIEW_STAGES);
-  return tree.filter((node) => !node.groupParent && (stages.includes(ringOf(node.depth)) || !!node.portfolioSources));
+  // keep(추천 노드)은 접힌 묶음이나 바깥 단계에 있어도 내놓는다
+  return tree.filter((node) => keep?.has(node.skill) || (!node.groupParent && (stages.includes(ringOf(node.depth)) || !!node.portfolioSources)));
 }
 
 /**
