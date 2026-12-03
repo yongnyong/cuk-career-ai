@@ -150,9 +150,11 @@ function Replay({ tree, onClose, create = false }: { tree: TreeNode[]; onClose: 
   );
 }
 
+const introShown = new Set<string>();
+
 /**
  * 빈 트리에서 지금 트리까지 쌓이는 과정을 전체 화면으로 재생하는 버튼.
- * intro를 주면 이 계정·직무의 트리를 처음 볼 때(첫 로그인, 직무 변경) 트리 생성 연출을 한 번 자동으로 보여 준다.
+ * intro를 주면 이 계정·직무의 트리를 처음 볼 때(첫 로그인, 직무 변경) 트리 생성 연출을 자동으로 보여 준다.
  */
 export function GrowthReplayButton({ className = "btn-ghost", intro = false }: { className?: string; intro?: boolean }) {
   const s = useStore();
@@ -161,12 +163,10 @@ export function GrowthReplayButton({ className = "btn-ghost", intro = false }: {
   const introKey = intro && s.profile && s.treeSettled && tree.length ? `tree-intro:${s.profile.pseudoId}:${s.profile.jobId}` : "";
   useEffect(() => {
     if (!introKey) return;
-    // 본 것으로 적는 일은 실제로 띄울 때 한다(개발 모드는 효과를 두 번 돌려서, 미리 적으면 한 번도 안 뜬다)
+    // 페이지를 새로 연 뒤 이 화면에 처음 들어올 때마다 보여 준다(화면을 오갈 때마다 되풀이하지는 않는다)
     const t = window.setTimeout(() => {
-      try {
-        if (localStorage.getItem(introKey)) return;
-        localStorage.setItem(introKey, "1");
-      } catch { return; /* 저장소 없음: 자동 연출 생략 */ }
+      if (introShown.has(introKey)) return;
+      introShown.add(introKey);
       setOpen("create");
     }, 300);
     return () => window.clearTimeout(t);
