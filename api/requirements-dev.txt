@@ -3,3 +3,5 @@ pytest==8.3.4
 httpx==0.28.1
 # 비서 테스트의 PDF 양식 생성
 reportlab==4.5.1
+# 로컬 임베딩(Qwen) 캐시 테스트의 유사도 계산
+numpy>=2,<3
