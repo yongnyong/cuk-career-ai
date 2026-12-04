@@ -12,7 +12,10 @@ import { HayangFigure } from "@/components/Hayang";
 
 /** 명예의 전당: 공개 이력으로 정리한 선배·전문가의 길과 멘토 따라잡기 점수 */
 export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: (id: string | undefined) => void }) {
-  const { mine, others } = fameFor(profile.departmentId);
+  // 고근수 교수 항목은 발표자 시연 계정에서만 보인다
+  const only = (list: ReturnType<typeof fameFor>["mine"]) => list.filter((e) => e.id !== "ko-keunsoo" || profile.pseudoId === "demo-hoyong");
+  const fame = fameFor(profile.departmentId);
+  const mine = only(fame.mine), others = only(fame.others);
   // 다른 학과 인물은 펼쳤을 때만 보인다. 멘토로 지정한 인물은 늘 보인다
   const [showOthers, setShowOthers] = useState(false);
   const shown = [...mine, ...others.filter((e) => showOthers || e.id === profile.mentorId)];
@@ -28,7 +31,10 @@ export function HallOfFame({ profile, onMentor }: { profile: Profile; onMentor: 
   // 순위표 점수: 실제 따라잡기 점수가 있으면 그것을, 아직 0점이면 계정마다 정해지는 임의 점수(35~98)를 쓴다.
   // 임의 점수는 인물에 대한 평가가 아니라 화면을 채우는 시연용 숫자이고, 화면에도 그렇게 적는다. 아래 상세의 점수는 항상 실제 값이다
   const shuffle = (id: string) => [...`${profile.pseudoId}:${id}`].reduce((hash, ch) => (Math.imul(hash, 31) + ch.charCodeAt(0)) >>> 0, 7);
+  // 발표자 시연 계정에서는 소속 학과 교수 두 분을 순위표 맨 위에 고정한다(임의 점수로 표시된다)
+  const pinned = profile.pseudoId === "demo-hoyong" ? ["ko-keunsoo", "jeong-donghwa"] : [];
   const ranked = shown.map((e) => {
+    if (pinned.includes(e.id)) return { e, points: 99 - pinned.indexOf(e.id), random: true };
     const real = mentorScore(e, profile.skills);
     return { e, points: real.score > 0 ? real.score : 35 + (shuffle(e.id) % 64), random: real.score === 0 };
   }).sort((x, y) => y.points - x.points || shuffle(x.e.id) - shuffle(y.e.id));

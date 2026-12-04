@@ -32,7 +32,9 @@ type AgentAction =
   | { type: "clear_target_company" }
   | { type: "set_job"; id: string; name: string };
 // 화면을 바꿔 달라는 말일 수 있을 때만 동작 판정을 먼저 요청한다(그 밖의 질문은 바로 대화로 간다)
-const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|가고\s*싶|도전|지워|바꿔|바꾸|바꿀|변경|전환|직무|트리/;
+// 이미 이뤘다는 말. 이런 말로 노드를 추가하면 바로 완료로 표시한다
+const ACHIEVED = /(우승|수상|입상|합격|취득|통과|달성|완료)\s*했|땄|끝냈|붙었/;
+const ACTION_HINT = /목표|추가|넣어|완료|끝냈|땄|입사|취업하기|가고\s*싶|도전|지워|바꿔|바꾸|바꿀|변경|전환|직무|트리|(우승|수상|입상|합격|취득|통과|달성)\s*했|붙었/;
 
 // 스킬트리에서 지금 열어 둔 노드. skillId는 비서 카탈로그(직무 기본 노드)에 있는 노드만 넣는다(없는 ID는 비서가 답을 멈춘다)
 export type AssistantNode = { name: string; skillId?: string; startupNodeId?: string; programId?: string };
@@ -208,6 +210,12 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { liveProfile.current = profile; }, [profile]);
   const act = useCallback(async (message: string): Promise<{ reply: string; actions: AgentAction[] } | null> => {
     if (!profile || !tree) return null;
+    // "…우승했다"처럼 이미 이룬 일을 말하면 서버 판정 없이 그 말 그대로 노드를 만든다(트리에 같은 노드가 있으면 서버가 완료로 처리한다)
+    const said = message.replace(/\s+/g, "").toLowerCase();
+    const won = message.trim().match(/^(?:(?:나|저|난|전)\s+)?(.{2,34}?(?:우승|수상|입상|합격|취득|통과|달성))\s*했/)?.[1].trim();
+    if (won && !tree.some((n) => said.includes(n.name.replace(/\s+/g, "").toLowerCase()))) {
+      return { reply: `스킬트리에 '${won}' 노드를 추가했어요.`, actions: [{ type: "add_node", name: won, kind: "경험" }] };
+    }
     try {
       const r = await call("/act", { method: "POST", signal: AbortSignal.timeout(20_000), body: JSON.stringify({
         message: message.slice(0, 300), targetCompany: profile.targetCompany ?? null,
@@ -226,7 +234,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
   }, [call, profile, tree]);
 
   // 확정된 동작을 지금 화면의 프로필에 반영한다. 요청을 보낸 계정의 프로필이 아니면 아무것도 하지 않는다
-  const applyActions = useCallback((actions: AgentAction[], pseudoId: string) => {
+  const applyActions = useCallback((actions: AgentAction[], pseudoId: string, achieved = false) => {
     const current = liveProfile.current;
     if (!current || current.pseudoId !== pseudoId) return false;
     let next: Profile = current;
@@ -234,7 +242,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     for (const a of actions) {
       const mine = next.myNodes?.[next.jobId] ?? [];
       if (a.type === "add_node") {
-        if (mine.length < LIMITS.nodes) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: [...mine, { ...newNode(a.name), kind: a.kind, weight: 3 }] } };
+        if (mine.length < LIMITS.nodes) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: [...mine, { ...newNode(a.name), kind: a.kind, weight: 3, ...(achieved ? { done: true } : {}) }] } };
       } else if (a.type === "complete_node") {
         if (mine.some((n) => n.id === a.id)) next = { ...next, myNodes: { ...next.myNodes, [next.jobId]: mine.map((n) => (n.id === a.id ? { ...n, done: true } : n)) } };
         else completed.push(a.id);
@@ -256,8 +264,10 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       if (request.act && request.pseudoId) {
         const done = await act(request.act);
         if (lock.current !== request || activeOwner.current !== request.owner) return;
-        if (done && applyActions(done.actions, request.pseudoId)) {
-          setMsgs((m) => [...m, { role: "bot", text: done.reply }]);
+        // 이미 이뤘다고 말한 일("…우승했다")은 노드를 추가하면서 바로 완료로 표시한다
+        const achieved = ACHIEVED.test(request.act) && done?.actions.some((a) => a.type === "add_node");
+        if (done && applyActions(done.actions, request.pseudoId, achieved)) {
+          setMsgs((m) => [...m, { role: "bot", text: achieved ? `${done.reply} 이미 이룬 일이라 완료로 표시했어요.` : done.reply }]);
           lock.current = null;
           setPending(null);
           return;
