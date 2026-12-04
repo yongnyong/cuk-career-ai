@@ -96,8 +96,15 @@ def _grounded(value: str, message: str) -> bool:
     return bool(words) and all(_norm(w) and _norm(w) in said for w in words)
 
 
-def confirm(request: ActRequest, proposals: list[dict]) -> list[dict]:
-    """모델이 제안한 동작 중 실행해도 되는 것만 남긴다."""
+def confirm(request: ActRequest, proposals: list[dict], notes: list[str] | None = None) -> list[dict]:
+    """모델이 제안한 동작 중 실행해도 되는 것만 남긴다.
+
+    notes를 주면, 이미 그 상태라서 할 일이 없는 제안(있는 노드 추가, 끝낸 노드 완료, 지금 직무로 변경)을 문장으로 적어 둔다.
+    """
+    def note(text: str):
+        if notes is not None and text not in notes:
+            notes.append(text)
+
     message = request.message
     by_id = {n.id: n for n in request.nodes}
     names = {_norm(n.name) for n in request.nodes}
@@ -114,12 +121,17 @@ def confirm(request: ActRequest, proposals: list[dict]) -> list[dict]:
             name = re.sub(r"(?<=\S\S)\s*하기$", "", name)  # "우승하기" → "우승". 노드 이름은 명사로 둔다
             if not 2 <= len(name) <= 40 or name != redact(name) or not _grounded(name, message):
                 continue
-            if _norm(name) in names or any(a["type"] == "add_node" and _norm(a["name"]) == _norm(name) for a in done):
-                continue  # 이미 있는 노드
+            if _norm(name) in names:
+                note(f"'{name}' 노드는 이미 스킬트리에 있어요.")
+                continue
+            if any(a["type"] == "add_node" and _norm(a["name"]) == _norm(name) for a in done):
+                continue
             kind = p.get("kind") if p.get("kind") in KINDS else "경험"
             done.append({"type": "add_node", "name": name, "kind": kind})
         elif kind_of == "complete_node":
             node = by_id.get(str(p.get("node_id") or ""))
+            if node and node.done:
+                note(f"'{node.name}' 노드는 이미 완료돼 있어요.")
             if not node or node.done or any(a.get("id") == node.id for a in done):
                 continue
             done.append({"type": "complete_node", "id": node.id, "name": node.name})
@@ -134,7 +146,10 @@ def confirm(request: ActRequest, proposals: list[dict]) -> list[dict]:
             job = next((j for j in request.jobs if j.id == str(p.get("job_id") or "")), None)
             # 목록에 있는 직무이고, 바꾸겠다는 말과 그 직무 이름의 낱말이 사용자의 말에 있어야 한다
             said = _norm(message)
-            if not job or job.id == request.jobId or not SWITCH.search(message):
+            if not job or not SWITCH.search(message):
+                continue
+            if job.id == request.jobId:
+                note(f"목표 직무가 이미 '{job.name}'이에요.")
                 continue
             # 직무 이름의 낱말이 모두 말에 있거나, 말에 걸리는 직무가 목록에서 이것 하나뿐일 때만 받는다
             # ("AI 연구원"이라고 했는데 "데이터과학 연구원"으로 바꾸는 일을 막는다)
@@ -246,6 +261,8 @@ def make_actions_router(model_of, session_user):
             if not user:
                 demo_recent.append(now)
         proposed, late = None, False
+        notes: list[str] = []
+        already = lambda source: {"reply": " ".join(notes), "actions": [], "source": source}  # noqa: E731
         try:
             if not _SLOTS.acquire(blocking=False):
                 raise Late()  # 자리가 없다. 기다리는 줄을 만들지 않는다
@@ -257,18 +274,23 @@ def make_actions_router(model_of, session_user):
         except (AssistantError, OSError, ValueError):
             late = True
         if late:
-            actions = confirm(body, by_rule(body))
+            actions = confirm(body, by_rule(body), notes)
             if not actions:
-                return {"reply": "", "actions": []}  # 규칙으로도 동작이 아니면 평소 대화로 넘어간다
+                # 규칙으로도 동작이 아니면 평소 대화로 넘어간다. 이미 그 상태라서 할 일이 없는 것이면 그렇게 답한다
+                return already("rule") if notes else {"reply": "", "actions": []}
             return {"reply": summary(actions) + " (AI 응답이 늦어 규칙으로 처리했어요.)", "actions": actions, "source": "rule"}
         proposals = proposed.get("actions") if isinstance(proposed, dict) else None
-        actions = confirm(body, proposals if isinstance(proposals, list) else [])
+        actions = confirm(body, proposals if isinstance(proposals, list) else [], notes)
         if not actions:
             # 모델이 아무것도 제안하지 않았어도, 화면에 있는 노드 이름을 그대로 말하며 끝냈다고 한 것은 규칙으로 받는다
             actions = confirm(body, [a for a in by_rule(body) if a["type"] == "complete_node"])
             if actions:
                 return {"reply": summary(actions), "actions": actions, "source": "rule"}
-            return {"reply": "", "actions": []}
+            if notes:
+                return already("model")
+            # 이미 그 상태면 모델은 제안 자체를 하지 않는다. 정해진 말투의 명령이었는지 규칙으로 확인해 그 사실만 답한다
+            confirm(body, by_rule(body), notes)
+            return already("rule") if notes else {"reply": "", "actions": []}
         comment = redact(re.sub(r"\s+", " ", str(proposed.get("reply") or "")).strip())[:120]
         return {"reply": (summary(actions) + (" " + comment if comment else "")).strip(), "actions": actions, "source": "model"}
 

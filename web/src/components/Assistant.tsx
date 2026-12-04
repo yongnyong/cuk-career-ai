@@ -227,7 +227,9 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
       }) });
       const d = r.ok ? await r.json() : null;
       const actions: AgentAction[] = Array.isArray(d?.actions) ? d.actions : [];
-      return actions.length ? { reply: typeof d.reply === "string" && d.reply ? d.reply : "화면에 반영했어요.", actions } : null;
+      const reply = typeof d?.reply === "string" ? d.reply : "";
+      // 동작이 없어도 서버가 답을 주면(이미 그 상태라는 안내) 그 말을 보여 준다. 둘 다 없으면 평소 대화로 넘어간다
+      return actions.length || reply ? { reply: reply || "화면에 반영했어요.", actions } : null;
     } catch {
       return null;
     }

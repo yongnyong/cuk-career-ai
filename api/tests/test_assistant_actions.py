@@ -221,3 +221,35 @@ def test_node_names_drop_the_verb_ending_and_named_completion_never_depends_on_t
     r = c.post("/api/assistant/act", json={"message": "삼성 입사하려면 뭐 준비해?", "nodes": mine}, headers={"x-demo-id": "demo-fin"}).json()
     assert r == {"reply": "", "actions": []}
 
+
+
+def test_already_applied_commands_get_a_plain_answer_instead_of_falling_to_chat(monkeypatch):
+    jobs = [{"id": "ai-engineer", "name": "AI 엔지니어"}, {"id": "ai-robot", "name": "로봇·자율주행"}]
+    notes: list[str] = []
+    # 이미 있는 노드, 이미 완료한 노드, 이미 그 직무: 동작은 없고 그 사실만 적힌다
+    assert actions.confirm(req("정보처리기사 노드 추가해줘"), [prop("add_node", name="정보처리기사", quote="정보처리기사")], notes) == []
+    assert actions.confirm(req("토익 끝냈어"), [prop("complete_node", node_id="SK-TOEIC", quote="토익 끝냈어")], notes) == []
+    same = actions.ActRequest(message="로봇 직무 트리로 바꿔줘", nodes=NODES, jobs=jobs, jobId="ai-robot")
+    assert actions.confirm(same, [prop("set_job", job_id="ai-robot", quote="로봇 직무 트리로 바꿔줘")], notes) == []
+    assert notes == ["'정보처리기사' 노드는 이미 스킬트리에 있어요.", "'TOEIC 성적표 확보' 노드는 이미 완료돼 있어요.",
+                     "목표 직무가 이미 '로봇·자율주행'이에요."]
+    # 근거 없는 제안은 여전히 조용히 버린다
+    quiet: list[str] = []
+    assert actions.confirm(req("나한테 맞는 공고 있어?"), [prop("add_node", name="정보처리기사", quote="정보처리기사")], quiet) == []
+    assert quiet == []
+
+    c = TestClient(main.app)
+    demo = {"x-demo-id": "demo-hoyong"}
+    # 모델이 아무 제안도 하지 않아도(이미 그 상태라서) 규칙이 알아듣고 안내한다
+    monkeypatch.setattr(main.assistant_service, "model", Fake({"reply": "", "actions": []}))
+    body = {"message": "로봇 직무 트리로 바꿔줘", "nodes": NODES, "jobs": jobs, "jobId": "ai-robot"}
+    assert c.post("/api/assistant/act", json=body, headers=demo).json() == {
+        "reply": "목표 직무가 이미 '로봇·자율주행'이에요.", "actions": [], "source": "rule"}
+    added = {"message": "정보처리기사 노드 추가해줘", "nodes": NODES}
+    assert c.post("/api/assistant/act", json=added, headers=demo).json() == {
+        "reply": "'정보처리기사' 노드는 이미 스킬트리에 있어요.", "actions": [], "source": "rule"}
+    # 동작이 하나라도 되면 안내 대신 평소처럼 실행 결과를 답한다
+    monkeypatch.setattr(main.assistant_service, "model", Fake({"reply": "", "actions": [
+        prop("add_node", name="정보처리기사", quote="정보처리기사"), prop("add_node", name="해커톤 참가", quote="해커톤 참가")]}))
+    both = c.post("/api/assistant/act", json={"message": "정보처리기사, 해커톤 참가 노드 추가해줘", "nodes": NODES}, headers=demo).json()
+    assert [a["name"] for a in both["actions"]] == ["해커톤 참가"]
