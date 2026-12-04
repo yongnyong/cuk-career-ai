@@ -19,7 +19,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from .chat import limited
-from .collect import GEMINI_MODEL, KST, build, gemini, prompt, scrub
+from .collect import KST, build, gemini, prompt, scrub
+from .gemini_api import model_name
 from .tidy import PROMPT, SCHEMA, SCORED, SIDO, apply, norm, source_text, to_condition
 from .collect import CATALOG, STATUSES
 
@@ -63,7 +64,7 @@ def explain(posting: dict, ask=gemini) -> dict:
     final = apply(copy.deepcopy(posting), raw)
     return {
         "id": posting["id"],
-        "model": GEMINI_MODEL,
+        "model": model_name(),
         "ms": int((time.time() - started) * 1000),
         "at": datetime.now(KST).isoformat(timespec="seconds"),
         "sections": [{**s, "used": s["id"] in used} for s in posting["sections"]],

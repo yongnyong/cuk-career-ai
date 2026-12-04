@@ -14,6 +14,7 @@ from pydantic import TypeAdapter, ValidationError
 from .contracts import ChatRequest, ChatResult, Conversation, Fact, Identifier, Screen, Turn
 from .errors import AssistantError, Conflict
 from .history import append_turn
+from ..gemini_api import model_name
 from .model import GeminiModel
 from .privacy import redact, shareable
 from .repository import JsonAssistantStore, MockCareerData
@@ -27,7 +28,7 @@ def build_demo(user_id: str = "demo001", store: Path = _DEV_STORAGE):
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise SystemExit("CLI에서 Gemini를 사용하려면 환경에 인증을 설정해 주세요.")
-    model = GeminiModel(api_key, os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"))
+    model = GeminiModel(api_key, model_name())
     data = MockCareerData({user_id: user_id} if user_id in ("demo001", "demo002") else {})
     return AssistantService(data, JsonAssistantStore(store), model)
 

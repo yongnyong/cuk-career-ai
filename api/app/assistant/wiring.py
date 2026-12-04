@@ -22,7 +22,8 @@ from fastapi import Depends, HTTPException, Request, Response
 
 from .contracts import Identifier
 from .errors import ModelUnavailable
-from .model import DEFAULT_MODEL, WEB_MEMORY_BUDGET, WEB_MODEL_TIMEOUT, WEB_REQUEST_BUDGET, GeminiModel, RoutedModel
+from ..gemini_api import model_name
+from .model import WEB_MEMORY_BUDGET, WEB_MODEL_TIMEOUT, WEB_REQUEST_BUDGET, GeminiModel, RoutedModel
 from .router import make_router
 from .service import AssistantService
 from .service_data import FOCUS, ID, MemoryAssistantStore, RoutingStore, ServiceCareerData, make_pg_store
@@ -46,7 +47,7 @@ def default_model():
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         return _NoModel()
-    default = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+    default = model_name()
     consultation = os.environ.get("GEMINI_CONSULTATION_MODEL") or default
     extraction = os.environ.get("GEMINI_EXTRACTION_MODEL") or default
     models = {name: GeminiModel(key, name, timeout=WEB_MODEL_TIMEOUT, request_budget=WEB_REQUEST_BUDGET,

@@ -7,6 +7,8 @@ from functools import lru_cache
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from ..gemini_api import ENDPOINT
+
 
 class EmbeddingUnavailable(Exception):
     def __init__(self, message, *, status=None, retry_after=None, quotas=None):
@@ -46,7 +48,7 @@ class GeminiEmbeddings:
                     "task: search result | query: " + text if query else "title: none | text: " + text)
         body = json.dumps({"requests": requests}, ensure_ascii=False).encode()
         request = Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:batchEmbedContents",
+            f"{ENDPOINT}/{self.model}:batchEmbedContents",
             data=body, headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key})
         try:
             with urlopen(request, timeout=8) as response:
