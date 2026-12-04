@@ -109,8 +109,8 @@ def generate_json(prompt, schema):
     if provider == 'codex':
         return codex_json(prompt, schema)
     if provider == 'gemini':
-        from .collect import gemini
-        return gemini(prompt, schema)
+        from .gemini_api import generate_json
+        return generate_json(prompt, schema)
     raise ModelUnavailable('지원하지 않는 CAREER_AI_PROVIDER 설정이에요.')
 
 

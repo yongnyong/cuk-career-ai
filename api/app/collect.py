@@ -15,7 +15,6 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -25,6 +24,7 @@ from urllib.robotparser import RobotFileParser
 
 from defusedxml.ElementTree import fromstring as parse_xml  # 외부 XML은 안전한 파서로만 읽는다
 from .career.posting_skills import attach_preparation_evidence, has_multiple_roles
+from .gemini_api import generate_json
 
 BASE = "https://www.catholic.ac.kr"
 LIST_URL = BASE + "/ko/campuslife/notice.do"
@@ -33,7 +33,6 @@ PER_CATEGORY = 20
 INTERVAL = 3.0
 UA = "CUK-Career-AI/0.1 (student contest project)"
 KST = timezone(timedelta(hours=9))
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
 CATALOG = json.loads((Path(__file__).parent / "catalog.json").read_text(encoding="utf-8"))
 TYPES = ["현장실습", "창업지원", "채용", "장학", "학사", "비교과"]
 STATUSES = ["재학", "휴학", "졸업예정"]
@@ -202,26 +201,7 @@ def prompt(item: dict, body: str) -> str:
 
 
 def gemini(text: str, schema: dict = SCHEMA):
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
-        data=json.dumps(
-            {
-                "contents": [{"parts": [{"text": text}]}],
-                "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0},
-            }
-        ).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-    )
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                out = json.load(r)
-            break
-        except urllib.error.HTTPError as e:  # 무료 등급 분당 한도·일시 과부하: 잠시 쉬고 다시
-            if e.code not in (429, 503) or attempt == 2:
-                raise
-            time.sleep(40)
-    return json.loads("".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"]))
+    return generate_json(text, schema)
 
 
 def build(item: dict, body: str, g: dict, now: datetime) -> dict | None:

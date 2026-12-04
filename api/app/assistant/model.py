@@ -20,13 +20,13 @@ from .errors import (
     ModelNetworkError, ModelNotFound, ModelRateLimited, ModelRequestRejected, ModelSchemaRejected,
     AssistantError, ModelServiceUnavailable, ModelTimeout, ModelUnavailable,
 )
+from ..gemini_api import DEFAULT_MODEL, ENDPOINT  # noqa: F401  DEFAULT_MODEL은 다른 모듈이 여기서 가져다 쓴다
 from .prompts import UNTRUSTED_DATA
 
-_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models"
+_ENDPOINT = ENDPOINT
 _MAX_RESPONSE = 128 * 1024
 MAX_503_RETRIES = 2
 DEFAULT_REQUEST_BUDGET = 12
-DEFAULT_MODEL = "gemini-3.1-flash-lite"
 WEB_MODEL_TIMEOUT = 30
 # 대화형 호출은 보통 1~5초에 끝난다. 응답이 15초 넘게 멈추면 끊고 한 번 다시 보낸다(2026-11-30 운영에서 30초 멈춤 뒤 504).
 # 긴 JSON을 만드는 맞춤 노드 생성(startup_nodes)만 WEB_MODEL_TIMEOUT을 그대로 쓴다.
