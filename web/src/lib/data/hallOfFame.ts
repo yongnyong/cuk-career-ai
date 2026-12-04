@@ -430,6 +430,23 @@ export const HALL_OF_FAME: FameEntry[] = [
     ],
   },
   {
+    id: "ko-keunsoo",
+    name: "고근수",
+    role: "가톨릭대학교 인공지능학과 교수",
+    field: "컴퓨터 비전",
+    departments: ["ai"],
+    summary: "고려대학교에서 전기전자공학 박사를 받고, 가톨릭대 인공지능학과에서 학과장을 맡아 영상 복원·향상 같은 컴퓨터 비전을 연구한다.",
+    source: { label: "가톨릭대학교 인공지능학과 전임교수 소개", url: "https://ai.catholic.ac.kr/ai/faculty/faculty.do?mode=view&persNo=212311316" },
+    nodes: [
+      node("kk1", "전기전자공학 박사", "교육", 3, [], "2023년 2월 고려대학교 전기전자공학과에서 공학박사 학위를 받았다. 학생 트리의 학부연구생·논문 참여가 첫 단계다.", "SK-SCI-PAPER"),
+      node("kk2", "컴퓨터 비전 연구", "프로젝트", 3, ["kk1"], "연구 분야는 인공지능, 연구 키워드는 컴퓨터 비전이다. 영상 인페인팅, 영상 향상, 얼굴 초해상도 논문을 냈다.", "AI-CV"),
+      node("kk3", "ICCV 논문", "경험", 3, ["kk2"], "2023년 국제 컴퓨터 비전 학술대회(ICCV)에 제1저자로 'Continuously Masked Transformer for Image Inpainting'을 발표했다."),
+      node("kk4", "국제 학술지 논문", "경험", 3, ["kk2"], "IEEE Transactions on Multimedia, Neurocomputing, Scientific Reports 등에 제1저자·교신저자로 논문을 게재했다."),
+      node("kk5", "기업 기술이전", "경험", 2, ["kk4"], "주발명자로 '영상 전처리 장치 및 방법'(2024년 12월), 'PCB 이상탐지를 위한 기술'(2026년 1월)을 기업에 기술이전했다."),
+      node("kk6", "가톨릭대 인공지능학과 학과장", "경험", 3, ["kk3", "kk4"], "가톨릭대학교 인공지능학과 조교수로 일하며 학과장을 맡고 있다."),
+    ],
+  },
+  {
     id: "lee-ojoun",
     name: "이오준",
     role: "가톨릭대학교 인공지능학과 교수",
